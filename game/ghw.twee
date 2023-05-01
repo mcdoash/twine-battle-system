@@ -13,6 +13,12 @@
 :: StoryTitle
 GHW Games
 
+:: Header
+<h1>GHW Test Game</h1>
+
+:: Sidebar
+
+
 :: Start
 <h1>New Character</h1>
 <form id="mcForm" onsubmit="p.newChar(event)">

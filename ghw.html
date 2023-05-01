@@ -10,7 +10,7 @@
 	</head>
 	<body>
 		<tw-story tags></tw-story>
-		<!-- UUID://DF88FFF1-4928-47B8-B2A5-B5A703834502// --><tw-storydata name="GHW Games" startnode="1" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="DF88FFF1-4928-47B8-B2A5-B5A703834502" zoom="1" format="Snowman" format-version="2.0.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* {
+		<!-- UUID://DF88FFF1-4928-47B8-B2A5-B5A703834502// --><tw-storydata name="GHW Games" startnode="3" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="DF88FFF1-4928-47B8-B2A5-B5A703834502" zoom="1" format="Snowman" format-version="2.0.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* {
   margin: 0;
   box-sizing: border-box;
   -moz-box-sizing: border-box;
@@ -23,9 +23,50 @@ html {
 }
 
 body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
   color: White;
   font: inherit;
   background-color: #000000;
+}
+
+header {
+  width: 100%;
+  height: 85px;
+  margin: 0;
+  padding: 0 30px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  font-size: 20px;
+  background-color: #969595;
+}
+
+header * {
+  margin: 0;
+  height: 85px;
+  line-height: 85px;
+  display: inline-block;
+}
+
+#sidebar {
+  width: 20%;
+  height: 80%;
+  padding: 2%;
+  display: block;
+  float: left;
+  text-align: center;
+  background-color: #676565;
+}
+
+tw-story {
+  width: 80%;
+  height: 80%;
+  padding: 50px 100px;
+  float: left;
 }
 
 form .form-inp {
@@ -35,7 +76,25 @@ form .form-inp {
 form .form-inp * {
   display: inline-block;
 }
-/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">//Class and functions for player/ally characters
+/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "ability.js" */
+window.a = {
+    Ability: class {
+        name;
+        desc;
+        dmg;
+        stat; //str, dex, or mag
+
+        constructor(n, d, dm, s) {
+            this.name = n;
+            this.desc = d;
+            this.dmg = dm;
+            if(this.dmg < 1) this.dmg = 1;
+            this.stat = s;
+        }
+    },
+}
+/* twine-user-script #2: "person.js" */
+//Class and functions for player/ally characters
 window.p = {
     newChar(e) {
         const n = e.target["name"].value;
@@ -80,11 +139,13 @@ window.p = {
             def: 0,
             str: 0, dex: 0, mag: 0
         };
+        abilities = [];
 
         constructor(n, c, s) {
             this.name = n;
             this.class = c;
             this.stats = p.validStats(s);
+            //this.abilities = p.setDefaultAbils(this.class);
         }
     },
 
@@ -97,16 +158,45 @@ window.p = {
         return stats;
     },
     //return a list of all stats
-    printStats: function(p) {
+    printStats(p) {
         return `<b>HP:</b> ${p.stats.hp}<br/>
                 <b>SP:</b> ${p.stats.sp}<br/>
                 <b>DEF:</b> ${p.stats.def}<br/>
                 <b>STR:</b> ${p.stats.str}<br/>
                 <b>DEX:</b> ${p.stats.dex}<br/>
                 <b>MAG:</b> ${p.stats.mag}<br/>`;
+    },
+
+    setDefaultAbils(pClass) {
+        let abilities = [];
+        if(pClass == "Warrior") {
+
+        }
+        else if(c == "Rouge") {
+            
+        }
+        else if(c == "Mage") {
+            
+        }
+        return abilities;
     }
 } 
-</script><tw-passagedata pid="1" name="Start" tags="" position="100,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
+/* twine-user-script #3: "utility.js" */
+window.setup = window.setup || {};
+
+//create sidebar
+var sidebar = $("<div id='sidebar'>");
+$("body").prepend(sidebar);
+
+//create header
+var header = $("<header>");
+$("body").prepend(header);
+
+
+$(window).on("sm.story.started", function () {
+    renderToSelector("#sidebar", "Sidebar");
+    renderToSelector("header", "Header");
+  });</script><tw-passagedata pid="1" name="Header" tags="" position="100,100" size="100,100">&lt;h1&gt;GHW Test Game&lt;/h1&gt;</tw-passagedata><tw-passagedata pid="2" name="Sidebar" tags="" position="225,100" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="350,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
 &lt;form id=&quot;mcForm&quot; onsubmit=&quot;p.newChar(event)&quot;&gt;
     &lt;div class=&quot;form-inp&quot;&gt;
         &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;
@@ -123,10 +213,10 @@ window.p = {
         &lt;/select&gt; 
     &lt;/div&gt;
     &lt;input type=&quot;submit&quot; value=&quot;Create&quot;&gt;
-&lt;/form&gt;</tw-passagedata><tw-passagedata pid="2" name="TestChar" tags="" position="225,100" size="100,100">&lt;!--Test player char--&gt;
+&lt;/form&gt;</tw-passagedata><tw-passagedata pid="4" name="TestChar" tags="" position="475,100" size="100,100">&lt;!--Test player char--&gt;
 &lt;% s.mc = new p.Person(&quot;TestName&quot;, &quot;Mage&quot;, {&quot;hp&quot;: 100, &quot;sp&quot;: 100, &quot;def&quot;: 12, &quot;str&quot;: 2, &quot;dex&quot;: 3, &quot;mag&quot;: 10}); %&gt;
 &lt;br/&gt;&lt;br/&gt;
-&lt;%= story.render(&quot;Show Player Data&quot;) %&gt;</tw-passagedata><tw-passagedata pid="3" name="Show Player Data" tags="" position="350,100" size="100,100">&lt;h1&gt;Player Data&lt;/h1&gt;
+&lt;%= story.render(&quot;Show Player Data&quot;) %&gt;</tw-passagedata><tw-passagedata pid="5" name="Show Player Data" tags="" position="600,100" size="100,100">&lt;h1&gt;Player Data&lt;/h1&gt;
 &lt;h2&gt;Name&lt;/h2&gt; &lt;%= s.mc.name %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Class&lt;/h2&gt; &lt;%= s.mc.class %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;</tw-passagedata></tw-storydata>

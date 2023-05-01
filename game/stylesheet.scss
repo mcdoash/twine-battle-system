@@ -11,10 +11,53 @@ html {
 }
 
 body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
     color: White;
     font: inherit;
     background-color: #000000;
 }
+
+$header-height: 85px;
+header {
+    width: 100%;
+    height: $header-height;
+    margin: 0;
+    padding: 0 30px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    font-size: 20px;
+    background-color: #969595;
+
+    * { 
+        margin: 0;
+        height: $header-height;
+        line-height: $header-height;
+        display: inline-block; 
+    }
+}
+
+#sidebar {
+    width: 20%;
+    height: 80%;
+    padding: 2%;
+    display: block;
+    float: left;
+    text-align: center;
+    background-color: #676565;
+}
+
+tw-story {
+    width: 80%;
+    height: 80%;
+    padding: 50px 100px;
+    float: left;
+}
+
 
 form {
     .form-inp {
