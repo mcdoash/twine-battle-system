@@ -14,4 +14,11 @@
 GHW Games
 
 :: Start
-Test
+<!--Test player char-->
+<% s.mc = new p.Person("TestName", "Mage", {"hp": 100, "sp": 100, "def": 12, "str": 2, "dex": 3, "mag": 10}); %>
+<br/><br/>
+
+<h1>Player Data</h1>
+<h2>Name</h2> <%= s.mc.name %><br/><br/>
+<h2>Class</h2> <%= s.mc.class %><br/><br/>
+<h2>Stats</h2> <%= p.printStats(s.mc) %><br/>
