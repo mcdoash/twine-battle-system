@@ -1,0 +1,17 @@
+<!--
+    tweego -o gwh.html game --watch
+-->
+
+:: StoryData
+{
+    "ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502",
+    "format": "Snowman",
+    "format-version": "2.0.0",
+    "start": "Start"
+}
+
+:: StoryTitle
+GHW Games
+
+:: Start
+Test

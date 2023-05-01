@@ -1,0 +1,18 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}
+
+html {
+  font-family: "Arial";
+  font-size: 25px;
+}
+
+body {
+  color: White;
+  font: inherit;
+  background-color: #000000;
+}
+/*# sourceMappingURL=stylesheet.css.map */
