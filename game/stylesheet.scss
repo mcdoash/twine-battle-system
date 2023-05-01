@@ -15,3 +15,11 @@ body {
     font: inherit;
     background-color: #000000;
 }
+
+form {
+    .form-inp {
+        margin-bottom: 20px;
+
+        * { display: inline-block; }
+    }
+}

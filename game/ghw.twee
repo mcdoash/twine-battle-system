@@ -14,10 +14,32 @@
 GHW Games
 
 :: Start
+<h1>New Character</h1>
+<form id="mcForm" onsubmit="p.newChar(event)">
+    <div class="form-inp">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+
+    <div class="form-inp">
+        <label for="class">Class:</label>
+        <select name="class" id="class" required>
+            <option disabled hidden selected value="">--Select</option>
+            <option value="warrior">Warrior</option>
+            <option value="Rouge">Rouge</option>
+            <option value="Mage">Mage</option>
+        </select> 
+    </div>
+    <input type="submit" value="Create">
+</form>
+
+:: TestChar
 <!--Test player char-->
 <% s.mc = new p.Person("TestName", "Mage", {"hp": 100, "sp": 100, "def": 12, "str": 2, "dex": 3, "mag": 10}); %>
 <br/><br/>
+<%= story.render("Show Player Data") %>
 
+:: Show Player Data
 <h1>Player Data</h1>
 <h2>Name</h2> <%= s.mc.name %><br/><br/>
 <h2>Class</h2> <%= s.mc.class %><br/><br/>

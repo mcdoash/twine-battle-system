@@ -15,4 +15,12 @@ body {
   font: inherit;
   background-color: #000000;
 }
+
+form .form-inp {
+  margin-bottom: 20px;
+}
+
+form .form-inp * {
+  display: inline-block;
+}
 /*# sourceMappingURL=stylesheet.css.map */

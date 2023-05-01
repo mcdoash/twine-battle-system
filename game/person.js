@@ -1,9 +1,48 @@
 //Class and functions for player/ally characters
 window.p = {
+    newChar(e) {
+        const n = e.target["name"].value;
+        const c = e.target["class"].value;
+
+        //set default stats per class
+        let s = {};
+        if(c == "Warrior") {
+            s = {
+                hp: 50, sp: 25,
+                def: 15,
+                str: 15, dex: 10, mag: 5
+            };
+        }
+        else if(c == "Rouge") {
+            s = {
+                hp: 40, sp: 35,
+                def: 10,
+                str: 10, dex: 15, mag: 5
+            };
+
+        }
+        else if(c == "Mage") {
+            s = {
+                hp: 30, sp: 45,
+                def: 5,
+                str: 5, dex: 10, mag: 15
+            };
+        }
+
+        //create player char
+        window.story.state.mc = new p.Person(n, c, s);
+        e.preventDefault();
+        window.story.show("Show Player Data");
+    },
+
     Person: class {
         name;
         class;
-        stats;
+        stats = {
+            hp: 0, sp: 0,
+            def: 0,
+            str: 0, dex: 0, mag: 0
+        };
 
         constructor(n, c, s) {
             this.name = n;

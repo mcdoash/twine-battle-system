@@ -27,12 +27,59 @@ body {
   font: inherit;
   background-color: #000000;
 }
+
+form .form-inp {
+  margin-bottom: 20px;
+}
+
+form .form-inp * {
+  display: inline-block;
+}
 /*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">//Class and functions for player/ally characters
 window.p = {
+    newChar(e) {
+        const n = e.target["name"].value;
+        const c = e.target["class"].value;
+
+        //set default stats per class
+        let s = {};
+        if(c == "Warrior") {
+            s = {
+                hp: 50, sp: 25,
+                def: 15,
+                str: 15, dex: 10, mag: 5
+            };
+        }
+        else if(c == "Rouge") {
+            s = {
+                hp: 40, sp: 35,
+                def: 10,
+                str: 10, dex: 15, mag: 5
+            };
+
+        }
+        else if(c == "Mage") {
+            s = {
+                hp: 30, sp: 45,
+                def: 5,
+                str: 5, dex: 10, mag: 15
+            };
+        }
+
+        //create player char
+        window.story.state.mc = new p.Person(n, c, s);
+        e.preventDefault();
+        window.story.show("Show Player Data");
+    },
+
     Person: class {
         name;
         class;
-        stats;
+        stats = {
+            hp: 0, sp: 0,
+            def: 0,
+            str: 0, dex: 0, mag: 0
+        };
 
         constructor(n, c, s) {
             this.name = n;
@@ -59,11 +106,27 @@ window.p = {
                 <b>MAG:</b> ${p.stats.mag}<br/>`;
     }
 } 
-</script><tw-passagedata pid="1" name="Start" tags="" position="100,100" size="100,100">&lt;!--Test player char--&gt;
+</script><tw-passagedata pid="1" name="Start" tags="" position="100,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
+&lt;form id=&quot;mcForm&quot; onsubmit=&quot;p.newChar(event)&quot;&gt;
+    &lt;div class=&quot;form-inp&quot;&gt;
+        &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;form-inp&quot;&gt;
+        &lt;label for=&quot;class&quot;&gt;Class:&lt;/label&gt;
+        &lt;select name=&quot;class&quot; id=&quot;class&quot; required&gt;
+            &lt;option disabled hidden selected value=&quot;&quot;&gt;--Select&lt;/option&gt;
+            &lt;option value=&quot;warrior&quot;&gt;Warrior&lt;/option&gt;
+            &lt;option value=&quot;Rouge&quot;&gt;Rouge&lt;/option&gt;
+            &lt;option value=&quot;Mage&quot;&gt;Mage&lt;/option&gt;
+        &lt;/select&gt; 
+    &lt;/div&gt;
+    &lt;input type=&quot;submit&quot; value=&quot;Create&quot;&gt;
+&lt;/form&gt;</tw-passagedata><tw-passagedata pid="2" name="TestChar" tags="" position="225,100" size="100,100">&lt;!--Test player char--&gt;
 &lt;% s.mc = new p.Person(&quot;TestName&quot;, &quot;Mage&quot;, {&quot;hp&quot;: 100, &quot;sp&quot;: 100, &quot;def&quot;: 12, &quot;str&quot;: 2, &quot;dex&quot;: 3, &quot;mag&quot;: 10}); %&gt;
 &lt;br/&gt;&lt;br/&gt;
-
-&lt;h1&gt;Player Data&lt;/h1&gt;
+&lt;%= story.render(&quot;Show Player Data&quot;) %&gt;</tw-passagedata><tw-passagedata pid="3" name="Show Player Data" tags="" position="350,100" size="100,100">&lt;h1&gt;Player Data&lt;/h1&gt;
 &lt;h2&gt;Name&lt;/h2&gt; &lt;%= s.mc.name %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Class&lt;/h2&gt; &lt;%= s.mc.class %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;</tw-passagedata></tw-storydata>
