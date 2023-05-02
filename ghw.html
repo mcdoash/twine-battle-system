@@ -54,7 +54,7 @@ header * {
 
 #sidebar {
   width: 20%;
-  height: 80%;
+  height: calc(100% - 85px);
   padding: 2%;
   display: block;
   float: left;
@@ -64,9 +64,10 @@ header * {
 
 tw-story {
   width: 80%;
-  height: 80%;
+  height: calc(100% - 85px);
   padding: 50px 100px;
   float: left;
+  overflow-y: scroll;
 }
 
 form .form-inp {
@@ -76,25 +77,32 @@ form .form-inp {
 form .form-inp * {
   display: inline-block;
 }
-/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "ability.js" */
+/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "ability-list.js" */
 window.a = {
-    Ability: class {
-        name;
-        desc;
-        dmg;
-        stat; //str, dex, or mag
-
-        constructor(n, d, dm, s) {
-            this.name = n;
-            this.desc = d;
-            this.dmg = dm;
-            if(this.dmg < 1) this.dmg = 1;
-            this.stat = s;
-        }
+    fireball: {
+        name: "Fireball",
+        desc: "Hurl a huge fireball at the enemy.",
+        dmg: 2,
+        stat: "mag"
     },
-}
+    arrowBarrage: {
+        name: "Arrow Barrage",
+        desc: "Shoot a barrage of arrows at a foe.",
+        dmg: 2,
+        stat: "dex"
+    },
+    mightyStrike: {
+        name: "Mighty Strike",
+        desc: "Add tremendous power to a single blow.",
+        dmg: 2,
+        stat: "str"
+    }
+};
 /* twine-user-script #2: "person.js" */
-//Class and functions for player/ally characters
+/*
+ * Class and functions for player/ally characters
+*/
+
 window.p = {
     newChar(e) {
         const n = e.target["name"].value;
@@ -145,7 +153,7 @@ window.p = {
             this.name = n;
             this.class = c;
             this.stats = p.validStats(s);
-            //this.abilities = p.setDefaultAbils(this.class);
+            this.abilities = p.setDefaultAbils(this.class);
         }
     },
 
@@ -168,17 +176,22 @@ window.p = {
     },
 
     setDefaultAbils(pClass) {
-        let abilities = [];
         if(pClass == "Warrior") {
-
+            return [window.a.mightyStrike];
         }
-        else if(c == "Rouge") {
-            
+        else if(pClass == "Rouge") {
+            return [window.a.arrowBarrage];
         }
-        else if(c == "Mage") {
-            
+        else if(pClass == "Mage") {
+            return [window.a.fireball];
         }
-        return abilities;
+    },
+    printAbils(p) {
+        let abil = "<ul>"
+        p.abilities.forEach(a => {
+            abil += "<li>" + a.name + "</li>";
+        });
+        return abil += "</ul>";
     }
 } 
 /* twine-user-script #3: "utility.js" */
@@ -207,7 +220,7 @@ $(window).on("sm.story.started", function () {
         &lt;label for=&quot;class&quot;&gt;Class:&lt;/label&gt;
         &lt;select name=&quot;class&quot; id=&quot;class&quot; required&gt;
             &lt;option disabled hidden selected value=&quot;&quot;&gt;--Select&lt;/option&gt;
-            &lt;option value=&quot;warrior&quot;&gt;Warrior&lt;/option&gt;
+            &lt;option value=&quot;Warrior&quot;&gt;Warrior&lt;/option&gt;
             &lt;option value=&quot;Rouge&quot;&gt;Rouge&lt;/option&gt;
             &lt;option value=&quot;Mage&quot;&gt;Mage&lt;/option&gt;
         &lt;/select&gt; 
@@ -219,7 +232,8 @@ $(window).on("sm.story.started", function () {
 &lt;%= story.render(&quot;Show Player Data&quot;) %&gt;</tw-passagedata><tw-passagedata pid="5" name="Show Player Data" tags="" position="600,100" size="100,100">&lt;h1&gt;Player Data&lt;/h1&gt;
 &lt;h2&gt;Name&lt;/h2&gt; &lt;%= s.mc.name %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Class&lt;/h2&gt; &lt;%= s.mc.class %&gt;&lt;br/&gt;&lt;br/&gt;
-&lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;</tw-passagedata></tw-storydata>
+&lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;
+&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata></tw-storydata>
 		<script>
 		(function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";window.either=function(){for(var n=[],t=0;t<arguments.length;t++)if(arguments[t]instanceof Array)for(var r=0;r<arguments[t].length;r++)n.push(arguments[t][r]);else n.push(arguments[t]);return n[_.random(n.length-1)]},window.hasVisited=function(){var n=null;if(1==arguments.length)return null!=(n=window.story.passage(arguments[0]))&&window.story.history.includes(n.id);for(var t=0;t<arguments.length;t++)if(null==(n=window.story.passage(arguments[t]))||0==window.story.history.includes(n.id))return!1;return!0},window.visited=function(){for(var n=[],t=[],r=0;r<arguments.length;r++){var e=window.story.passage(arguments[r]);null!=e&&(t=window.story.history.filter(function(n){return n==e.id})),n.push(t.length)}return Math.min.apply(Math,n)},window.renderToSelector=function(n,t){var r=window.story.passage(t);null!=r&&$(n).html(r.render())},window.getStyles=function(){return $.when.apply($,$.map(arguments,function(n){return $.get(n,function(n){$("<style>"+n+"</style>").appendTo("head")})}))};

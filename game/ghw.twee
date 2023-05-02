@@ -1,5 +1,5 @@
 <!--
-    tweego -o gwh.html game --watch
+    tweego -o ghw.html game --watch
 -->
 
 :: StoryData
@@ -31,7 +31,7 @@ GHW Games
         <label for="class">Class:</label>
         <select name="class" id="class" required>
             <option disabled hidden selected value="">--Select</option>
-            <option value="warrior">Warrior</option>
+            <option value="Warrior">Warrior</option>
             <option value="Rouge">Rouge</option>
             <option value="Mage">Mage</option>
         </select> 
@@ -50,3 +50,4 @@ GHW Games
 <h2>Name</h2> <%= s.mc.name %><br/><br/>
 <h2>Class</h2> <%= s.mc.class %><br/><br/>
 <h2>Stats</h2> <%= p.printStats(s.mc) %><br/>
+<h2>Abilities</h2> <%= p.printAbils(s.mc) %><br/>

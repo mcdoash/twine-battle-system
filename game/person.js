@@ -1,4 +1,7 @@
-//Class and functions for player/ally characters
+/*
+ * Class and functions for player/ally characters
+*/
+
 window.p = {
     newChar(e) {
         const n = e.target["name"].value;
@@ -43,11 +46,13 @@ window.p = {
             def: 0,
             str: 0, dex: 0, mag: 0
         };
+        abilities = [];
 
         constructor(n, c, s) {
             this.name = n;
             this.class = c;
             this.stats = p.validStats(s);
+            this.abilities = p.setDefaultAbils(this.class);
         }
     },
 
@@ -60,12 +65,31 @@ window.p = {
         return stats;
     },
     //return a list of all stats
-    printStats: function(p) {
+    printStats(p) {
         return `<b>HP:</b> ${p.stats.hp}<br/>
                 <b>SP:</b> ${p.stats.sp}<br/>
                 <b>DEF:</b> ${p.stats.def}<br/>
                 <b>STR:</b> ${p.stats.str}<br/>
                 <b>DEX:</b> ${p.stats.dex}<br/>
                 <b>MAG:</b> ${p.stats.mag}<br/>`;
+    },
+
+    setDefaultAbils(pClass) {
+        if(pClass == "Warrior") {
+            return [window.a.mightyStrike];
+        }
+        else if(pClass == "Rouge") {
+            return [window.a.arrowBarrage];
+        }
+        else if(pClass == "Mage") {
+            return [window.a.fireball];
+        }
+    },
+    printAbils(p) {
+        let abil = "<ul>"
+        p.abilities.forEach(a => {
+            abil += "<li>" + a.name + "</li>";
+        });
+        return abil += "</ul>";
     }
 } 
