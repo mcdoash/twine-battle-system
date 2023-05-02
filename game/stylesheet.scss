@@ -41,9 +41,10 @@ header {
     }
 }
 
+$rest-height: calc(100% - #{$header-height});
 #sidebar {
     width: 20%;
-    height: 80%;
+    height: $rest-height;
     padding: 2%;
     display: block;
     float: left;
@@ -53,9 +54,10 @@ header {
 
 tw-story {
     width: 80%;
-    height: 80%;
+    height: $rest-height;
     padding: 50px 100px;
     float: left;
+    overflow-y: scroll;
 }
 
 
