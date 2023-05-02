@@ -7,7 +7,7 @@
     "ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502",
     "format": "Snowman",
     "format-version": "2.0.0",
-    "start": "Start"
+    "start": "TestChar"
 }
 
 :: StoryTitle
@@ -41,7 +41,7 @@ GHW Games
 
 :: TestChar
 <!--Test player char-->
-<% s.mc = new p.Person("TestName", "Mage", {"hp": 100, "sp": 100, "def": 12, "str": 2, "dex": 3, "mag": 10}); %>
+<% s.mc = new p.Person("TestName", "Mage", {hp: 30, sp: 45, def: 5, atk: [5, 10, 15]}); %>
 <br/><br/>
 <%= story.render("Show Player Data") %>
 
@@ -50,4 +50,5 @@ GHW Games
 <h2>Name</h2> <%= s.mc.name %><br/><br/>
 <h2>Class</h2> <%= s.mc.class %><br/><br/>
 <h2>Stats</h2> <%= p.printStats(s.mc) %><br/>
+<h2>Equiped Weapon</h2> <%= s.mc.eqpWeapon.name %><br/><br/>
 <h2>Abilities</h2> <%= p.printAbils(s.mc) %><br/>

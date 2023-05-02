@@ -47,12 +47,15 @@ window.p = {
             atk: [0, 0, 0]
         };
         abilities = [];
+        eqpWeapon;
 
         constructor(n, c, s) {
             this.name = n;
             this.class = c;
             this.stats = p.validStats(s);
             this.abilities = p.setDefaultAbils(this.class);
+            this.eqpWeapon = p.setDefaultWeapon(this.class);
+            console.log(this.eqpWeapon);
         }
     },
 
@@ -91,5 +94,17 @@ window.p = {
             abil += "<li>" + a.name + "</li>";
         });
         return abil += "</ul>";
+    },
+
+    setDefaultWeapon(pClass) {
+        if(pClass == "Warrior") {
+            return weapons.simpleSword;
+        }
+        else if(pClass == "Rouge") {
+            return weapons.simpleBow;
+        }
+        else if(pClass == "Mage") {
+            return weapons.simpleStaff;
+        }
     }
 } 
