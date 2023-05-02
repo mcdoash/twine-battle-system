@@ -77,28 +77,46 @@ form .form-inp {
 form .form-inp * {
   display: inline-block;
 }
-/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "ability-list.js" */
+/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "_utility.js" */
+const STR = 0, DEX = 1, MAG = 2;
+
+window.setup = window.setup || {};
+
+//create sidebar
+var sidebar = $("<div id='sidebar'>");
+$("body").prepend(sidebar);
+
+//create header
+var header = $("<header>");
+$("body").prepend(header);
+
+
+$(window).on("sm.story.started", function () {
+    renderToSelector("#sidebar", "Sidebar");
+    renderToSelector("header", "Header");
+  });
+/* twine-user-script #2: "ability-list.js" */
 window.a = {
     fireball: {
         name: "Fireball",
         desc: "Hurl a huge fireball at the enemy.",
         dmg: 2,
-        stat: "mag"
+        stat: MAG
     },
     arrowBarrage: {
         name: "Arrow Barrage",
         desc: "Shoot a barrage of arrows at a foe.",
         dmg: 2,
-        stat: "dex"
+        stat: DEX
     },
     mightyStrike: {
         name: "Mighty Strike",
         desc: "Add tremendous power to a single blow.",
         dmg: 2,
-        stat: "str"
+        stat: STR
     }
 };
-/* twine-user-script #2: "person.js" */
+/* twine-user-script #3: "person.js" */
 /*
  * Class and functions for player/ally characters
 */
@@ -114,14 +132,14 @@ window.p = {
             s = {
                 hp: 50, sp: 25,
                 def: 15,
-                str: 15, dex: 10, mag: 5
+                atk: [15, 10, 5]
             };
         }
         else if(c == "Rouge") {
             s = {
                 hp: 40, sp: 35,
                 def: 10,
-                str: 10, dex: 15, mag: 5
+                atk: [10, 15, 5]
             };
 
         }
@@ -129,7 +147,7 @@ window.p = {
             s = {
                 hp: 30, sp: 45,
                 def: 5,
-                str: 5, dex: 10, mag: 15
+                atk: [5, 10, 15]
             };
         }
 
@@ -145,7 +163,7 @@ window.p = {
         stats = {
             hp: 0, sp: 0,
             def: 0,
-            str: 0, dex: 0, mag: 0
+            atk: [0, 0, 0]
         };
         abilities = [];
 
@@ -170,9 +188,9 @@ window.p = {
         return `<b>HP:</b> ${p.stats.hp}<br/>
                 <b>SP:</b> ${p.stats.sp}<br/>
                 <b>DEF:</b> ${p.stats.def}<br/>
-                <b>STR:</b> ${p.stats.str}<br/>
-                <b>DEX:</b> ${p.stats.dex}<br/>
-                <b>MAG:</b> ${p.stats.mag}<br/>`;
+                <b>STR:</b> ${p.stats.atk[STR]}<br/>
+                <b>DEX:</b> ${p.stats.atk[DEX]}<br/>
+                <b>MAG:</b> ${p.stats.atk[MAG]}<br/>`;
     },
 
     setDefaultAbils(pClass) {
@@ -194,22 +212,7 @@ window.p = {
         return abil += "</ul>";
     }
 } 
-/* twine-user-script #3: "utility.js" */
-window.setup = window.setup || {};
-
-//create sidebar
-var sidebar = $("<div id='sidebar'>");
-$("body").prepend(sidebar);
-
-//create header
-var header = $("<header>");
-$("body").prepend(header);
-
-
-$(window).on("sm.story.started", function () {
-    renderToSelector("#sidebar", "Sidebar");
-    renderToSelector("header", "Header");
-  });</script><tw-passagedata pid="1" name="Header" tags="" position="100,100" size="100,100">&lt;h1&gt;GHW Test Game&lt;/h1&gt;</tw-passagedata><tw-passagedata pid="2" name="Sidebar" tags="" position="225,100" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="350,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
+</script><tw-passagedata pid="1" name="Header" tags="" position="100,100" size="100,100">&lt;h1&gt;GHW Test Game&lt;/h1&gt;</tw-passagedata><tw-passagedata pid="2" name="Sidebar" tags="" position="225,100" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="350,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
 &lt;form id=&quot;mcForm&quot; onsubmit=&quot;p.newChar(event)&quot;&gt;
     &lt;div class=&quot;form-inp&quot;&gt;
         &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;

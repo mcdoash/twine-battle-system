@@ -13,14 +13,14 @@ window.p = {
             s = {
                 hp: 50, sp: 25,
                 def: 15,
-                str: 15, dex: 10, mag: 5
+                atk: [15, 10, 5]
             };
         }
         else if(c == "Rouge") {
             s = {
                 hp: 40, sp: 35,
                 def: 10,
-                str: 10, dex: 15, mag: 5
+                atk: [10, 15, 5]
             };
 
         }
@@ -28,7 +28,7 @@ window.p = {
             s = {
                 hp: 30, sp: 45,
                 def: 5,
-                str: 5, dex: 10, mag: 15
+                atk: [5, 10, 15]
             };
         }
 
@@ -44,7 +44,7 @@ window.p = {
         stats = {
             hp: 0, sp: 0,
             def: 0,
-            str: 0, dex: 0, mag: 0
+            atk: [0, 0, 0]
         };
         abilities = [];
 
@@ -69,9 +69,9 @@ window.p = {
         return `<b>HP:</b> ${p.stats.hp}<br/>
                 <b>SP:</b> ${p.stats.sp}<br/>
                 <b>DEF:</b> ${p.stats.def}<br/>
-                <b>STR:</b> ${p.stats.str}<br/>
-                <b>DEX:</b> ${p.stats.dex}<br/>
-                <b>MAG:</b> ${p.stats.mag}<br/>`;
+                <b>STR:</b> ${p.stats.atk[STR]}<br/>
+                <b>DEX:</b> ${p.stats.atk[DEX]}<br/>
+                <b>MAG:</b> ${p.stats.atk[MAG]}<br/>`;
     },
 
     setDefaultAbils(pClass) {

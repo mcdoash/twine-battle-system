@@ -3,18 +3,18 @@ window.a = {
         name: "Fireball",
         desc: "Hurl a huge fireball at the enemy.",
         dmg: 2,
-        stat: "mag"
+        stat: MAG
     },
     arrowBarrage: {
         name: "Arrow Barrage",
         desc: "Shoot a barrage of arrows at a foe.",
         dmg: 2,
-        stat: "dex"
+        stat: DEX
     },
     mightyStrike: {
         name: "Mighty Strike",
         desc: "Add tremendous power to a single blow.",
         dmg: 2,
-        stat: "str"
+        stat: STR
     }
 };
