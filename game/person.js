@@ -76,13 +76,13 @@ window.p = {
 
     setDefaultAbils(pClass) {
         if(pClass == "Warrior") {
-            return [window.a.mightyStrike];
+            return [abils.mightyStrike];
         }
         else if(pClass == "Rouge") {
-            return [window.a.arrowBarrage];
+            return [abils.arrowBarrage];
         }
         else if(pClass == "Mage") {
-            return [window.a.fireball];
+            return [abils.fireball];
         }
     },
     printAbils(p) {

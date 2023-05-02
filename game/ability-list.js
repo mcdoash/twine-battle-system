@@ -1,4 +1,4 @@
-window.a = {
+const abils = {
     fireball: {
         name: "Fireball",
         desc: "Hurl a huge fireball at the enemy.",

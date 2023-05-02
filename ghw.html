@@ -96,7 +96,7 @@ $(window).on("sm.story.started", function () {
     renderToSelector("header", "Header");
   });
 /* twine-user-script #2: "ability-list.js" */
-window.a = {
+const abils = {
     fireball: {
         name: "Fireball",
         desc: "Hurl a huge fireball at the enemy.",
@@ -195,13 +195,13 @@ window.p = {
 
     setDefaultAbils(pClass) {
         if(pClass == "Warrior") {
-            return [window.a.mightyStrike];
+            return [abils.mightyStrike];
         }
         else if(pClass == "Rouge") {
-            return [window.a.arrowBarrage];
+            return [abils.arrowBarrage];
         }
         else if(pClass == "Mage") {
-            return [window.a.fireball];
+            return [abils.fireball];
         }
     },
     printAbils(p) {
@@ -212,6 +212,7 @@ window.p = {
         return abil += "</ul>";
     }
 } 
+/* twine-user-script #4: "weapon-list.js" */
 </script><tw-passagedata pid="1" name="Header" tags="" position="100,100" size="100,100">&lt;h1&gt;GHW Test Game&lt;/h1&gt;</tw-passagedata><tw-passagedata pid="2" name="Sidebar" tags="" position="225,100" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="350,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
 &lt;form id=&quot;mcForm&quot; onsubmit=&quot;p.newChar(event)&quot;&gt;
     &lt;div class=&quot;form-inp&quot;&gt;
