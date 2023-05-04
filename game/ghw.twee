@@ -114,31 +114,11 @@ GHW Games
 
     <div id="option-list" class="battle-menu">
         <div class="turn-opt turn-opt-title">Abilities</div>
-        <!--Placeholders-->
-        <div class="action-opt turn-opt">
-            <span class="opt-title">Fireball</span>
-            <div class="opt-stats">
-                <span class="opt-cost">10 SP</span>
-                <span class="opt-dmg">20 dmg</span>
-            </div>
-            <p class="opt-desc">Hurl a huge fireball at the enemy.</p>
-        </div>
-        <div class="action-opt turn-opt">
-            <span class="opt-title">Fireball</span>
-            <div class="opt-stats">
-                <span class="opt-cost">10 SP</span>
-                <span class="opt-dmg">20 dmg</span>
-            </div>
-            <p class="opt-desc">Hurl a huge fireball at the enemy.</p>
-        </div>
-        <div class="action-opt turn-opt">
-            <span class="opt-title">Fireball</span>
-            <div class="opt-stats">
-                <span class="opt-cost">10 SP</span>
-                <span class="opt-dmg">20 dmg</span>
-            </div>
-            <p class="opt-desc">Hurl a huge fireball at the enemy.</p>
-        </div>
+        <% 
+            s.mc.abilities.forEach(a => {
+                print('<div class="action-opt turn-opt"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
+            });
+        %>
     </div>
 </div>
 

@@ -556,31 +556,11 @@ window.p = {
 
     &lt;div id=&quot;option-list&quot; class=&quot;battle-menu&quot;&gt;
         &lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Abilities&lt;/div&gt;
-        &lt;!--Placeholders--&gt;
-        &lt;div class=&quot;action-opt turn-opt&quot;&gt;
-            &lt;span class=&quot;opt-title&quot;&gt;Fireball&lt;/span&gt;
-            &lt;div class=&quot;opt-stats&quot;&gt;
-                &lt;span class=&quot;opt-cost&quot;&gt;10 SP&lt;/span&gt;
-                &lt;span class=&quot;opt-dmg&quot;&gt;20 dmg&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;p class=&quot;opt-desc&quot;&gt;Hurl a huge fireball at the enemy.&lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class=&quot;action-opt turn-opt&quot;&gt;
-            &lt;span class=&quot;opt-title&quot;&gt;Fireball&lt;/span&gt;
-            &lt;div class=&quot;opt-stats&quot;&gt;
-                &lt;span class=&quot;opt-cost&quot;&gt;10 SP&lt;/span&gt;
-                &lt;span class=&quot;opt-dmg&quot;&gt;20 dmg&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;p class=&quot;opt-desc&quot;&gt;Hurl a huge fireball at the enemy.&lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class=&quot;action-opt turn-opt&quot;&gt;
-            &lt;span class=&quot;opt-title&quot;&gt;Fireball&lt;/span&gt;
-            &lt;div class=&quot;opt-stats&quot;&gt;
-                &lt;span class=&quot;opt-cost&quot;&gt;10 SP&lt;/span&gt;
-                &lt;span class=&quot;opt-dmg&quot;&gt;20 dmg&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;p class=&quot;opt-desc&quot;&gt;Hurl a huge fireball at the enemy.&lt;/p&gt;
-        &lt;/div&gt;
+        &lt;% 
+            s.mc.abilities.forEach(a =&gt; {
+                print(&#39;&lt;div class=&quot;action-opt turn-opt&quot;&gt;&lt;span class=&quot;opt-title&quot;&gt;&#39; + a.name + &#39;&lt;/span&gt;&lt;div class=&quot;opt-stats&quot;&gt;&lt;span class=&quot;opt-cost&quot;&gt;&#39; + a.sp + &#39; SP&lt;/span&gt;&lt;span class=&quot;opt-dmg&quot;&gt;&#39; + a.dmg + &#39; DMG&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;opt-desc&quot;&gt;&#39; + a.desc + &#39;&lt;/p&gt;&lt;/div&gt;&#39;);         
+            });
+        %&gt;
     &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Battle-Enemies" tags="" position="1100,100" size="100,100">&lt;div id=&quot;enemy-desc&quot;&gt;
     &lt;span id=&quot;enemy-title&quot;&gt;Oppenents&lt;/span&gt;
