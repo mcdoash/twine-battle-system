@@ -58,8 +58,31 @@ GHW Games
 
 
 :: Battle
-<span id="player-name"><%= s.mc.name %></span>
+<div id="battle">
+    <div id="top-section">
+        <div id="top-play">
+            <div id="ally-info" class="battle-section">
+                <%= story.render("Battle-Ally") %>
+            </div>
+            <div id="turn-info" class="battle-section">
+                <div id="player-turn">
+                    <%= story.render("Battle-PlayerTurn") %>
+                </div>
+
+                <button id="next-action"></button>
+            </div>
+        </div>
+
+        <div id="battle-log"></div>
+    </div>
+
+    <div id="enemy-info" class="battle-section">
+    </div>
+</div>
+
+:: Battle-Ally
 <div id="player-info">
+    <span id="player-name"><%= s.mc.name %></span>
     <div id="player-icon"></div>
     <div id="player-stats">
         <div id="current-hp" class="stat-bar">
@@ -71,25 +94,18 @@ GHW Games
     </div>
 </div>
 
-
-<div id="player-turn" class="battle-section">
-    <h2>Your Action</h2>
-    <div id="action-menu" class="battle-menu">
-        <div class="battle-opt opt-title">Actions</div>
-        <div class="action battle-opt">Attack</div>
-        <div class="action battle-opt">Ability</div>
-        <div class="action battle-opt">Defend</div>
-    </div>
-
-    <div id="ability-menu" class="battle-menu">
-        <div class="battle-opt opt-title">Abilities</div>
-        <div class="ability battle-opt">Test1</div>
-        <div class="ability battle-opt">Test2</div>
-        <div class="ability battle-opt">Test3</div>
-    </div>
+:: Battle-PlayerTurn
+<h2>Your Action</h2>
+<div id="action-menu" class="battle-menu">
+    <div class="battle-opt opt-title">Actions</div>
+    <div class="action battle-opt">Attack</div>
+    <div class="action battle-opt">Ability</div>
+    <div class="action battle-opt">Defend</div>
 </div>
 
-<div id="battle-log">
+<div id="ability-menu" class="battle-menu">
+    <div class="battle-opt opt-title">Abilities</div>
+    <div class="ability battle-opt">Test1</div>
+    <div class="ability battle-opt">Test2</div>
+    <div class="ability battle-opt">Test3</div>
 </div>
-
-<button id="next-action"></button>

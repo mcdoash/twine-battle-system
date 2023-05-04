@@ -52,20 +52,10 @@ header * {
   display: inline-block;
 }
 
-#sidebar {
-  width: 20vw;
-  height: calc(100% - 85px);
-  padding: 2%;
-  display: block;
-  float: left;
-  text-align: center;
-  background-color: #676565;
-}
-
 tw-story {
-  width: 80vw;
+  width: 100vw;
+  max-width: none;
   height: calc(100% - 85px);
-  padding: 50px 100px;
   float: left;
   overflow-y: scroll;
 }
@@ -80,7 +70,27 @@ form .form-inp * {
 
 /* Battle */
 .battle-section {
-  padding: 40px 0;
+  padding: 2% 5%;
+}
+
+#top-section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  overflow: hidden;
+}
+
+#top-section #top-play {
+  width: 80%;
+  float: left;
+}
+
+#top-section #battle-log {
+  width: 20%;
+  float: left;
+  background-color: #2b2b2b;
 }
 
 span#player-name {
@@ -156,6 +166,12 @@ span#player-name {
   float: right;
   background-color: #969595;
 }
+
+#enemy-info {
+  width: 100%;
+  height: 30%;
+  background-color: #818080;
+}
 /*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "__utility.js" */
 const STR = 0, DEX = 1, MAG = 2;
 
@@ -163,8 +179,8 @@ window.setup = window.setup || {};
 
 /* Page layout elements */
 //create sidebar
-var sidebar = $("<div id='sidebar'>");
-$("body").prepend(sidebar);
+//var sidebar = $("<div id='sidebar'>");
+//("body").prepend(sidebar);
 
 //create header
 var header = $("<header>");
@@ -174,7 +190,7 @@ $(window).on("sm.story.started", function () {
   //test user
   window.story.state.mc = new p.Person("TestName", "Mage", {maxHp: 30, curHp: 30, maxSp: 45, curSp: 45, def: 5, atk: [5, 10, 15]});
 
-  renderToSelector("#sidebar", "Sidebar");
+  //renderToSelector("#sidebar", "Sidebar");
   renderToSelector("header", "Header");
 });
 /* twine-user-script #2: "_ability-list.js" */
@@ -363,8 +379,28 @@ window.p = {
 &lt;h2&gt;Class&lt;/h2&gt; &lt;%= s.mc.class %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;
 &lt;h2&gt;Equiped Weapon&lt;/h2&gt; &lt;%= s.mc.eqpWeapon.name %&gt;&lt;br/&gt;&lt;br/&gt;
-&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata><tw-passagedata pid="6" name="Battle" tags="" position="725,100" size="100,100">&lt;span id=&quot;player-name&quot;&gt;&lt;%= s.mc.name %&gt;&lt;/span&gt;
-&lt;div id=&quot;player-info&quot;&gt;
+&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata><tw-passagedata pid="6" name="Battle" tags="" position="725,100" size="100,100">&lt;div id=&quot;battle&quot;&gt;
+    &lt;div id=&quot;top-section&quot;&gt;
+        &lt;div id=&quot;top-play&quot;&gt;
+            &lt;div id=&quot;ally-info&quot; class=&quot;battle-section&quot;&gt;
+                &lt;%= story.render(&quot;Battle-Ally&quot;) %&gt;
+            &lt;/div&gt;
+            &lt;div id=&quot;turn-info&quot; class=&quot;battle-section&quot;&gt;
+                &lt;div id=&quot;player-turn&quot;&gt;
+                    &lt;%= story.render(&quot;Battle-PlayerTurn&quot;) %&gt;
+                &lt;/div&gt;
+
+                &lt;button id=&quot;next-action&quot;&gt;&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div id=&quot;battle-log&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;enemy-info&quot; class=&quot;battle-section&quot;&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="Battle-Ally" tags="" position="850,100" size="100,100">&lt;div id=&quot;player-info&quot;&gt;
+    &lt;span id=&quot;player-name&quot;&gt;&lt;%= s.mc.name %&gt;&lt;/span&gt;
     &lt;div id=&quot;player-icon&quot;&gt;&lt;/div&gt;
     &lt;div id=&quot;player-stats&quot;&gt;
         &lt;div id=&quot;current-hp&quot; class=&quot;stat-bar&quot;&gt;
@@ -374,30 +410,20 @@ window.p = {
             &lt;div class=&quot;bar&quot; style=&quot;width: 40%;&quot;&gt;&lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="Battle-PlayerTurn" tags="" position="975,100" size="100,100">&lt;h2&gt;Your Action&lt;/h2&gt;
+&lt;div id=&quot;action-menu&quot; class=&quot;battle-menu&quot;&gt;
+    &lt;div class=&quot;battle-opt opt-title&quot;&gt;Actions&lt;/div&gt;
+    &lt;div class=&quot;action battle-opt&quot;&gt;Attack&lt;/div&gt;
+    &lt;div class=&quot;action battle-opt&quot;&gt;Ability&lt;/div&gt;
+    &lt;div class=&quot;action battle-opt&quot;&gt;Defend&lt;/div&gt;
 &lt;/div&gt;
 
-
-&lt;div id=&quot;player-turn&quot; class=&quot;battle-section&quot;&gt;
-    &lt;h2&gt;Your Action&lt;/h2&gt;
-    &lt;div id=&quot;action-menu&quot; class=&quot;battle-menu&quot;&gt;
-        &lt;div class=&quot;battle-opt opt-title&quot;&gt;Actions&lt;/div&gt;
-        &lt;div class=&quot;action battle-opt&quot;&gt;Attack&lt;/div&gt;
-        &lt;div class=&quot;action battle-opt&quot;&gt;Ability&lt;/div&gt;
-        &lt;div class=&quot;action battle-opt&quot;&gt;Defend&lt;/div&gt;
-    &lt;/div&gt;
-
-    &lt;div id=&quot;ability-menu&quot; class=&quot;battle-menu&quot;&gt;
-        &lt;div class=&quot;battle-opt opt-title&quot;&gt;Abilities&lt;/div&gt;
-        &lt;div class=&quot;ability battle-opt&quot;&gt;Test1&lt;/div&gt;
-        &lt;div class=&quot;ability battle-opt&quot;&gt;Test2&lt;/div&gt;
-        &lt;div class=&quot;ability battle-opt&quot;&gt;Test3&lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;
-
-&lt;div id=&quot;battle-log&quot;&gt;
-&lt;/div&gt;
-
-&lt;button id=&quot;next-action&quot;&gt;&lt;/button&gt;</tw-passagedata></tw-storydata>
+&lt;div id=&quot;ability-menu&quot; class=&quot;battle-menu&quot;&gt;
+    &lt;div class=&quot;battle-opt opt-title&quot;&gt;Abilities&lt;/div&gt;
+    &lt;div class=&quot;ability battle-opt&quot;&gt;Test1&lt;/div&gt;
+    &lt;div class=&quot;ability battle-opt&quot;&gt;Test2&lt;/div&gt;
+    &lt;div class=&quot;ability battle-opt&quot;&gt;Test3&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata></tw-storydata>
 		<script>
 		(function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";window.either=function(){for(var n=[],t=0;t<arguments.length;t++)if(arguments[t]instanceof Array)for(var r=0;r<arguments[t].length;r++)n.push(arguments[t][r]);else n.push(arguments[t]);return n[_.random(n.length-1)]},window.hasVisited=function(){var n=null;if(1==arguments.length)return null!=(n=window.story.passage(arguments[0]))&&window.story.history.includes(n.id);for(var t=0;t<arguments.length;t++)if(null==(n=window.story.passage(arguments[t]))||0==window.story.history.includes(n.id))return!1;return!0},window.visited=function(){for(var n=[],t=[],r=0;r<arguments.length;r++){var e=window.story.passage(arguments[r]);null!=e&&(t=window.story.history.filter(function(n){return n==e.id})),n.push(t.length)}return Math.min.apply(Math,n)},window.renderToSelector=function(n,t){var r=window.story.passage(t);null!=r&&$(n).html(r.render())},window.getStyles=function(){return $.when.apply($,$.map(arguments,function(n){return $.get(n,function(n){$("<style>"+n+"</style>").appendTo("head")})}))};
