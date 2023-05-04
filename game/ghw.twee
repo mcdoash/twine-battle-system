@@ -61,9 +61,11 @@ GHW Games
 <div id="battle">
     <div id="top-section">
         <div id="top-play">
+
             <div id="ally-info" class="battle-section">
                 <%= story.render("Battle-Ally") %>
             </div>
+
             <div id="turn-info" class="battle-section">
                 <div id="player-turn">
                     <%= story.render("Battle-PlayerTurn") %>
@@ -101,21 +103,44 @@ GHW Games
 
 
 :: Battle-PlayerTurn
-<h2>Your Action</h2>
-<div id="action-menu" class="battle-menu">
-    <div class="battle-opt opt-title">Actions</div>
-    <div class="action battle-opt">Attack</div>
-    <div class="action battle-opt">Ability</div>
-    <div class="action battle-opt">Defend</div>
-</div>
+<span class="turn-title">Your Action</span>
+<div class="turn-sections">
+    <div id="action-menu" class="battle-menu">
+        <div class="turn-opt turn-opt-title">Actions</div>
+        <div class="action turn-opt">Attack</div>
+        <div class="action turn-opt">Ability</div>
+        <div class="action turn-opt">Defend</div>
+    </div>
 
-<div id="ability-menu" class="battle-menu">
-    <div class="battle-opt opt-title">Abilities</div>
-    <div class="ability battle-opt">Test1</div>
-    <div class="ability battle-opt">Test2</div>
-    <div class="ability battle-opt">Test3</div>
+    <div id="option-list" class="battle-menu">
+        <div class="turn-opt turn-opt-title">Abilities</div>
+        <!--Placeholders-->
+        <div class="action-opt turn-opt">
+            <span class="opt-title">Fireball</span>
+            <div class="opt-stats">
+                <span class="opt-cost">10 SP</span>
+                <span class="opt-dmg">20 dmg</span>
+            </div>
+            <p class="opt-desc">Hurl a huge fireball at the enemy.</p>
+        </div>
+        <div class="action-opt turn-opt">
+            <span class="opt-title">Fireball</span>
+            <div class="opt-stats">
+                <span class="opt-cost">10 SP</span>
+                <span class="opt-dmg">20 dmg</span>
+            </div>
+            <p class="opt-desc">Hurl a huge fireball at the enemy.</p>
+        </div>
+        <div class="action-opt turn-opt">
+            <span class="opt-title">Fireball</span>
+            <div class="opt-stats">
+                <span class="opt-cost">10 SP</span>
+                <span class="opt-dmg">20 dmg</span>
+            </div>
+            <p class="opt-desc">Hurl a huge fireball at the enemy.</p>
+        </div>
+    </div>
 </div>
-
 
 :: Battle-Enemies
 <div id="enemy-desc">

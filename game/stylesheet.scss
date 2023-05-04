@@ -135,48 +135,94 @@ form {
 
 
 
-.battle-menu {
-    height: 7rem;
-    min-height: 200px;
-    overflow-y: scroll;
-    margin: 10px 0;
-    background-color: #969595;
 
-    .battle-opt {
-        padding: 1% 10%;
+#turn-info {
+    margin-bottom: 3%;
 
-        &.opt-title {
-            text-align: center;
-            font-weight: bold;
-            background-color: #676565;
-        }
-        &:not(.opt-title) {
-            cursor: pointer;
-            border: 1px solid #676565;
+    .turn-sections {
+        @include flex;
+        align-items: flex-start;
+    }
+    .turn-title { 
+        font-size: 1.5rem;
+        font-weight: bold;
+        font-variant-caps: all-small-caps;
+     }
 
-            &:hover {
-                background-color: #818080;
+    .battle-menu {
+        overflow-y: scroll;
+        margin: 10px 0;
+        background-color: #969595;
+
+        .turn-opt {
+            &.turn-opt-title {
+                text-align: center;
+                font-weight: bold;
+                background-color: #676565;
+            }
+            &:not(.opt-title) {
+                cursor: pointer;
+                border: 1px solid #676565;
+
+                &:hover {
+                    background-color: #818080;
+                }
             }
         }
     }
-}
 
-#action-menu {
-    width: 25%;
-    float: left;
-}
+    #player-turn {
+        #action-menu {
+            width: 25%;
+            margin-right: 3%;
 
-#ability-menu {
-    width: 65%;
-    float: right;
-    background-color: #969595;
+            .turn-opt { padding: 1% 10%; }
+        }
+
+        #option-list {
+            width: 65%;
+            max-height: 250px;
+            background-color: #969595;
+
+            .turn-opt { 
+                padding: 1% 3%; 
+                @include flex;
+                gap: 5%;
+                text-indent: 4%;
+
+                * { display: block; }
+                .opt-title {
+                    font-size: 1.2rem;
+                    font-weight: bold;
+                    font-variant-caps: all-petite-caps;
+                    text-indent: 0;
+                }
+                .opt-title, .opt-stats  { 
+                    display: inline-block;
+                }
+                .opt-stats {
+                    flex-grow: 1;
+                    
+                    * {
+                        min-width: 4rem;
+                        display: inline-block;
+                        float: right;
+                        text-align: right;
+                        &:not(:last-child) { margin-left: 2%; }
+                    }
+                }
+                .opt-desc {
+                    width: 100%;
+                }
+            }
+        }
+    }   
 }
 
 #enemy-info {
     @include flex;
     width: 100%;
     height: 30%;
-    margin-top: 3%;
     background-color: #4f4f4f;
 
     #enemy-desc {
