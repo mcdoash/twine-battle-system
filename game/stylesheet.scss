@@ -43,7 +43,7 @@ header {
 
 $rest-height: calc(100% - #{$header-height});
 #sidebar {
-    width: 20%;
+    width: 20vw;
     height: $rest-height;
     padding: 2%;
     display: block;
@@ -53,7 +53,7 @@ $rest-height: calc(100% - #{$header-height});
 }
 
 tw-story {
-    width: 80%;
+    width: 80vw;
     height: $rest-height;
     padding: 50px 100px;
     float: left;
@@ -67,4 +67,82 @@ form {
 
         * { display: inline-block; }
     }
+}
+
+/* Battle */
+.battle-section {
+    padding: 40px 0;
+}
+
+span#player-name {
+    font-size: 1.5rem;
+}
+#player-info {
+    #player-icon {
+        width: 10vw;
+        min-width: 100px;
+        height: 10vw;
+        min-height: 100px;
+        float: left;
+        background-color: #969595;
+    }
+
+    #player-stats {
+        width: 40%;
+        float: right;
+
+        .stat-bar {
+            width: 100%;
+            height: 20px;
+            margin-bottom: 10px;
+            background-color: #676565;
+
+            .bar {
+                height: 100%;
+                background-color: #969595;
+            }
+        }
+    }
+    &::after {
+        content: "";
+        clear: both;
+        display: table;
+      }
+}
+
+.battle-menu {
+    height: 7rem;
+    min-height: 200px;
+    overflow-y: scroll;
+    margin: 10px 0;
+    background-color: #969595;
+
+    .battle-opt {
+        padding: 1% 10%;
+
+        &.opt-title {
+            text-align: center;
+            font-weight: bold;
+            background-color: #676565;
+        }
+        &:not(.opt-title) {
+            cursor: pointer;
+            border: 1px solid #676565;
+
+            &:hover {
+                background-color: #818080;
+            }
+        }
+    }
+}
+
+#action-menu {
+    width: 25%;
+    float: left;
+}
+
+#ability-menu {
+    width: 65%;
+    float: right;
+    background-color: #969595;
 }

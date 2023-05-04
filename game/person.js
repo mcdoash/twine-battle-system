@@ -3,46 +3,11 @@
 */
 
 window.p = {
-    newChar(e) {
-        const n = e.target["name"].value;
-        const c = e.target["class"].value;
-
-        //set default stats per class
-        let s = {};
-        if(c == "Warrior") {
-            s = {
-                hp: 50, sp: 25,
-                def: 15,
-                atk: [15, 10, 5]
-            };
-        }
-        else if(c == "Rouge") {
-            s = {
-                hp: 40, sp: 35,
-                def: 10,
-                atk: [10, 15, 5]
-            };
-
-        }
-        else if(c == "Mage") {
-            s = {
-                hp: 30, sp: 45,
-                def: 5,
-                atk: [5, 10, 15]
-            };
-        }
-
-        //create player char
-        window.story.state.mc = new p.Person(n, c, s);
-        e.preventDefault();
-        window.story.show("Show Player Data");
-    },
-
     Person: class {
         name;
         class;
         stats = {
-            hp: 0, sp: 0,
+            maxHp: 0, curHp:0,  maxSp: 0, curSp: 0,
             def: 0,
             atk: [0, 0, 0]
         };
@@ -59,6 +24,41 @@ window.p = {
         }
     },
 
+    newChar(e) {
+        const n = e.target["name"].value;
+        const c = e.target["class"].value;
+
+        //set default stats per class
+        let s = {};
+        if(c == "Warrior") {
+            s = {
+                maxHp: 50, curHp: 50, maxSp: 25, curSp: 25,
+                def: 15,
+                atk: [15, 10, 5]
+            };
+        }
+        else if(c == "Rouge") {
+            s = {
+                maxHp: 40, curHp: 40, maxSp: 35, curSp: 35,
+                def: 10,
+                atk: [10, 15, 5]
+            };
+
+        }
+        else if(c == "Mage") {
+            s = {
+                maxHp: 30, curHp: 30, maxSp: 45, curSp: 45,
+                def: 5,
+                atk: [5, 10, 15]
+            };
+        }
+
+        //create player char
+        window.story.state.mc = new p.Person(n, c, s);
+        e.preventDefault();
+        window.story.show("Show Player Data");
+    },
+    
     //ensure stats are within valid range
     validStats(stats) {
         Object.keys(stats).forEach(s => {
@@ -69,8 +69,8 @@ window.p = {
     },
     //return a list of all stats
     printStats(p) {
-        return `<b>HP:</b> ${p.stats.hp}<br/>
-                <b>SP:</b> ${p.stats.sp}<br/>
+        return `<b>maxHp:</b> ${p.stats.maxHp}<br/>
+                <b>maxSP:</b> ${p.stats.maxSp}<br/>
                 <b>DEF:</b> ${p.stats.def}<br/>
                 <b>STR:</b> ${p.stats.atk[STR]}<br/>
                 <b>DEX:</b> ${p.stats.atk[DEX]}<br/>

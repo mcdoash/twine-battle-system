@@ -7,7 +7,7 @@
     "ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502",
     "format": "Snowman",
     "format-version": "2.0.0",
-    "start": "TestChar"
+    "start": "Battle"
 }
 
 :: StoryTitle
@@ -39,12 +39,15 @@ GHW Games
     <input type="submit" value="Create">
 </form>
 
+
+<!--Create a test player char-->
 :: TestChar
-<!--Test player char-->
-<% s.mc = new p.Person("TestName", "Mage", {hp: 30, sp: 45, def: 5, atk: [5, 10, 15]}); %>
+<% s.mc = new p.Person("TestName", "Mage", {maxHp: 30, curHp: 30, maxSp: 45, curSp: 45, def: 5, atk: [5, 10, 15]}); %>
 <br/><br/>
 <%= story.render("Show Player Data") %>
 
+
+<!--Display player information-->
 :: Show Player Data
 <h1>Player Data</h1>
 <h2>Name</h2> <%= s.mc.name %><br/><br/>
@@ -52,3 +55,41 @@ GHW Games
 <h2>Stats</h2> <%= p.printStats(s.mc) %><br/>
 <h2>Equiped Weapon</h2> <%= s.mc.eqpWeapon.name %><br/><br/>
 <h2>Abilities</h2> <%= p.printAbils(s.mc) %><br/>
+
+
+:: Battle
+<span id="player-name"><%= s.mc.name %></span>
+<div id="player-info">
+    <div id="player-icon"></div>
+    <div id="player-stats">
+        <div id="current-hp" class="stat-bar">
+            <div class="bar" style="width: <%= 100 * (s.mc.stats.curHp/s.mc.stats.maxHp) %>%;"></div>
+        </div>
+        <div id="current-sp" class="stat-bar">
+            <div class="bar" style="width: 40%;"></div>
+        </div>
+    </div>
+</div>
+
+
+<div id="player-turn" class="battle-section">
+    <h2>Your Action</h2>
+    <div id="action-menu" class="battle-menu">
+        <div class="battle-opt opt-title">Actions</div>
+        <div class="action battle-opt">Attack</div>
+        <div class="action battle-opt">Ability</div>
+        <div class="action battle-opt">Defend</div>
+    </div>
+
+    <div id="ability-menu" class="battle-menu">
+        <div class="battle-opt opt-title">Abilities</div>
+        <div class="ability battle-opt">Test1</div>
+        <div class="ability battle-opt">Test2</div>
+        <div class="ability battle-opt">Test3</div>
+    </div>
+</div>
+
+<div id="battle-log">
+</div>
+
+<button id="next-action"></button>

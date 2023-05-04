@@ -10,7 +10,7 @@
 	</head>
 	<body>
 		<tw-story tags></tw-story>
-		<!-- UUID://DF88FFF1-4928-47B8-B2A5-B5A703834502// --><tw-storydata name="GHW Games" startnode="4" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="DF88FFF1-4928-47B8-B2A5-B5A703834502" zoom="1" format="Snowman" format-version="2.0.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* {
+		<!-- UUID://DF88FFF1-4928-47B8-B2A5-B5A703834502// --><tw-storydata name="GHW Games" startnode="6" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="DF88FFF1-4928-47B8-B2A5-B5A703834502" zoom="1" format="Snowman" format-version="2.0.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* {
   margin: 0;
   box-sizing: border-box;
   -moz-box-sizing: border-box;
@@ -53,7 +53,7 @@ header * {
 }
 
 #sidebar {
-  width: 20%;
+  width: 20vw;
   height: calc(100% - 85px);
   padding: 2%;
   display: block;
@@ -63,7 +63,7 @@ header * {
 }
 
 tw-story {
-  width: 80%;
+  width: 80vw;
   height: calc(100% - 85px);
   padding: 50px 100px;
   float: left;
@@ -77,11 +77,91 @@ form .form-inp {
 form .form-inp * {
   display: inline-block;
 }
+
+/* Battle */
+.battle-section {
+  padding: 40px 0;
+}
+
+span#player-name {
+  font-size: 1.5rem;
+}
+
+#player-info #player-icon {
+  width: 10vw;
+  min-width: 100px;
+  height: 10vw;
+  min-height: 100px;
+  float: left;
+  background-color: #969595;
+}
+
+#player-info #player-stats {
+  width: 40%;
+  float: right;
+}
+
+#player-info #player-stats .stat-bar {
+  width: 100%;
+  height: 20px;
+  margin-bottom: 10px;
+  background-color: #676565;
+}
+
+#player-info #player-stats .stat-bar .bar {
+  height: 100%;
+  background-color: #969595;
+}
+
+#player-info::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.battle-menu {
+  height: 7rem;
+  min-height: 200px;
+  overflow-y: scroll;
+  margin: 10px 0;
+  background-color: #969595;
+}
+
+.battle-menu .battle-opt {
+  padding: 1% 10%;
+}
+
+.battle-menu .battle-opt.opt-title {
+  text-align: center;
+  font-weight: bold;
+  background-color: #676565;
+}
+
+.battle-menu .battle-opt:not(.opt-title) {
+  cursor: pointer;
+  border: 1px solid #676565;
+}
+
+.battle-menu .battle-opt:not(.opt-title):hover {
+  background-color: #818080;
+}
+
+#action-menu {
+  width: 25%;
+  float: left;
+}
+
+#ability-menu {
+  width: 65%;
+  float: right;
+  background-color: #969595;
+}
 /*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "__utility.js" */
 const STR = 0, DEX = 1, MAG = 2;
 
 window.setup = window.setup || {};
 
+/* Page layout elements */
 //create sidebar
 var sidebar = $("<div id='sidebar'>");
 $("body").prepend(sidebar);
@@ -90,11 +170,13 @@ $("body").prepend(sidebar);
 var header = $("<header>");
 $("body").prepend(header);
 
-
 $(window).on("sm.story.started", function () {
-    renderToSelector("#sidebar", "Sidebar");
-    renderToSelector("header", "Header");
-  });
+  //test user
+  window.story.state.mc = new p.Person("TestName", "Mage", {maxHp: 30, curHp: 30, maxSp: 45, curSp: 45, def: 5, atk: [5, 10, 15]});
+
+  renderToSelector("#sidebar", "Sidebar");
+  renderToSelector("header", "Header");
+});
 /* twine-user-script #2: "_ability-list.js" */
 const abils = {
     fireball: {
@@ -146,46 +228,11 @@ const weapons = {
 */
 
 window.p = {
-    newChar(e) {
-        const n = e.target["name"].value;
-        const c = e.target["class"].value;
-
-        //set default stats per class
-        let s = {};
-        if(c == "Warrior") {
-            s = {
-                hp: 50, sp: 25,
-                def: 15,
-                atk: [15, 10, 5]
-            };
-        }
-        else if(c == "Rouge") {
-            s = {
-                hp: 40, sp: 35,
-                def: 10,
-                atk: [10, 15, 5]
-            };
-
-        }
-        else if(c == "Mage") {
-            s = {
-                hp: 30, sp: 45,
-                def: 5,
-                atk: [5, 10, 15]
-            };
-        }
-
-        //create player char
-        window.story.state.mc = new p.Person(n, c, s);
-        e.preventDefault();
-        window.story.show("Show Player Data");
-    },
-
     Person: class {
         name;
         class;
         stats = {
-            hp: 0, sp: 0,
+            maxHp: 0, curHp:0,  maxSp: 0, curSp: 0,
             def: 0,
             atk: [0, 0, 0]
         };
@@ -202,6 +249,41 @@ window.p = {
         }
     },
 
+    newChar(e) {
+        const n = e.target["name"].value;
+        const c = e.target["class"].value;
+
+        //set default stats per class
+        let s = {};
+        if(c == "Warrior") {
+            s = {
+                maxHp: 50, curHp: 50, maxSp: 25, curSp: 25,
+                def: 15,
+                atk: [15, 10, 5]
+            };
+        }
+        else if(c == "Rouge") {
+            s = {
+                maxHp: 40, curHp: 40, maxSp: 35, curSp: 35,
+                def: 10,
+                atk: [10, 15, 5]
+            };
+
+        }
+        else if(c == "Mage") {
+            s = {
+                maxHp: 30, curHp: 30, maxSp: 45, curSp: 45,
+                def: 5,
+                atk: [5, 10, 15]
+            };
+        }
+
+        //create player char
+        window.story.state.mc = new p.Person(n, c, s);
+        e.preventDefault();
+        window.story.show("Show Player Data");
+    },
+    
     //ensure stats are within valid range
     validStats(stats) {
         Object.keys(stats).forEach(s => {
@@ -212,8 +294,8 @@ window.p = {
     },
     //return a list of all stats
     printStats(p) {
-        return `<b>HP:</b> ${p.stats.hp}<br/>
-                <b>SP:</b> ${p.stats.sp}<br/>
+        return `<b>maxHp:</b> ${p.stats.maxHp}<br/>
+                <b>maxSP:</b> ${p.stats.maxSp}<br/>
                 <b>DEF:</b> ${p.stats.def}<br/>
                 <b>STR:</b> ${p.stats.atk[STR]}<br/>
                 <b>DEX:</b> ${p.stats.atk[DEX]}<br/>
@@ -268,15 +350,54 @@ window.p = {
         &lt;/select&gt; 
     &lt;/div&gt;
     &lt;input type=&quot;submit&quot; value=&quot;Create&quot;&gt;
-&lt;/form&gt;</tw-passagedata><tw-passagedata pid="4" name="TestChar" tags="" position="475,100" size="100,100">&lt;!--Test player char--&gt;
-&lt;% s.mc = new p.Person(&quot;TestName&quot;, &quot;Mage&quot;, {hp: 30, sp: 45, def: 5, atk: [5, 10, 15]}); %&gt;
+&lt;/form&gt;
+
+
+&lt;!--Create a test player char--&gt;</tw-passagedata><tw-passagedata pid="4" name="TestChar" tags="" position="475,100" size="100,100">&lt;% s.mc = new p.Person(&quot;TestName&quot;, &quot;Mage&quot;, {maxHp: 30, curHp: 30, maxSp: 45, curSp: 45, def: 5, atk: [5, 10, 15]}); %&gt;
 &lt;br/&gt;&lt;br/&gt;
-&lt;%= story.render(&quot;Show Player Data&quot;) %&gt;</tw-passagedata><tw-passagedata pid="5" name="Show Player Data" tags="" position="600,100" size="100,100">&lt;h1&gt;Player Data&lt;/h1&gt;
+&lt;%= story.render(&quot;Show Player Data&quot;) %&gt;
+
+
+&lt;!--Display player information--&gt;</tw-passagedata><tw-passagedata pid="5" name="Show Player Data" tags="" position="600,100" size="100,100">&lt;h1&gt;Player Data&lt;/h1&gt;
 &lt;h2&gt;Name&lt;/h2&gt; &lt;%= s.mc.name %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Class&lt;/h2&gt; &lt;%= s.mc.class %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;
 &lt;h2&gt;Equiped Weapon&lt;/h2&gt; &lt;%= s.mc.eqpWeapon.name %&gt;&lt;br/&gt;&lt;br/&gt;
-&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata></tw-storydata>
+&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata><tw-passagedata pid="6" name="Battle" tags="" position="725,100" size="100,100">&lt;span id=&quot;player-name&quot;&gt;&lt;%= s.mc.name %&gt;&lt;/span&gt;
+&lt;div id=&quot;player-info&quot;&gt;
+    &lt;div id=&quot;player-icon&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;player-stats&quot;&gt;
+        &lt;div id=&quot;current-hp&quot; class=&quot;stat-bar&quot;&gt;
+            &lt;div class=&quot;bar&quot; style=&quot;width: &lt;%= 100 * (s.mc.stats.curHp/s.mc.stats.maxHp) %&gt;%;&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;current-sp&quot; class=&quot;stat-bar&quot;&gt;
+            &lt;div class=&quot;bar&quot; style=&quot;width: 40%;&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;div id=&quot;player-turn&quot; class=&quot;battle-section&quot;&gt;
+    &lt;h2&gt;Your Action&lt;/h2&gt;
+    &lt;div id=&quot;action-menu&quot; class=&quot;battle-menu&quot;&gt;
+        &lt;div class=&quot;battle-opt opt-title&quot;&gt;Actions&lt;/div&gt;
+        &lt;div class=&quot;action battle-opt&quot;&gt;Attack&lt;/div&gt;
+        &lt;div class=&quot;action battle-opt&quot;&gt;Ability&lt;/div&gt;
+        &lt;div class=&quot;action battle-opt&quot;&gt;Defend&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;ability-menu&quot; class=&quot;battle-menu&quot;&gt;
+        &lt;div class=&quot;battle-opt opt-title&quot;&gt;Abilities&lt;/div&gt;
+        &lt;div class=&quot;ability battle-opt&quot;&gt;Test1&lt;/div&gt;
+        &lt;div class=&quot;ability battle-opt&quot;&gt;Test2&lt;/div&gt;
+        &lt;div class=&quot;ability battle-opt&quot;&gt;Test3&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;battle-log&quot;&gt;
+&lt;/div&gt;
+
+&lt;button id=&quot;next-action&quot;&gt;&lt;/button&gt;</tw-passagedata></tw-storydata>
 		<script>
 		(function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";window.either=function(){for(var n=[],t=0;t<arguments.length;t++)if(arguments[t]instanceof Array)for(var r=0;r<arguments[t].length;r++)n.push(arguments[t][r]);else n.push(arguments[t]);return n[_.random(n.length-1)]},window.hasVisited=function(){var n=null;if(1==arguments.length)return null!=(n=window.story.passage(arguments[0]))&&window.story.history.includes(n.id);for(var t=0;t<arguments.length;t++)if(null==(n=window.story.passage(arguments[t]))||0==window.story.history.includes(n.id))return!1;return!0},window.visited=function(){for(var n=[],t=[],r=0;r<arguments.length;r++){var e=window.story.passage(arguments[r]);null!=e&&(t=window.story.history.filter(function(n){return n==e.id})),n.push(t.length)}return Math.min.apply(Math,n)},window.renderToSelector=function(n,t){var r=window.story.passage(t);null!=r&&$(n).html(r.render())},window.getStyles=function(){return $.when.apply($,$.map(arguments,function(n){return $.get(n,function(n){$("<style>"+n+"</style>").appendTo("head")})}))};
