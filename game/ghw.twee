@@ -81,9 +81,8 @@ GHW Games
 </div>
 
 :: Battle-Ally
-<div id="player-info">
+<div id="player-info" class="ally-card">
     <span id="player-name"><%= s.mc.name %></span>
-    <div id="player-icon"></div>
     <div id="player-stats">
         <div id="current-hp" class="stat-bar">
             <div class="bar" style="width: <%= 100 * (s.mc.stats.curHp/s.mc.stats.maxHp) %>%;"></div>
@@ -93,6 +92,12 @@ GHW Games
         </div>
     </div>
 </div>
+
+<!--placeholders-->
+<div class="ally ally-card"></div>
+<div class="ally ally-card"></div>
+<div class="ally ally-card"></div>
+
 
 :: Battle-PlayerTurn
 <h2>Your Action</h2>

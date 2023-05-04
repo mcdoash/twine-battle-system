@@ -70,7 +70,7 @@ form .form-inp * {
 
 /* Battle */
 .battle-section {
-  padding: 2% 5%;
+  padding: 2% 3%;
 }
 
 #top-section {
@@ -87,46 +87,70 @@ form .form-inp * {
   float: left;
 }
 
-#top-section #battle-log {
-  width: 20%;
-  float: left;
-  background-color: #2b2b2b;
+#top-section #ally-info {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  overflow: hidden;
 }
 
-span#player-name {
+#top-section #ally-info .ally-card {
+  margin-left: auto;
+}
+
+#top-section #ally-info .ally-card:not(:last-child) {
+  margin-right: 2%;
+}
+
+#top-section #ally-info .ally-card:first-child {
+  margin-right: 4%;
+}
+
+#top-section #ally-info #player-info {
+  width: 30%;
+  padding: 2%;
+  margin-left: inherit;
+  background-color: #3f3f3f;
+}
+
+#top-section #ally-info #player-info span#player-name {
   font-size: 1.5rem;
 }
 
-#player-info #player-icon {
-  width: 10vw;
-  min-width: 100px;
-  height: 10vw;
-  min-height: 100px;
-  float: left;
-  background-color: #969595;
+#top-section #ally-info #player-info #player-stats {
+  width: 90%;
+  margin: 10px 0;
 }
 
-#player-info #player-stats {
-  width: 40%;
-  float: right;
-}
-
-#player-info #player-stats .stat-bar {
+#top-section #ally-info #player-info #player-stats .stat-bar {
   width: 100%;
   height: 20px;
   margin-bottom: 10px;
   background-color: #676565;
 }
 
-#player-info #player-stats .stat-bar .bar {
+#top-section #ally-info #player-info #player-stats .stat-bar .bar {
   height: 100%;
   background-color: #969595;
 }
 
-#player-info::after {
+#top-section #ally-info #player-info::after {
   content: "";
   clear: both;
   display: table;
+}
+
+#top-section #ally-info .ally {
+  width: 20%;
+  background-color: #676565;
+}
+
+#top-section #battle-log {
+  width: 20%;
+  float: left;
+  background-color: #2b2b2b;
 }
 
 .battle-menu {
@@ -399,9 +423,8 @@ window.p = {
 
     &lt;div id=&quot;enemy-info&quot; class=&quot;battle-section&quot;&gt;
     &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="Battle-Ally" tags="" position="850,100" size="100,100">&lt;div id=&quot;player-info&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="Battle-Ally" tags="" position="850,100" size="100,100">&lt;div id=&quot;player-info&quot; class=&quot;ally-card&quot;&gt;
     &lt;span id=&quot;player-name&quot;&gt;&lt;%= s.mc.name %&gt;&lt;/span&gt;
-    &lt;div id=&quot;player-icon&quot;&gt;&lt;/div&gt;
     &lt;div id=&quot;player-stats&quot;&gt;
         &lt;div id=&quot;current-hp&quot; class=&quot;stat-bar&quot;&gt;
             &lt;div class=&quot;bar&quot; style=&quot;width: &lt;%= 100 * (s.mc.stats.curHp/s.mc.stats.maxHp) %&gt;%;&quot;&gt;&lt;/div&gt;
@@ -410,7 +433,12 @@ window.p = {
             &lt;div class=&quot;bar&quot; style=&quot;width: 40%;&quot;&gt;&lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="Battle-PlayerTurn" tags="" position="975,100" size="100,100">&lt;h2&gt;Your Action&lt;/h2&gt;
+&lt;/div&gt;
+
+&lt;!--placeholders--&gt;
+&lt;div class=&quot;ally ally-card&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ally ally-card&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ally ally-card&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="Battle-PlayerTurn" tags="" position="975,100" size="100,100">&lt;h2&gt;Your Action&lt;/h2&gt;
 &lt;div id=&quot;action-menu&quot; class=&quot;battle-menu&quot;&gt;
     &lt;div class=&quot;battle-opt opt-title&quot;&gt;Actions&lt;/div&gt;
     &lt;div class=&quot;action battle-opt&quot;&gt;Attack&lt;/div&gt;

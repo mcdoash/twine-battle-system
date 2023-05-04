@@ -70,7 +70,7 @@ form {
 
 /* Battle */
 .battle-section {
-    padding: 2% 5%;
+    padding: 2% 3%;
 }
 
 #top-section {
@@ -80,6 +80,53 @@ form {
         width: 80%;
         float: left;
     }
+
+    #ally-info {
+        @include flex;
+        .ally-card {
+            margin-left: auto;
+            &:not(:last-child) { margin-right: 2%; }
+            &:first-child { margin-right: 4%; }
+        }
+
+        #player-info {
+            width: 30%;
+            padding: 2%;
+            margin-left: inherit;
+            background-color: #3f3f3f;
+        
+            span#player-name {
+                font-size: 1.5rem;
+            }
+            #player-stats {
+                width: 90%;
+                margin: 10px 0;
+        
+                .stat-bar {
+                    width: 100%;
+                    height: 20px;
+                    margin-bottom: 10px;
+                    background-color: #676565;
+        
+                    .bar {
+                        height: 100%;
+                        background-color: #969595;
+                    }
+                }
+            }
+            &::after {
+                content: "";
+                clear: both;
+                display: table;
+              }
+        }
+
+        .ally {
+            width: 20%;
+            background-color: #676565;
+        }
+    }
+
     #battle-log {
         width: 20%;
         float: left;
@@ -87,41 +134,7 @@ form {
     }
 }
 
-span#player-name {
-    font-size: 1.5rem;
-}
-#player-info {
-    #player-icon {
-        width: 10vw;
-        min-width: 100px;
-        height: 10vw;
-        min-height: 100px;
-        float: left;
-        background-color: #969595;
-    }
 
-    #player-stats {
-        width: 40%;
-        float: right;
-
-        .stat-bar {
-            width: 100%;
-            height: 20px;
-            margin-bottom: 10px;
-            background-color: #676565;
-
-            .bar {
-                height: 100%;
-                background-color: #969595;
-            }
-        }
-    }
-    &::after {
-        content: "";
-        clear: both;
-        display: table;
-      }
-}
 
 .battle-menu {
     height: 7rem;
