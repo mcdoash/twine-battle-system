@@ -205,6 +205,10 @@ form .form-inp * {
   padding: 1% 10%;
 }
 
+#turn-info #player-turn #action-menu .turn-opt.selected {
+  background-color: #818080;
+}
+
 #turn-info #player-turn #option-list {
   width: 45%;
   max-height: 7.3rem;
@@ -380,7 +384,9 @@ window.b = {
         log = [];
     },
 
-    abilAction() {
+    abilAction(opt) {
+        console.log(opt);
+        $(opt).addClass("selected");
         renderToSelector("#option-list", "Battle-Abilities");
     }
 }
@@ -578,7 +584,7 @@ window.p = {
     &lt;div id=&quot;action-menu&quot; class=&quot;battle-menu&quot;&gt;
         &lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Actions&lt;/div&gt;
         &lt;div class=&quot;action turn-opt&quot;&gt;Attack&lt;/div&gt;
-        &lt;div class=&quot;action turn-opt&quot; onclick=&quot;b.abilAction()&quot;&gt;Ability&lt;/div&gt;
+        &lt;div class=&quot;action turn-opt&quot; onclick=&quot;b.abilAction(this)&quot;&gt;Ability&lt;/div&gt;
         &lt;div class=&quot;action turn-opt&quot;&gt;Defend&lt;/div&gt;
     &lt;/div&gt;
 

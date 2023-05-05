@@ -6,7 +6,9 @@ window.b = {
         log = [];
     },
 
-    abilAction() {
+    abilAction(opt) {
+        console.log(opt);
+        $(opt).addClass("selected");
         renderToSelector("#option-list", "Battle-Abilities");
     }
 }

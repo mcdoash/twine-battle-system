@@ -176,7 +176,10 @@ form {
             width: 25%;
             margin-right: 3%;
 
-            .turn-opt { padding: 1% 10%; }
+            .turn-opt { 
+                padding: 1% 10%; 
+                &.selected { background-color: #818080; }
+            }
         }
 
         #option-list {

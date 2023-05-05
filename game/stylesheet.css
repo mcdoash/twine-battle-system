@@ -193,6 +193,10 @@ form .form-inp * {
   padding: 1% 10%;
 }
 
+#turn-info #player-turn #action-menu .turn-opt.selected {
+  background-color: #818080;
+}
+
 #turn-info #player-turn #option-list {
   width: 45%;
   max-height: 7.3rem;
