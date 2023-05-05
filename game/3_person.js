@@ -3,24 +3,19 @@
 */
 
 window.p = {
-    Person: class {
-        name;
-        class;
-        stats = {
-            maxHp: 0, curHp:0,  maxSp: 0, curSp: 0,
-            def: 0,
-            atk: [0, 0, 0]
-        };
+    Person: class extends Combatant {
+        class;  
+        maxSp; 
+        curSp;
         abilities = [];
         eqpWeapon;
 
-        constructor(n, c, s) {
-            this.name = n;
+        constructor(n, c, hp, sp, d, a) {
+            super(n, hp, d, a)
             this.class = c;
-            this.stats = p.validStats(s);
+            this.maxSp = this.curSp = sp;
             this.abilities = p.setDefaultAbils(this.class);
             this.eqpWeapon = p.setDefaultWeapon(this.class);
-            console.log(this.eqpWeapon);
         }
     },
 
@@ -31,50 +26,27 @@ window.p = {
         //set default stats per class
         let s = {};
         if(c == "Warrior") {
-            s = {
-                maxHp: 50, curHp: 50, maxSp: 25, curSp: 25,
-                def: 15,
-                atk: [15, 10, 5]
-            };
+            window.story.state.mc = new p.Person(n, c, 50, 25, 15, [15, 10, 5]);
         }
         else if(c == "Rouge") {
-            s = {
-                maxHp: 40, curHp: 40, maxSp: 35, curSp: 35,
-                def: 10,
-                atk: [10, 15, 5]
-            };
-
+            window.story.state.mc = new p.Person(n, c, 40, 35, 10, [10, 15, 5]);
         }
         else if(c == "Mage") {
-            s = {
-                maxHp: 30, curHp: 30, maxSp: 45, curSp: 45,
-                def: 5,
-                atk: [5, 10, 15]
-            };
+            window.story.state.mc = new p.Person(n, c, 30, 45, 5, [5, 10, 15]);
         }
 
-        //create player char
-        window.story.state.mc = new p.Person(n, c, s);
         e.preventDefault();
         window.story.show("Show Player Data");
     },
     
-    //ensure stats are within valid range
-    validStats(stats) {
-        Object.keys(stats).forEach(s => {
-            if(s < 0) s = 0;
-            if(s > 100) s = 100;
-        });
-        return stats;
-    },
     //return a list of all stats
     printStats(p) {
-        return `<b>maxHp:</b> ${p.stats.maxHp}<br/>
-                <b>maxSP:</b> ${p.stats.maxSp}<br/>
-                <b>DEF:</b> ${p.stats.def}<br/>
-                <b>STR:</b> ${p.stats.atk[STR]}<br/>
-                <b>DEX:</b> ${p.stats.atk[DEX]}<br/>
-                <b>MAG:</b> ${p.stats.atk[MAG]}<br/>`;
+        return `<b>maxHp:</b> ${p.maxHp}<br/>
+                <b>maxSP:</b> ${p.maxSp}<br/>
+                <b>DEF:</b> ${p.def}<br/>
+                <b>STR:</b> ${p.atk[STR]}<br/>
+                <b>DEX:</b> ${p.atk[DEX]}<br/>
+                <b>MAG:</b> ${p.atk[MAG]}<br/>`;
     },
 
     setDefaultAbils(pClass) {
