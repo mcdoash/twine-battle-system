@@ -19,7 +19,7 @@
 
 html {
   font-family: "Arial";
-  font-size: 25px;
+  font-size: 20px;
 }
 
 body {
@@ -206,8 +206,8 @@ form .form-inp * {
 }
 
 #turn-info #player-turn #option-list {
-  width: 65%;
-  max-height: 250px;
+  width: 45%;
+  max-height: 7.3rem;
   background-color: #969595;
 }
 
@@ -260,6 +260,11 @@ form .form-inp * {
 
 #turn-info #player-turn #option-list .turn-opt .opt-desc {
   width: 100%;
+}
+
+#turn-info #player-turn #action-desc {
+  width: 20%;
+  background-color: #3f3f3f;
 }
 
 #enemy-info {
@@ -366,7 +371,30 @@ const weapons = {
         stat: MAG
     }
 };
-/* twine-user-script #4: "person.js" */
+/* twine-user-script #4: "battle.js" */
+window.b = {
+    Battle: class {
+        turnNum = 1;
+        //allies = [];
+        enemies = [];
+        log = [];
+    },
+
+    abilAction() {
+        renderToSelector("#option-list", "Battle-Abilities");
+    }
+}
+
+/*
+//array num + 1 = turn num
+turn = {
+    //list of all ally actions
+    allyPhase = [];
+    //list of all enemy actions
+    enemyPhase = [];
+}
+*/
+/* twine-user-script #5: "person.js" */
 /*
  * Class and functions for player/ally characters
 */
@@ -550,19 +578,25 @@ window.p = {
     &lt;div id=&quot;action-menu&quot; class=&quot;battle-menu&quot;&gt;
         &lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Actions&lt;/div&gt;
         &lt;div class=&quot;action turn-opt&quot;&gt;Attack&lt;/div&gt;
-        &lt;div class=&quot;action turn-opt&quot;&gt;Ability&lt;/div&gt;
+        &lt;div class=&quot;action turn-opt&quot; onclick=&quot;b.abilAction()&quot;&gt;Ability&lt;/div&gt;
         &lt;div class=&quot;action turn-opt&quot;&gt;Defend&lt;/div&gt;
     &lt;/div&gt;
 
     &lt;div id=&quot;option-list&quot; class=&quot;battle-menu&quot;&gt;
-        &lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Abilities&lt;/div&gt;
-        &lt;% 
-            s.mc.abilities.forEach(a =&gt; {
-                print(&#39;&lt;div class=&quot;action-opt turn-opt&quot;&gt;&lt;span class=&quot;opt-title&quot;&gt;&#39; + a.name + &#39;&lt;/span&gt;&lt;div class=&quot;opt-stats&quot;&gt;&lt;span class=&quot;opt-cost&quot;&gt;&#39; + a.sp + &#39; SP&lt;/span&gt;&lt;span class=&quot;opt-dmg&quot;&gt;&#39; + a.dmg + &#39; DMG&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;opt-desc&quot;&gt;&#39; + a.desc + &#39;&lt;/p&gt;&lt;/div&gt;&#39;);         
-            });
-        %&gt;
+        &lt;!--Populated based on action choosen
+        &lt;%= story.render(&quot;Battle-Abilities&quot;) %&gt;--&gt;
+        &lt;div style=&quot;height: 7.3rem;&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Battle-Enemies" tags="" position="1100,100" size="100,100">&lt;div id=&quot;enemy-desc&quot;&gt;
+
+    &lt;div id=&quot;action-desc&quot;&gt;
+        
+    &lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Battle-Abilities" tags="" position="1100,100" size="100,100">&lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Abilities&lt;/div&gt;
+&lt;% 
+s.mc.abilities.forEach(a =&gt; {
+    print(&#39;&lt;div class=&quot;action-opt turn-opt&quot;&gt;&lt;span class=&quot;opt-title&quot;&gt;&#39; + a.name + &#39;&lt;/span&gt;&lt;div class=&quot;opt-stats&quot;&gt;&lt;span class=&quot;opt-cost&quot;&gt;&#39; + a.sp + &#39; SP&lt;/span&gt;&lt;span class=&quot;opt-dmg&quot;&gt;&#39; + a.dmg + &#39; DMG&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;opt-desc&quot;&gt;&#39; + a.desc + &#39;&lt;/p&gt;&lt;/div&gt;&#39;);         
+});
+%&gt;</tw-passagedata><tw-passagedata pid="10" name="Battle-Enemies" tags="" position="1225,100" size="100,100">&lt;div id=&quot;enemy-desc&quot;&gt;
     &lt;span id=&quot;enemy-title&quot;&gt;Oppenents&lt;/span&gt;
     &lt;p&gt;&lt;/p&gt;
 &lt;/div&gt;

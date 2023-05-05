@@ -108,19 +108,29 @@ GHW Games
     <div id="action-menu" class="battle-menu">
         <div class="turn-opt turn-opt-title">Actions</div>
         <div class="action turn-opt">Attack</div>
-        <div class="action turn-opt">Ability</div>
+        <div class="action turn-opt" onclick="b.abilAction()">Ability</div>
         <div class="action turn-opt">Defend</div>
     </div>
 
     <div id="option-list" class="battle-menu">
-        <div class="turn-opt turn-opt-title">Abilities</div>
-        <% 
-            s.mc.abilities.forEach(a => {
-                print('<div class="action-opt turn-opt"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
-            });
-        %>
+        <!--Populated based on action choosen
+        <%= story.render("Battle-Abilities") %>-->
+        <div style="height: 7.3rem;"></div>
+    </div>
+
+    <div id="action-desc">
+        
     </div>
 </div>
+
+:: Battle-Abilities
+<div class="turn-opt turn-opt-title">Abilities</div>
+<% 
+s.mc.abilities.forEach(a => {
+    print('<div class="action-opt turn-opt"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
+});
+%>
+
 
 :: Battle-Enemies
 <div id="enemy-desc">

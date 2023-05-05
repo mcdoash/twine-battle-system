@@ -16,7 +16,7 @@
     
 html {
     font-family: "Arial";
-    font-size: 25px;
+    font-size: 20px;
 }
 
 body {
@@ -180,8 +180,8 @@ form {
         }
 
         #option-list {
-            width: 65%;
-            max-height: 250px;
+            width: 45%;
+            max-height: 7.3rem;
             background-color: #969595;
 
             .turn-opt { 
@@ -215,6 +215,10 @@ form {
                     width: 100%;
                 }
             }
+        }
+        #action-desc {
+            width: 20%;
+            background-color: #3f3f3f;
         }
     }   
 }
