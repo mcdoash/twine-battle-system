@@ -7,7 +7,7 @@
     "ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502",
     "format": "Snowman",
     "format-version": "2.0.0",
-    "start": "Battle"
+    "start": "Battle Test"
 }
 
 :: StoryTitle
@@ -57,6 +57,12 @@ GHW Games
 <h2>Abilities</h2> <%= p.printAbils(s.mc) %><br/>
 
 
+
+:: Battle Test
+<% b.curBattle = new b.Battle() %>
+<% b.startUserTurn() %>
+<%= story.render("Battle") %>
+
 :: Battle
 <div id="battle">
     <div id="top-section">
@@ -70,8 +76,6 @@ GHW Games
                 <div id="player-turn">
                     <%= story.render("Battle-PlayerTurn") %>
                 </div>
-
-                <button id="next-action"></button>
             </div>
         </div>
 
@@ -88,10 +92,10 @@ GHW Games
     <span id="player-name"><%= s.mc.name %></span>
     <div id="player-stats">
         <div id="current-hp" class="stat-bar">
-            <div class="bar" style="width: <%= 100 * (s.mc.stats.curHp/s.mc.stats.maxHp) %>%;"></div>
+            <div class="bar" style="width: <%= 100 * (s.mc.curHp/s.mc.maxHp) %>%;"></div>
         </div>
         <div id="current-sp" class="stat-bar">
-            <div class="bar" style="width: <%= 100 * (s.mc.stats.curSp/s.mc.stats.maxSp) %>%;"></div>
+            <div class="bar" style="width: <%= 100 * (s.mc.curSp/s.mc.maxSp) %>%;"></div>
         </div>
     </div>
 </div>
@@ -107,19 +111,20 @@ GHW Games
 <div class="turn-sections">
     <div id="action-menu" class="battle-menu">
         <div class="turn-opt turn-opt-title">Actions</div>
-        <div class="action turn-opt">Attack</div>
+        <div class="action turn-opt" onclick="b.atkAction(this)">Attack</div>
         <div class="action turn-opt" onclick="b.abilAction(this)">Ability</div>
         <div class="action turn-opt">Defend</div>
     </div>
 
     <div id="option-list" class="battle-menu">
-        <!--Populated based on action choosen
-        <%= story.render("Battle-Abilities") %>-->
+        <!--Populated based on action choosen-->
         <div style="height: 7.3rem;"></div>
     </div>
-
-    <div id="action-desc">
-        
+    
+    <div id="action-desc" class="battle-menu">
+        <!--Populated when action is selected-->
+        <p>Cast Fireball at Enemy1 for 12 damage?</p>
+        <button id="next-action">Confirm</button>
     </div>
 </div>
 
