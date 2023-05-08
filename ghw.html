@@ -447,15 +447,7 @@ const abils = {
         stat: STR
     }
 };
-/* twine-user-script #3: "2_attack-list.js" */
-// Enemy attacks
-const enemyAtks = {
-    quickHit: {
-        desc: "uses quick attack",
-        dmg: 1,
-    }
-}
-/* twine-user-script #4: "2_combatant.js" */
+/* twine-user-script #3: "2_combatant.js" */
 class Combatant {
     name;
     maxHp; 
@@ -477,7 +469,7 @@ function validStats(s) {
     if(s > 100) s = 100;
     return s;
 }
-/* twine-user-script #5: "2_weapon-list.js" */
+/* twine-user-script #4: "2_weapon-list.js" */
 const weapons = {
     simpleSword: {
         name: "Simple Sword",
@@ -498,7 +490,7 @@ const weapons = {
         stat: MAG
     }
 };
-/* twine-user-script #6: "3_person.js" */
+/* twine-user-script #5: "3_person.js" */
 /*
  * Class and functions for player/ally characters
 */
@@ -589,28 +581,28 @@ window.p = {
         return a.dmg * p.atk[a.stat];
     }
 } 
-/* twine-user-script #7: "4_enemy.js" */
-class Enemy extends Combatant {
-    type;
-    sprite = ""; //implement later
-    attacks = [];
+/* twine-user-script #6: "4_enemy.js" */
+window.e = {
+        Enemy: class extends Combatant {
+        type;
+        sprite = ""; //implement later
+        attacks = [];
 
-    constructor(n, t, hp, d, atk, a) {
-        super(n, hp, d, atk);
-        this.type = t;
-        this.attacks = a;
+        constructor(n, t, hp, d, atk, a) {
+            super(n, hp, d, atk);
+            this.type = t;
+            this.attacks = a;
+        }
+    },
+    // Enemy attacks
+    enemyAtks: {
+        quickHit: {
+            desc: "uses quick attack",
+            dmg: 1,
+        }
     }
 }
-
-let testEnemy = new Enemy(
-    "Small Slime",
-    "Slime",
-    15, //hp
-    3, //def
-    5, //atk
-    [enemyAtks.quickHit]
-);
-/* twine-user-script #8: "battle.js" */
+/* twine-user-script #7: "battle.js" */
 window.b = {
     curBattle: null,
     curAction: null,
@@ -620,6 +612,8 @@ window.b = {
         //allies = [];
         enemies = [];
         log = [];
+
+        addEnemy(e) { this.enemies.push(e); }
     },
 
     Action: class {
@@ -658,8 +652,16 @@ window.b = {
     setSelected(opt) {  $(opt).addClass("selected"); },
 
     setupEnemySel() {
+        $(".enemy-card").on("click", function(e) {
+            b.selectEnemy($(this).attr("id"));
+        });
+
         $("#enemy-info").addClass("dim");
         $("#top-section .dimmer").show();
+    },
+    selectEnemy(i) {
+        this.curAction.target = this.curBattle.enemies[i];
+        console.log(this.curAction.target);
     },
 
     endAction() {
@@ -713,7 +715,28 @@ turn = {
 &lt;h2&gt;Class&lt;/h2&gt; &lt;%= s.mc.class %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;
 &lt;h2&gt;Equiped Weapon&lt;/h2&gt; &lt;%= s.mc.eqpWeapon.name %&gt;&lt;br/&gt;&lt;br/&gt;
-&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata><tw-passagedata pid="6" name="Battle Test" tags="" position="725,100" size="100,100">&lt;% b.curBattle = new b.Battle() %&gt;
+&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata><tw-passagedata pid="6" name="Battle Test" tags="" position="725,100" size="100,100">&lt;% 
+b.curBattle = new b.Battle() 
+const testEnemy1 = new e.Enemy(
+    &quot;Small Slime&quot;,
+    &quot;Slime&quot;,
+    15, //hp
+    3, //def
+    5, //atk
+    [e.enemyAtks.quickHit]
+);
+const testEnemy2 = new e.Enemy(
+    &quot;Medium Slime&quot;,
+    &quot;Slime&quot;,
+    20, //hp
+    5, //def
+    7, //atk
+    [e.enemyAtks.quickHit]
+);
+b.curBattle.addEnemy(testEnemy1);
+b.curBattle.addEnemy(testEnemy2);
+b.curBattle.addEnemy(testEnemy1);
+%&gt;
 &lt;% b.startUserAction() %&gt;
 &lt;%= story.render(&quot;Battle&quot;) %&gt;</tw-passagedata><tw-passagedata pid="7" name="Battle" tags="" position="850,100" size="100,100">&lt;div id=&quot;battle&quot;&gt;
     &lt;div id=&quot;top-section&quot;&gt;
@@ -784,43 +807,11 @@ s.mc.abilities.forEach(a =&gt; {
     &lt;p&gt;&lt;/p&gt;
 &lt;/div&gt;
 
-&lt;!--Placeholders, to implement--&gt;
-&lt;div class=&quot;enemy-card&quot;&gt;
-    &lt;div class=&quot;card-info&quot;&gt;
-        &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
-        &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
-        &lt;div class=&quot;enemy-stats&quot;&gt;
-            &lt;span&gt;HP:&lt;/span&gt;
-            &lt;div class=&quot;current-hp stat-bar&quot;&gt;
-                &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;enemy-card&quot;&gt;
-    &lt;div class=&quot;card-info&quot;&gt;
-        &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
-        &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
-        &lt;div class=&quot;enemy-stats&quot;&gt;
-            &lt;span&gt;HP:&lt;/span&gt;
-            &lt;div class=&quot;current-hp stat-bar&quot;&gt;
-                &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;enemy-card&quot;&gt;
-    &lt;div class=&quot;card-info&quot;&gt;
-        &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
-        &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
-        &lt;div class=&quot;enemy-stats&quot;&gt;
-            &lt;span&gt;HP:&lt;/span&gt;
-            &lt;div class=&quot;current-hp stat-bar&quot;&gt;
-                &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata></tw-storydata>
+&lt;%
+b.curBattle.enemies.forEach((e, i) =&gt; {
+    print(&#39;&lt;div id=&quot;&#39; + i + &#39;&quot; class=&quot;enemy-card&quot;&gt;&lt;div class=&quot;card-info&quot;&gt;&lt;span class=&quot;enemy-name&quot;&gt;&#39; + e.name + &#39;&lt;/span&gt;&lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;&lt;div class=&quot;enemy-stats&quot;&gt;&lt;span&gt;HP:&lt;/span&gt;&lt;div class=&quot;current-hp stat-bar&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;width: &#39; + e.curHp/e.hp + &#39;%;&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#39;)
+});
+%&gt;</tw-passagedata></tw-storydata>
 		<script>
 		(function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";window.either=function(){for(var n=[],t=0;t<arguments.length;t++)if(arguments[t]instanceof Array)for(var r=0;r<arguments[t].length;r++)n.push(arguments[t][r]);else n.push(arguments[t]);return n[_.random(n.length-1)]},window.hasVisited=function(){var n=null;if(1==arguments.length)return null!=(n=window.story.passage(arguments[0]))&&window.story.history.includes(n.id);for(var t=0;t<arguments.length;t++)if(null==(n=window.story.passage(arguments[t]))||0==window.story.history.includes(n.id))return!1;return!0},window.visited=function(){for(var n=[],t=[],r=0;r<arguments.length;r++){var e=window.story.passage(arguments[r]);null!=e&&(t=window.story.history.filter(function(n){return n==e.id})),n.push(t.length)}return Math.min.apply(Math,n)},window.renderToSelector=function(n,t){var r=window.story.passage(t);null!=r&&$(n).html(r.render())},window.getStyles=function(){return $.when.apply($,$.map(arguments,function(n){return $.get(n,function(n){$("<style>"+n+"</style>").appendTo("head")})}))};

@@ -7,6 +7,8 @@ window.b = {
         //allies = [];
         enemies = [];
         log = [];
+
+        addEnemy(e) { this.enemies.push(e); }
     },
 
     Action: class {
@@ -45,8 +47,16 @@ window.b = {
     setSelected(opt) {  $(opt).addClass("selected"); },
 
     setupEnemySel() {
+        $(".enemy-card").on("click", function(e) {
+            b.selectEnemy($(this).attr("id"));
+        });
+
         $("#enemy-info").addClass("dim");
         $("#top-section .dimmer").show();
+    },
+    selectEnemy(i) {
+        this.curAction.target = this.curBattle.enemies[i];
+        console.log(this.curAction.target);
     },
 
     endAction() {

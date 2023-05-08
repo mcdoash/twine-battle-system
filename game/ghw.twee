@@ -61,7 +61,7 @@ GHW Games
 :: Battle Test
 <% 
 b.curBattle = new b.Battle() 
-const testEnemy = new e.Enemy(
+const testEnemy1 = new e.Enemy(
     "Small Slime",
     "Slime",
     15, //hp
@@ -69,7 +69,17 @@ const testEnemy = new e.Enemy(
     5, //atk
     [e.enemyAtks.quickHit]
 );
-b.curBattle.addEnemy(testEnemy);
+const testEnemy2 = new e.Enemy(
+    "Medium Slime",
+    "Slime",
+    20, //hp
+    5, //def
+    7, //atk
+    [e.enemyAtks.quickHit]
+);
+b.curBattle.addEnemy(testEnemy1);
+b.curBattle.addEnemy(testEnemy2);
+b.curBattle.addEnemy(testEnemy1);
 %>
 <% b.startUserAction() %>
 <%= story.render("Battle") %>
@@ -158,40 +168,8 @@ s.mc.abilities.forEach(a => {
     <p></p>
 </div>
 
-<!--Placeholders, to implement (add init onclick info)-->
-<div id="0" class="enemy-card">
-    <div class="card-info">
-        <span class="enemy-name">EnemyName</span>
-        <div class="enemy-sprite"></div>
-        <div class="enemy-stats">
-            <span>HP:</span>
-            <div class="current-hp stat-bar">
-                <div class="bar" style="width: 50%;"></div>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="1" class="enemy-card">
-    <div class="card-info">
-        <span class="enemy-name">EnemyName</span>
-        <div class="enemy-sprite"></div>
-        <div class="enemy-stats">
-            <span>HP:</span>
-            <div class="current-hp stat-bar">
-                <div class="bar" style="width: 50%;"></div>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="2" class="enemy-card">
-    <div class="card-info">
-        <span class="enemy-name">EnemyName</span>
-        <div class="enemy-sprite"></div>
-        <div class="enemy-stats">
-            <span>HP:</span>
-            <div class="current-hp stat-bar">
-                <div class="bar" style="width: 50%;"></div>
-            </div>
-        </div>
-    </div>
-</div>
+<%
+b.curBattle.enemies.forEach((e, i) => {
+    print('<div id="' + i + '" class="enemy-card"><div class="card-info"><span class="enemy-name">' + e.name + '</span><div class="enemy-sprite"></div><div class="enemy-stats"><span>HP:</span><div class="current-hp stat-bar"><div class="bar" style="width: ' + e.curHp/e.hp + '%;"></div></div></div></div></div>')
+});
+%>
