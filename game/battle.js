@@ -28,7 +28,6 @@ window.b = {
 
     atkAction(opt) {
         this.setSelected(opt);
-        
         this.curAction.item = window.p.getWeaponName(this.curAction.actor);
         this.curAction.desc = `attacks with ${this.curAction.item}`;
         this.curAction.dmg = window.p.getWeaponDmg(this.curAction.actor);
@@ -57,6 +56,8 @@ window.b = {
     },
     selectEnemy(i) {
         this.curAction.target = this.curBattle.enemies[i];
+        this.curAction.dmg = Math.round(this.curAction.dmg - (this.curAction.target.def/100));
+
         this.showActionConf();
 
         //End enemy selection mode
