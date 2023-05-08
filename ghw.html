@@ -197,8 +197,8 @@ form .form-inp * {
 }
 
 #turn-info #player-turn #action-menu {
-  width: 25%;
-  margin-right: 3%;
+  width: 20%;
+  margin-right: 2%;
 }
 
 #turn-info #player-turn #action-menu .turn-opt {
@@ -267,8 +267,32 @@ form .form-inp * {
 }
 
 #turn-info #player-turn #action-desc {
-  width: 20%;
-  background-color: #3f3f3f;
+  width: 30%;
+  height: 7.3rem;
+  margin-left: 3%;
+  position: relative;
+  background-color: #000000;
+}
+
+#turn-info #player-turn #action-desc button#next-action {
+  min-width: 100%;
+  margin: 0 auto;
+  padding: 2% 4%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-variant-caps: all-petite-caps;
+  color: #dddddd;
+  background-color: #676565;
+  border: 2px solid #292929;
+}
+
+#turn-info #player-turn #action-desc button#next-action:hover {
+  background-color: #969595;
 }
 
 #enemy-info {
@@ -309,7 +333,7 @@ form .form-inp * {
   margin: 6% 4% 10%;
   background-color: #969595;
 }
-/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "__utility.js" */
+/*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "1_utility.js" */
 const STR = 0, DEX = 1, MAG = 2;
 
 window.setup = window.setup || {};
@@ -330,8 +354,9 @@ $(window).on("sm.story.started", function () {
   //renderToSelector("#sidebar", "Sidebar");
   renderToSelector("header", "Header");
 });
-/* twine-user-script #2: "_ability-list.js" */
+/* twine-user-script #2: "2_ability-list.js" */
 const abils = {
+    /* MAGE */
     fireball: {
         name: "Fireball",
         desc: "Hurl a huge fireball at the enemy.",
@@ -339,6 +364,8 @@ const abils = {
         sp: 10,
         stat: MAG
     },
+
+    /* ROUGE */
     arrowBarrage: {
         name: "Arrow Barrage",
         desc: "Shoot a barrage of arrows at a foe.",
@@ -346,6 +373,8 @@ const abils = {
         sp: 10,
         stat: DEX
     },
+
+    /* WARRIOR */
     mightyStrike: {
         name: "Mighty Strike",
         desc: "Add tremendous power to a single blow.",
@@ -354,7 +383,37 @@ const abils = {
         stat: STR
     }
 };
-/* twine-user-script #3: "_weapon-list.js" */
+/* twine-user-script #3: "2_attack-list.js" */
+// Enemy attacks
+const enemyAtks = {
+    quickHit: {
+        desc: "uses quick attack",
+        dmg: 1,
+    }
+}
+/* twine-user-script #4: "2_combatant.js" */
+class Combatant {
+    name;
+    maxHp; 
+    curHp;
+    def;
+    atk;
+
+    constructor(n, h, d, a) {
+        this.name = n;
+        this.maxHp = this.curHp = validStats(h);
+        this.def = validStats(d);
+        this.atk = validStats(a);
+    }
+}
+
+//ensure stats are within valid range
+function validStats(s) {
+    if(s < 1) s = 1;
+    if(s > 100) s = 100;
+    return s;
+}
+/* twine-user-script #5: "2_weapon-list.js" */
 const weapons = {
     simpleSword: {
         name: "Simple Sword",
@@ -375,55 +434,25 @@ const weapons = {
         stat: MAG
     }
 };
-/* twine-user-script #4: "battle.js" */
-window.b = {
-    Battle: class {
-        turnNum = 1;
-        //allies = [];
-        enemies = [];
-        log = [];
-    },
-
-    abilAction(opt) {
-        console.log(opt);
-        $(opt).addClass("selected");
-        renderToSelector("#option-list", "Battle-Abilities");
-    }
-}
-
-/*
-//array num + 1 = turn num
-turn = {
-    //list of all ally actions
-    allyPhase = [];
-    //list of all enemy actions
-    enemyPhase = [];
-}
-*/
-/* twine-user-script #5: "person.js" */
+/* twine-user-script #6: "3_person.js" */
 /*
  * Class and functions for player/ally characters
 */
 
 window.p = {
-    Person: class {
-        name;
-        class;
-        stats = {
-            maxHp: 0, curHp:0,  maxSp: 0, curSp: 0,
-            def: 0,
-            atk: [0, 0, 0]
-        };
+    Person: class extends Combatant {
+        class;  
+        maxSp; 
+        curSp;
         abilities = [];
         eqpWeapon;
 
-        constructor(n, c, s) {
-            this.name = n;
+        constructor(n, c, hp, sp, d, a) {
+            super(n, hp, d, a);
             this.class = c;
-            this.stats = p.validStats(s);
+            this.maxSp = this.curSp = sp;
             this.abilities = p.setDefaultAbils(this.class);
             this.eqpWeapon = p.setDefaultWeapon(this.class);
-            console.log(this.eqpWeapon);
         }
     },
 
@@ -434,50 +463,27 @@ window.p = {
         //set default stats per class
         let s = {};
         if(c == "Warrior") {
-            s = {
-                maxHp: 50, curHp: 50, maxSp: 25, curSp: 25,
-                def: 15,
-                atk: [15, 10, 5]
-            };
+            window.story.state.mc = new p.Person(n, c, 50, 25, 15, [15, 10, 5]);
         }
         else if(c == "Rouge") {
-            s = {
-                maxHp: 40, curHp: 40, maxSp: 35, curSp: 35,
-                def: 10,
-                atk: [10, 15, 5]
-            };
-
+            window.story.state.mc = new p.Person(n, c, 40, 35, 10, [10, 15, 5]);
         }
         else if(c == "Mage") {
-            s = {
-                maxHp: 30, curHp: 30, maxSp: 45, curSp: 45,
-                def: 5,
-                atk: [5, 10, 15]
-            };
+            window.story.state.mc = new p.Person(n, c, 30, 45, 5, [5, 10, 15]);
         }
 
-        //create player char
-        window.story.state.mc = new p.Person(n, c, s);
         e.preventDefault();
         window.story.show("Show Player Data");
     },
     
-    //ensure stats are within valid range
-    validStats(stats) {
-        Object.keys(stats).forEach(s => {
-            if(s < 0) s = 0;
-            if(s > 100) s = 100;
-        });
-        return stats;
-    },
     //return a list of all stats
     printStats(p) {
-        return `<b>maxHp:</b> ${p.stats.maxHp}<br/>
-                <b>maxSP:</b> ${p.stats.maxSp}<br/>
-                <b>DEF:</b> ${p.stats.def}<br/>
-                <b>STR:</b> ${p.stats.atk[STR]}<br/>
-                <b>DEX:</b> ${p.stats.atk[DEX]}<br/>
-                <b>MAG:</b> ${p.stats.atk[MAG]}<br/>`;
+        return `<b>maxHp:</b> ${p.maxHp}<br/>
+                <b>maxSP:</b> ${p.maxSp}<br/>
+                <b>DEF:</b> ${p.def}<br/>
+                <b>STR:</b> ${p.atk[STR]}<br/>
+                <b>DEX:</b> ${p.atk[DEX]}<br/>
+                <b>MAG:</b> ${p.atk[MAG]}<br/>`;
     },
 
     setDefaultAbils(pClass) {
@@ -509,9 +515,107 @@ window.p = {
         else if(pClass == "Mage") {
             return weapons.simpleStaff;
         }
+    },
+
+
+    getWeaponName(p) { return p.eqpWeapon.name; },
+    getWeaponDmg(p) { return p.eqpWeapon.dmg; },
+
+    getAbilDmg(p, a) {
+        return a.dmg * p.atk[a.stat];
     }
 } 
-</script><tw-passagedata pid="1" name="Header" tags="" position="100,100" size="100,100">&lt;h1&gt;GHW Test Game&lt;/h1&gt;</tw-passagedata><tw-passagedata pid="2" name="Sidebar" tags="" position="225,100" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="350,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
+/* twine-user-script #7: "4_enemy.js" */
+class Enemy extends Combatant {
+    type;
+    //sprite
+    attacks = [];
+
+    constructor(n, t, hp, d, atk, a) {
+        super(n, hp, d, atk);
+        this.type = t;
+        this.attacks = a;
+    }
+}
+
+let testEnemy = new Enemy(
+    "Small Slime",
+    "Slime",
+    15, //hp
+    3, //def
+    5, //atk
+    [enemyAtks.quickHit]
+);
+/* twine-user-script #8: "battle.js" */
+window.b = {
+    curBattle: null,
+    curAction: null,
+
+    Battle: class {
+        turnNum = 1;
+        //allies = [];
+        enemies = [];
+        log = [];
+    },
+
+    Action: class {
+        actor; //who's doing the action
+        item; //abil, weapon, etc
+        desc;
+        target;
+        dmg;
+
+        constructor(a) { this.actor = a; }
+    },
+
+    startUserAction() {
+        this.curAction 
+        = new this.Action(window.story.state.mc);
+    },
+
+    atkAction(opt) {
+        this.setSelected(opt);
+        
+        this.curAction.item = window.p.getWeaponName(this.curAction.actor);
+        this.curAction.desc = `attacks with ${this.curAction.item}`;
+        this.curAction.dmg = window.p.getWeaponDmg(this.curAction.actor);
+
+        //temp
+        this.curAction.target = {name: "Small Slime"};
+        this.showActionConf();
+        /*this.curAction.desc = `attaked with ${this.curAction.actor.eqpWeapon.name}`;
+        this.curAction.dmg = this.curAction.actor.eqpWeapon.dmg;*/
+        
+        //this.selectEnemy();
+    },
+    abilAction(opt) {
+        this.setSelected(opt);
+        renderToSelector("#option-list", "Battle-Abilities");
+    },
+    setSelected(opt) {  $(opt).addClass("selected"); },
+
+    endAction() {
+        //unshift
+        const actLog = this.curAction.actor.name + " " + this.curAction.desc + "! <br/>" + this.curAction.target.name + " took " + this.curAction.dmg + " damage.";
+        this.curAction.log.push(actLog);
+        showActionDesc(actLog);
+    },
+
+    showActionConf() {
+        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curAction.target.name + " for " + this.curAction.dmg + " damage?")
+    },
+    showActionDesc(desc) { $("#action-desc p").html(desc); }
+}
+
+/*
+//array num + 1 = turn num
+turn = {
+    //list of all ally actions
+    allyPhase = [];
+    //list of all enemy actions
+    enemyPhase = [];
+}
+*/</script><tw-passagedata pid="1" name="Header" tags="" position="100,100" size="100,100">&lt;h1&gt;GHW Test Game&lt;/h1&gt;</tw-passagedata><tw-passagedata pid="2" name="Sidebar" tags="" position="225,100" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="350,100" size="100,100">&lt;h1&gt;New Character&lt;/h1&gt;
 &lt;form id=&quot;mcForm&quot; onsubmit=&quot;p.newChar(event)&quot;&gt;
     &lt;div class=&quot;form-inp&quot;&gt;
         &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;
@@ -541,7 +645,9 @@ window.p = {
 &lt;h2&gt;Class&lt;/h2&gt; &lt;%= s.mc.class %&gt;&lt;br/&gt;&lt;br/&gt;
 &lt;h2&gt;Stats&lt;/h2&gt; &lt;%= p.printStats(s.mc) %&gt;&lt;br/&gt;
 &lt;h2&gt;Equiped Weapon&lt;/h2&gt; &lt;%= s.mc.eqpWeapon.name %&gt;&lt;br/&gt;&lt;br/&gt;
-&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata><tw-passagedata pid="6" name="Battle" tags="" position="725,100" size="100,100">&lt;div id=&quot;battle&quot;&gt;
+&lt;h2&gt;Abilities&lt;/h2&gt; &lt;%= p.printAbils(s.mc) %&gt;&lt;br/&gt;</tw-passagedata><tw-passagedata pid="6" name="Battle Test" tags="" position="725,100" size="100,100">&lt;% b.curBattle = new b.Battle() %&gt;
+&lt;% b.startUserAction() %&gt;
+&lt;%= story.render(&quot;Battle&quot;) %&gt;</tw-passagedata><tw-passagedata pid="7" name="Battle" tags="" position="850,100" size="100,100">&lt;div id=&quot;battle&quot;&gt;
     &lt;div id=&quot;top-section&quot;&gt;
         &lt;div id=&quot;top-play&quot;&gt;
 
@@ -553,8 +659,6 @@ window.p = {
                 &lt;div id=&quot;player-turn&quot;&gt;
                     &lt;%= story.render(&quot;Battle-PlayerTurn&quot;) %&gt;
                 &lt;/div&gt;
-
-                &lt;button id=&quot;next-action&quot;&gt;&lt;/button&gt;
             &lt;/div&gt;
         &lt;/div&gt;
 
@@ -564,14 +668,14 @@ window.p = {
     &lt;div id=&quot;enemy-info&quot; class=&quot;battle-section&quot;&gt;
         &lt;%= story.render(&quot;Battle-Enemies&quot;) %&gt;
     &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="Battle-Ally" tags="" position="850,100" size="100,100">&lt;div id=&quot;player-info&quot; class=&quot;ally-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="Battle-Ally" tags="" position="975,100" size="100,100">&lt;div id=&quot;player-info&quot; class=&quot;ally-card&quot;&gt;
     &lt;span id=&quot;player-name&quot;&gt;&lt;%= s.mc.name %&gt;&lt;/span&gt;
     &lt;div id=&quot;player-stats&quot;&gt;
         &lt;div id=&quot;current-hp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: &lt;%= 100 * (s.mc.stats.curHp/s.mc.stats.maxHp) %&gt;%;&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;bar&quot; style=&quot;width: &lt;%= 100 * (s.mc.curHp/s.mc.maxHp) %&gt;%;&quot;&gt;&lt;/div&gt;
         &lt;/div&gt;
         &lt;div id=&quot;current-sp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: &lt;%= 100 * (s.mc.stats.curSp/s.mc.stats.maxSp) %&gt;%;&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;bar&quot; style=&quot;width: &lt;%= 100 * (s.mc.curSp/s.mc.maxSp) %&gt;%;&quot;&gt;&lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;
@@ -579,30 +683,30 @@ window.p = {
 &lt;!--placeholders--&gt;
 &lt;div class=&quot;ally ally-card&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;ally ally-card&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;ally ally-card&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="Battle-PlayerTurn" tags="" position="975,100" size="100,100">&lt;span class=&quot;turn-title&quot;&gt;Your Action&lt;/span&gt;
+&lt;div class=&quot;ally ally-card&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Battle-PlayerTurn" tags="" position="1100,100" size="100,100">&lt;span class=&quot;turn-title&quot;&gt;Your Action&lt;/span&gt;
 &lt;div class=&quot;turn-sections&quot;&gt;
     &lt;div id=&quot;action-menu&quot; class=&quot;battle-menu&quot;&gt;
         &lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Actions&lt;/div&gt;
-        &lt;div class=&quot;action turn-opt&quot;&gt;Attack&lt;/div&gt;
+        &lt;div class=&quot;action turn-opt&quot; onclick=&quot;b.atkAction(this)&quot;&gt;Attack&lt;/div&gt;
         &lt;div class=&quot;action turn-opt&quot; onclick=&quot;b.abilAction(this)&quot;&gt;Ability&lt;/div&gt;
         &lt;div class=&quot;action turn-opt&quot;&gt;Defend&lt;/div&gt;
     &lt;/div&gt;
 
     &lt;div id=&quot;option-list&quot; class=&quot;battle-menu&quot;&gt;
-        &lt;!--Populated based on action choosen
-        &lt;%= story.render(&quot;Battle-Abilities&quot;) %&gt;--&gt;
+        &lt;!--Populated based on action choosen--&gt;
         &lt;div style=&quot;height: 7.3rem;&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
-
-    &lt;div id=&quot;action-desc&quot;&gt;
-        
+    
+    &lt;div id=&quot;action-desc&quot; class=&quot;battle-menu&quot;&gt;
+        &lt;p&gt;&lt;!--Populated when action is selected--&gt;&lt;/p&gt;
+        &lt;button id=&quot;next-action&quot;&gt;Confirm&lt;/button&gt;
     &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Battle-Abilities" tags="" position="1100,100" size="100,100">&lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Abilities&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="Battle-Abilities" tags="" position="1225,100" size="100,100">&lt;div class=&quot;turn-opt turn-opt-title&quot;&gt;Abilities&lt;/div&gt;
 &lt;% 
 s.mc.abilities.forEach(a =&gt; {
     print(&#39;&lt;div class=&quot;action-opt turn-opt&quot;&gt;&lt;span class=&quot;opt-title&quot;&gt;&#39; + a.name + &#39;&lt;/span&gt;&lt;div class=&quot;opt-stats&quot;&gt;&lt;span class=&quot;opt-cost&quot;&gt;&#39; + a.sp + &#39; SP&lt;/span&gt;&lt;span class=&quot;opt-dmg&quot;&gt;&#39; + a.dmg + &#39; DMG&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;opt-desc&quot;&gt;&#39; + a.desc + &#39;&lt;/p&gt;&lt;/div&gt;&#39;);         
 });
-%&gt;</tw-passagedata><tw-passagedata pid="10" name="Battle-Enemies" tags="" position="1225,100" size="100,100">&lt;div id=&quot;enemy-desc&quot;&gt;
+%&gt;</tw-passagedata><tw-passagedata pid="11" name="Battle-Enemies" tags="" position="100,225" size="100,100">&lt;div id=&quot;enemy-desc&quot;&gt;
     &lt;span id=&quot;enemy-title&quot;&gt;Oppenents&lt;/span&gt;
     &lt;p&gt;&lt;/p&gt;
 &lt;/div&gt;

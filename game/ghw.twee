@@ -60,7 +60,7 @@ GHW Games
 
 :: Battle Test
 <% b.curBattle = new b.Battle() %>
-<% b.startUserTurn() %>
+<% b.startUserAction() %>
 <%= story.render("Battle") %>
 
 :: Battle
@@ -122,8 +122,7 @@ GHW Games
     </div>
     
     <div id="action-desc" class="battle-menu">
-        <!--Populated when action is selected-->
-        <p>Cast Fireball at Enemy1 for 12 damage?</p>
+        <p><!--Populated when action is selected--></p>
         <button id="next-action">Confirm</button>
     </div>
 </div>

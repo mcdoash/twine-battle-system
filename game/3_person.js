@@ -11,7 +11,7 @@ window.p = {
         eqpWeapon;
 
         constructor(n, c, hp, sp, d, a) {
-            super(n, hp, d, a)
+            super(n, hp, d, a);
             this.class = c;
             this.maxSp = this.curSp = sp;
             this.abilities = p.setDefaultAbils(this.class);
@@ -78,5 +78,13 @@ window.p = {
         else if(pClass == "Mage") {
             return weapons.simpleStaff;
         }
+    },
+
+
+    getWeaponName(p) { return p.eqpWeapon.name; },
+    getWeaponDmg(p) { return p.eqpWeapon.dmg; },
+
+    getAbilDmg(p, a) {
+        return a.dmg * p.atk[a.stat];
     }
 } 

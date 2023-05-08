@@ -1,4 +1,7 @@
 window.b = {
+    curBattle: null,
+    curAction: null,
+
     Battle: class {
         turnNum = 1;
         //allies = [];
@@ -6,11 +9,53 @@ window.b = {
         log = [];
     },
 
+    Action: class {
+        actor; //who's doing the action
+        item; //abil, weapon, etc
+        desc;
+        target;
+        dmg;
+
+        constructor(a) { this.actor = a; }
+    },
+
+    startUserAction() {
+        this.curAction 
+        = new this.Action(window.story.state.mc);
+    },
+
+    atkAction(opt) {
+        this.setSelected(opt);
+        
+        this.curAction.item = window.p.getWeaponName(this.curAction.actor);
+        this.curAction.desc = `attacks with ${this.curAction.item}`;
+        this.curAction.dmg = window.p.getWeaponDmg(this.curAction.actor);
+
+        //temp
+        this.curAction.target = {name: "Small Slime"};
+        this.showActionConf();
+        /*this.curAction.desc = `attaked with ${this.curAction.actor.eqpWeapon.name}`;
+        this.curAction.dmg = this.curAction.actor.eqpWeapon.dmg;*/
+        
+        //this.selectEnemy();
+    },
     abilAction(opt) {
-        console.log(opt);
-        $(opt).addClass("selected");
+        this.setSelected(opt);
         renderToSelector("#option-list", "Battle-Abilities");
-    }
+    },
+    setSelected(opt) {  $(opt).addClass("selected"); },
+
+    endAction() {
+        //unshift
+        const actLog = this.curAction.actor.name + " " + this.curAction.desc + "! <br/>" + this.curAction.target.name + " took " + this.curAction.dmg + " damage.";
+        this.curAction.log.push(actLog);
+        showActionDesc(actLog);
+    },
+
+    showActionConf() {
+        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curAction.target.name + " for " + this.curAction.dmg + " damage?")
+    },
+    showActionDesc(desc) { $("#action-desc p").html(desc); }
 }
 
 /*
