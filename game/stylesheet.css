@@ -349,7 +349,7 @@ form .form-inp * {
   margin-right: 4%;
 }
 
-#enemy-info .enemy-card:hover {
+#enemy-info .enemy-card:hover, #enemy-info .enemy-card.selected {
   background-color: #7c7a7a;
 }
 

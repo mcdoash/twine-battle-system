@@ -305,7 +305,7 @@ $bar-height: 15px;
         cursor: pointer;
 
         &:not(:last-child) { margin-right: 4%; }
-        &:hover { background-color: #7c7a7a; }
+        &:hover, &.selected { background-color: #7c7a7a; }
 
         .card-info {
             width: 90%;

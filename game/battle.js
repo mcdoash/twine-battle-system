@@ -49,6 +49,7 @@ window.b = {
     setupEnemySel() {
         $(".enemy-card").on("click", function(e) {
             b.selectEnemy($(this).attr("id"));
+            $(this).addClass("selected");
         });
 
         $("#enemy-info").addClass("dim");
@@ -56,7 +57,12 @@ window.b = {
     },
     selectEnemy(i) {
         this.curAction.target = this.curBattle.enemies[i];
-        console.log(this.curAction.target);
+        this.showActionConf();
+
+        //End enemy selection mode
+        $(".enemy-card").on("click", null); //set to info later
+        $("#enemy-info").removeClass("dim");
+        $("#top-section .dimmer").hide();
     },
 
     endAction() {
@@ -67,7 +73,8 @@ window.b = {
     },
 
     showActionConf() {
-        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curAction.target.name + " for " + this.curAction.dmg + " damage?")
+        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curAction.target.name + " for " + this.curAction.dmg + " damage?");
+        $("#next-action").show();
     },
     showActionDesc(desc) { $("#action-desc p").html(desc); }
 }
