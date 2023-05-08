@@ -1,20 +1,20 @@
-class Enemy extends Combatant {
-    type;
-    //sprite
-    attacks = [];
+window.e = {
+        Enemy: class extends Combatant {
+        type;
+        sprite = ""; //implement later
+        attacks = [];
 
-    constructor(n, t, hp, d, atk, a) {
-        super(n, hp, d, atk);
-        this.type = t;
-        this.attacks = a;
+        constructor(n, t, hp, d, atk, a) {
+            super(n, hp, d, atk);
+            this.type = t;
+            this.attacks = a;
+        }
+    },
+    // Enemy attacks
+    enemyAtks: {
+        quickHit: {
+            desc: "uses quick attack",
+            dmg: 1,
+        }
     }
 }
-
-let testEnemy = new Enemy(
-    "Small Slime",
-    "Slime",
-    15, //hp
-    3, //def
-    5, //atk
-    [enemyAtks.quickHit]
-);

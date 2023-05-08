@@ -59,7 +59,18 @@ GHW Games
 
 
 :: Battle Test
-<% b.curBattle = new b.Battle() %>
+<% 
+b.curBattle = new b.Battle() 
+const testEnemy = new e.Enemy(
+    "Small Slime",
+    "Slime",
+    15, //hp
+    3, //def
+    5, //atk
+    [e.enemyAtks.quickHit]
+);
+b.curBattle.addEnemy(testEnemy);
+%>
 <% b.startUserAction() %>
 <%= story.render("Battle") %>
 
@@ -147,8 +158,8 @@ s.mc.abilities.forEach(a => {
     <p></p>
 </div>
 
-<!--Placeholders, to implement-->
-<div class="enemy-card">
+<!--Placeholders, to implement (add init onclick info)-->
+<div id="0" class="enemy-card">
     <div class="card-info">
         <span class="enemy-name">EnemyName</span>
         <div class="enemy-sprite"></div>
@@ -160,7 +171,7 @@ s.mc.abilities.forEach(a => {
         </div>
     </div>
 </div>
-<div class="enemy-card">
+<div id="1" class="enemy-card">
     <div class="card-info">
         <span class="enemy-name">EnemyName</span>
         <div class="enemy-sprite"></div>
@@ -172,7 +183,7 @@ s.mc.abilities.forEach(a => {
         </div>
     </div>
 </div>
-<div class="enemy-card">
+<div id="2" class="enemy-card">
     <div class="card-info">
         <span class="enemy-name">EnemyName</span>
         <div class="enemy-sprite"></div>
