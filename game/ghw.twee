@@ -42,7 +42,7 @@ GHW Games
 
 <!--Create a test player char-->
 :: TestChar
-<% s.mc = new p.Person("TestName", "Mage", {maxHp: 30, curHp: 30, maxSp: 45, curSp: 45, def: 5, atk: [5, 10, 15]}); %>
+<% s.mc = new p.Person("TestName", "Mage", 30, 45, 5, [5, 10, 15]); %>
 <br/><br/>
 <%= story.render("Show Player Data") %>
 

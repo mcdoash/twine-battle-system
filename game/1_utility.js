@@ -13,7 +13,7 @@ $("body").prepend(header);
 
 $(window).on("sm.story.started", function () {
   //test user
-  window.story.state.mc = new p.Person("TestName", "Mage", {maxHp: 30, curHp: 30, maxSp: 45, curSp: 30, def: 5, atk: [5, 10, 15]});
+  window.story.state.mc = new p.Person("TestName", "Mage", 30, 45, 5, [5, 10, 15]);
 
   //renderToSelector("#sidebar", "Sidebar");
   renderToSelector("header", "Header");
