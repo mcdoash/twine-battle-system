@@ -68,6 +68,35 @@ form .form-inp * {
   display: inline-block;
 }
 
+.dimmer {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  display: none;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.popup {
+  width: 30%;
+  min-height: 30%;
+  margin: 0 auto;
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  text-align: center;
+  background-color: #676565;
+  border: 2px solid #3f3f3f;
+}
+
+.popup p {
+  padding: 15% 0;
+}
+
 /* Battle */
 .battle-section {
   padding: 2% 3%;
@@ -92,6 +121,7 @@ form .form-inp * {
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
   overflow: hidden;
+  position: relative;
 }
 
 #top-section #top-play {
@@ -305,6 +335,10 @@ form .form-inp * {
   width: 100%;
   height: 30%;
   background-color: #4f4f4f;
+}
+
+#enemy-info.dim {
+  background-color: #3d3d3d;
 }
 
 #enemy-info #enemy-desc {
@@ -580,9 +614,8 @@ window.b = {
         this.curAction.desc = `attacks with ${this.curAction.item}`;
         this.curAction.dmg = window.p.getWeaponDmg(this.curAction.actor);
 
-        //temp
-        this.curAction.target = {name: "Small Slime"};
-        this.showActionConf();
+        this.setupEnemySel();
+
         /*this.curAction.desc = `attaked with ${this.curAction.actor.eqpWeapon.name}`;
         this.curAction.dmg = this.curAction.actor.eqpWeapon.dmg;*/
         
@@ -593,6 +626,11 @@ window.b = {
         renderToSelector("#option-list", "Battle-Abilities");
     },
     setSelected(opt) {  $(opt).addClass("selected"); },
+
+    setupEnemySel() {
+        $("#enemy-info").addClass("dim");
+        $("#top-section .dimmer").show();
+    },
 
     endAction() {
         //unshift
@@ -649,8 +687,13 @@ turn = {
 &lt;% b.startUserAction() %&gt;
 &lt;%= story.render(&quot;Battle&quot;) %&gt;</tw-passagedata><tw-passagedata pid="7" name="Battle" tags="" position="850,100" size="100,100">&lt;div id=&quot;battle&quot;&gt;
     &lt;div id=&quot;top-section&quot;&gt;
-        &lt;div id=&quot;top-play&quot;&gt;
+        &lt;!--Popup for enemy selection--&gt;
+        &lt;div class=&quot;dimmer&quot;&gt;
+            &lt;div id=&quot;enemy-popup&quot; class=&quot;popup&quot;&gt;&lt;p&gt;Please select a target&lt;/p&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        
 
+        &lt;div id=&quot;top-play&quot;&gt;
             &lt;div id=&quot;ally-info&quot; class=&quot;battle-section&quot;&gt;
                 &lt;%= story.render(&quot;Battle-Ally&quot;) %&gt;
             &lt;/div&gt;
@@ -712,7 +755,7 @@ s.mc.abilities.forEach(a =&gt; {
 &lt;/div&gt;
 
 &lt;!--Placeholders, to implement--&gt;
-&lt;div class=&quot;enemy-card&quot;&gt;
+&lt;div class=&quot;enemy-card light&quot;&gt;
     &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
     &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;enemy-stats&quot;&gt;

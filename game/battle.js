@@ -31,9 +31,8 @@ window.b = {
         this.curAction.desc = `attacks with ${this.curAction.item}`;
         this.curAction.dmg = window.p.getWeaponDmg(this.curAction.actor);
 
-        //temp
-        this.curAction.target = {name: "Small Slime"};
-        this.showActionConf();
+        this.setupEnemySel();
+
         /*this.curAction.desc = `attaked with ${this.curAction.actor.eqpWeapon.name}`;
         this.curAction.dmg = this.curAction.actor.eqpWeapon.dmg;*/
         
@@ -44,6 +43,11 @@ window.b = {
         renderToSelector("#option-list", "Battle-Abilities");
     },
     setSelected(opt) {  $(opt).addClass("selected"); },
+
+    setupEnemySel() {
+        $("#enemy-info").addClass("dim");
+        $("#top-section .dimmer").show();
+    },
 
     endAction() {
         //unshift

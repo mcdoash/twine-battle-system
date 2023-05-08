@@ -56,6 +56,35 @@ form .form-inp * {
   display: inline-block;
 }
 
+.dimmer {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  display: none;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.popup {
+  width: 30%;
+  min-height: 30%;
+  margin: 0 auto;
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  text-align: center;
+  background-color: #676565;
+  border: 2px solid #3f3f3f;
+}
+
+.popup p {
+  padding: 15% 0;
+}
+
 /* Battle */
 .battle-section {
   padding: 2% 3%;
@@ -80,6 +109,7 @@ form .form-inp * {
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
   overflow: hidden;
+  position: relative;
 }
 
 #top-section #top-play {
@@ -262,10 +292,6 @@ form .form-inp * {
   background-color: #000000;
 }
 
-#turn-info #player-turn #action-desc * {
-  display: block;
-}
-
 #turn-info #player-turn #action-desc button#next-action {
   min-width: 100%;
   margin: 0 auto;
@@ -274,6 +300,7 @@ form .form-inp * {
   left: 0;
   right: 0;
   bottom: 0;
+  display: none;
   cursor: pointer;
   font-size: 1.2rem;
   font-variant-caps: all-petite-caps;
@@ -296,6 +323,10 @@ form .form-inp * {
   width: 100%;
   height: 30%;
   background-color: #4f4f4f;
+}
+
+#enemy-info.dim {
+  background-color: #3d3d3d;
 }
 
 #enemy-info #enemy-desc {

@@ -66,8 +66,13 @@ GHW Games
 :: Battle
 <div id="battle">
     <div id="top-section">
-        <div id="top-play">
+        <!--Popup for enemy selection-->
+        <div class="dimmer">
+            <div id="enemy-popup" class="popup"><p>Please select a target</p></div>
+        </div>
+        
 
+        <div id="top-play">
             <div id="ally-info" class="battle-section">
                 <%= story.render("Battle-Ally") %>
             </div>
@@ -143,7 +148,7 @@ s.mc.abilities.forEach(a => {
 </div>
 
 <!--Placeholders, to implement-->
-<div class="enemy-card">
+<div class="enemy-card light">
     <span class="enemy-name">EnemyName</span>
     <div class="enemy-sprite"></div>
     <div class="enemy-stats">
