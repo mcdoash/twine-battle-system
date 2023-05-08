@@ -104,7 +104,7 @@ form .form-inp * {
 
 .stat-bar {
   width: 100%;
-  height: 20px;
+  height: 15px;
   margin-bottom: 10px;
   background-color: #676565;
 }
@@ -334,6 +334,7 @@ form .form-inp * {
   overflow: hidden;
   width: 100%;
   height: 30%;
+  padding-bottom: 1%;
   background-color: #4f4f4f;
 }
 
@@ -352,20 +353,49 @@ form .form-inp * {
 }
 
 #enemy-info .enemy-card {
-  width: 20%;
-  padding: 2%;
-  background-color: #767474;
+  width: 15%;
+  cursor: pointer;
 }
 
 #enemy-info .enemy-card:not(:last-child) {
-  margin-right: 2%;
+  margin-right: 4%;
+}
+
+#enemy-info .enemy-card:hover {
+  background-color: #7c7a7a;
+}
+
+#enemy-info .enemy-card .card-info {
+  width: 90%;
+  height: 90%;
+  margin: 0 auto;
+  padding: 5% 0;
+}
+
+#enemy-info .enemy-card .enemy-name {
+  width: 100%;
+  padding: 1% 5%;
+  display: block;
+  text-align: center;
+  background-color: #969595;
 }
 
 #enemy-info .enemy-card .enemy-sprite {
   min-width: 150px;
   min-height: 150px;
-  margin: 6% 4% 10%;
-  background-color: #969595;
+  margin: 6% 4% 5%;
+  padding: 2%;
+  background-color: #434343;
+}
+
+#enemy-info .enemy-card .enemy-stats {
+  font-size: 0.75rem;
+}
+
+#enemy-info .enemy-card .enemy-stats .stat-bar {
+  width: calc(100% - 1.75rem);
+  display: inline-block;
+  margin: 0 0 0 2%;
 }
 /*# sourceMappingURL=stylesheet.css.map */</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "1_utility.js" */
 const STR = 0, DEX = 1, MAG = 2;
@@ -562,7 +592,7 @@ window.p = {
 /* twine-user-script #7: "4_enemy.js" */
 class Enemy extends Combatant {
     type;
-    //sprite
+    sprite = ""; //implement later
     attacks = [];
 
     constructor(n, t, hp, d, atk, a) {
@@ -755,39 +785,39 @@ s.mc.abilities.forEach(a =&gt; {
 &lt;/div&gt;
 
 &lt;!--Placeholders, to implement--&gt;
-&lt;div class=&quot;enemy-card light&quot;&gt;
-    &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
-    &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;enemy-stats&quot;&gt;
-        &lt;div id=&quot;current-hp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div id=&quot;current-sp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: 70%;&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;enemy-card&quot;&gt;
+    &lt;div class=&quot;card-info&quot;&gt;
+        &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
+        &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;enemy-stats&quot;&gt;
+            &lt;span&gt;HP:&lt;/span&gt;
+            &lt;div class=&quot;current-hp stat-bar&quot;&gt;
+                &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;enemy-card&quot;&gt;
-    &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
-    &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;enemy-stats&quot;&gt;
-        &lt;div id=&quot;current-hp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div id=&quot;current-sp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: 70%;&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;card-info&quot;&gt;
+        &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
+        &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;enemy-stats&quot;&gt;
+            &lt;span&gt;HP:&lt;/span&gt;
+            &lt;div class=&quot;current-hp stat-bar&quot;&gt;
+                &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;enemy-card&quot;&gt;
-    &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
-    &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;enemy-stats&quot;&gt;
-        &lt;div id=&quot;current-hp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div id=&quot;current-sp&quot; class=&quot;stat-bar&quot;&gt;
-            &lt;div class=&quot;bar&quot; style=&quot;width: 70%;&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;card-info&quot;&gt;
+        &lt;span class=&quot;enemy-name&quot;&gt;EnemyName&lt;/span&gt;
+        &lt;div class=&quot;enemy-sprite&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;enemy-stats&quot;&gt;
+            &lt;span&gt;HP:&lt;/span&gt;
+            &lt;div class=&quot;current-hp stat-bar&quot;&gt;
+                &lt;div class=&quot;bar&quot; style=&quot;width: 50%;&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata></tw-storydata>

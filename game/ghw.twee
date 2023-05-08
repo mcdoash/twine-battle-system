@@ -148,39 +148,39 @@ s.mc.abilities.forEach(a => {
 </div>
 
 <!--Placeholders, to implement-->
-<div class="enemy-card light">
-    <span class="enemy-name">EnemyName</span>
-    <div class="enemy-sprite"></div>
-    <div class="enemy-stats">
-        <div id="current-hp" class="stat-bar">
-            <div class="bar" style="width: 50%;"></div>
-        </div>
-        <div id="current-sp" class="stat-bar">
-            <div class="bar" style="width: 70%;"></div>
+<div class="enemy-card">
+    <div class="card-info">
+        <span class="enemy-name">EnemyName</span>
+        <div class="enemy-sprite"></div>
+        <div class="enemy-stats">
+            <span>HP:</span>
+            <div class="current-hp stat-bar">
+                <div class="bar" style="width: 50%;"></div>
+            </div>
         </div>
     </div>
 </div>
 <div class="enemy-card">
-    <span class="enemy-name">EnemyName</span>
-    <div class="enemy-sprite"></div>
-    <div class="enemy-stats">
-        <div id="current-hp" class="stat-bar">
-            <div class="bar" style="width: 50%;"></div>
-        </div>
-        <div id="current-sp" class="stat-bar">
-            <div class="bar" style="width: 70%;"></div>
+    <div class="card-info">
+        <span class="enemy-name">EnemyName</span>
+        <div class="enemy-sprite"></div>
+        <div class="enemy-stats">
+            <span>HP:</span>
+            <div class="current-hp stat-bar">
+                <div class="bar" style="width: 50%;"></div>
+            </div>
         </div>
     </div>
 </div>
 <div class="enemy-card">
-    <span class="enemy-name">EnemyName</span>
-    <div class="enemy-sprite"></div>
-    <div class="enemy-stats">
-        <div id="current-hp" class="stat-bar">
-            <div class="bar" style="width: 50%;"></div>
-        </div>
-        <div id="current-sp" class="stat-bar">
-            <div class="bar" style="width: 70%;"></div>
+    <div class="card-info">
+        <span class="enemy-name">EnemyName</span>
+        <div class="enemy-sprite"></div>
+        <div class="enemy-stats">
+            <span>HP:</span>
+            <div class="current-hp stat-bar">
+                <div class="bar" style="width: 50%;"></div>
+            </div>
         </div>
     </div>
 </div>
