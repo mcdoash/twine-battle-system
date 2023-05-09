@@ -60,6 +60,10 @@ window.p = {
             return [abils.fireball];
         }
     },
+    addAbility(p, a) {
+        //check if already exists (id??)
+        p.abilities.push(a);
+    },
     printAbils(p) {
         let abil = "<ul>"
         p.abilities.forEach(a => {
