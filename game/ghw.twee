@@ -138,13 +138,12 @@ b.curBattle.addEnemy(testEnemy1);
     <div id="action-menu" class="battle-menu">
         <div class="turn-opt turn-opt-title">Actions</div>
         <div class="action turn-opt" onclick="b.atkAction(this)">Attack</div>
-        <div class="action turn-opt" onclick="b.abilAction(this)">Ability</div>
+        <div id="use-abil" class="action turn-opt" onclick="b.abilAction(this)">Ability</div>
         <div class="action turn-opt">Defend</div>
     </div>
 
     <div id="option-list" class="battle-menu">
         <!--Populated based on action choosen-->
-        <div style="height: 7.3rem;"></div>
     </div>
     
     <div id="action-desc" class="battle-menu">

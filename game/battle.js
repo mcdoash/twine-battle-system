@@ -27,7 +27,9 @@ window.b = {
     },
 
     atkAction(opt) {
+        this.clearSelection();
         this.setSelected(opt);
+        $("#option-list").html("");
 
         this.curAction.item = window.p.getWeaponName(this.curAction.actor);
         this.curAction.desc = `attacks with ${this.curAction.item}`;
@@ -36,11 +38,14 @@ window.b = {
         this.setupEnemySel();
     },
     abilAction(opt) {
+        this.clearSelection();
         this.setSelected(opt);
         renderToSelector("#option-list", "Battle-Abilities");
     },
     setAbil(a, i) {
+        this.clearSelection();
         $(a).addClass("selected");
+        $("#use-abil").addClass("selected");
 
         const abil = this.curAction.actor.abilities[i];
         this.curAction.item = abil.name;
@@ -49,7 +54,12 @@ window.b = {
 
         this.setupEnemySel();
     },
-    setSelected(opt) {  $(opt).addClass("selected"); },
+    setSelected(opt) { $(opt).addClass("selected"); },
+    clearSelection() {
+        //clear selection items
+        $(".turn-opt").removeClass("selected");
+        $(".enemy-card").removeClass("selected");
+    },
 
     setupEnemySel() {
         $(".enemy-card").on("click", function(e) {
