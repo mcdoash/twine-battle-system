@@ -1,5 +1,5 @@
 <!--
-    tweego -o ghw.html game --watch
+    tweego -o battle-test.html game --watch
 -->
 
 :: StoryData
@@ -156,8 +156,8 @@ b.curBattle.addEnemy(testEnemy1);
 :: Battle-Abilities
 <div class="turn-opt turn-opt-title">Abilities</div>
 <% 
-s.mc.abilities.forEach(a => {
-    print('<div class="action-opt turn-opt"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
+s.mc.abilities.forEach((a, i) => {
+    print('<div class="action-opt turn-opt" onclick="b.setAbil(this, ' + i + ')"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
 });
 %>
 

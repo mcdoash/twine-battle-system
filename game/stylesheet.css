@@ -210,7 +210,7 @@ form .form-inp * {
   border: 1px solid #676565;
 }
 
-#turn-info .battle-menu .turn-opt:not(.opt-title):hover {
+#turn-info .battle-menu .turn-opt:not(.opt-title):hover, #turn-info .battle-menu .turn-opt:not(.opt-title).selected {
   background-color: #818080;
 }
 

@@ -84,7 +84,5 @@ window.p = {
     getWeaponName(p) { return p.eqpWeapon.name; },
     getWeaponDmg(p) { return p.eqpWeapon.dmg * p.atk[p.eqpWeapon.stat]; },
 
-    getAbilDmg(p, a) {
-        return a.dmg * p.atk[a.stat];
-    }
+    getAbilDmg(p, a) { return a.dmg * p.atk[a.stat]; }
 } 

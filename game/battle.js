@@ -28,20 +28,26 @@ window.b = {
 
     atkAction(opt) {
         this.setSelected(opt);
+
         this.curAction.item = window.p.getWeaponName(this.curAction.actor);
         this.curAction.desc = `attacks with ${this.curAction.item}`;
         this.curAction.dmg = window.p.getWeaponDmg(this.curAction.actor);
 
         this.setupEnemySel();
-
-        /*this.curAction.desc = `attaked with ${this.curAction.actor.eqpWeapon.name}`;
-        this.curAction.dmg = this.curAction.actor.eqpWeapon.dmg;*/
-        
-        //this.selectEnemy();
     },
     abilAction(opt) {
         this.setSelected(opt);
         renderToSelector("#option-list", "Battle-Abilities");
+    },
+    setAbil(a, i) {
+        $(a).addClass("selected");
+
+        const abil = this.curAction.actor.abilities[i];
+        this.curAction.item = abil.name;
+        this.curAction.desc = `uses ${this.curAction.item}`;
+        this.curAction.dmg = window.p.getAbilDmg(this.curAction.actor, abil);
+
+        this.setupEnemySel();
     },
     setSelected(opt) {  $(opt).addClass("selected"); },
 
