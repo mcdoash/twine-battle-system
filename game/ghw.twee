@@ -15,6 +15,8 @@ GHW Games
 
 :: Header
 <h1>GHW Test Game</h1>
+<h2></h2>
+<h3></h3>
 
 :: Sidebar
 
@@ -60,7 +62,7 @@ GHW Games
 
 :: Battle Test
 <% 
-b.curBattle = new b.Battle() 
+b.curBattle = new b.Battle(); 
 const testEnemy1 = new e.Enemy(
     "Small Slime",
     "Slime",
@@ -80,8 +82,9 @@ const testEnemy2 = new e.Enemy(
 b.curBattle.addEnemy(testEnemy1);
 b.curBattle.addEnemy(testEnemy2);
 b.curBattle.addEnemy(testEnemy1);
+
+b.startBattle(); 
 %>
-<% b.startUserAction() %>
 <%= story.render("Battle") %>
 
 :: Battle
@@ -148,7 +151,7 @@ b.curBattle.addEnemy(testEnemy1);
     
     <div id="action-desc" class="battle-menu">
         <p><!--Populated when action is selected--></p>
-        <button id="next-action">Confirm</button>
+        <button id="next-action" onclick="b.endUserAction()">Confirm</button>
     </div>
 </div>
 

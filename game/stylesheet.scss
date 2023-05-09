@@ -29,7 +29,7 @@ body {
     background-color: #000000;
 }
 
-$header-height: 85px;
+$header-height: 60px;
 header {
     width: 100%;
     height: $header-height;
@@ -39,7 +39,7 @@ header {
     position: sticky;
     top: 0;
     overflow: hidden;
-    font-size: 20px;
+    font-size: 1rem;
     background-color: #969595;
 
     * { 
@@ -47,6 +47,10 @@ header {
         height: $header-height;
         line-height: $header-height;
         display: inline-block; 
+    }
+    h1, h2, h3 {
+        padding: 0 2%;
+        border-right: 2px solid #dddddd;
     }
 }
 

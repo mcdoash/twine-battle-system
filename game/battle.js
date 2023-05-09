@@ -1,9 +1,12 @@
+const ALLY = 0, ENEMY = 1;
+
 window.b = {
     curBattle: null,
     curAction: null,
 
     Battle: class {
-        turnNum = 1;
+        turnNum = 0;
+        curPhase;
         //allies = [];
         enemies = [];
         log = [];
@@ -21,9 +24,28 @@ window.b = {
         constructor(a) { this.actor = a; }
     },
 
+    startBattle() {
+        this.curBattle.curPhase = ALLY; //for now
+        this.nextTurn();
+    },
+    nextTurn() {
+        this.curBattle.turnNum++;
+        $("header h1").html("Turn " + this.curBattle.turnNum);
+        //for now: start turn -> ally phase -> enemy phase -> end turn
+        $("header h2").html("Ally Phase");
+        this.startUserAction();
+    },
     startUserAction() {
+        $("header h3").html("Your Action");
         this.curAction 
         = new this.Action(window.story.state.mc);
+    },
+    endUserAction() {
+        this.curBattle.enemies[this.curAction.target].curHp -= this.curAction.dmg; //imp method later
+
+        this.curBattle.log.push(this.curAction.actor.name + " " + this.curAction.desc + "! <br/>" + this.curBattle.enemies[this.curAction.target].name + " took " + this.curAction.dmg + " damage."); //unshift
+        
+        //append to log
     },
 
     atkAction(opt) {
@@ -71,8 +93,8 @@ window.b = {
         $("#top-section .dimmer").show();
     },
     selectEnemy(i) {
-        this.curAction.target = this.curBattle.enemies[i];
-        this.curAction.dmg = Math.round(this.curAction.dmg - (this.curAction.target.def/100));
+        this.curAction.target = i;
+        this.curAction.dmg = Math.round(this.curAction.dmg - (this.curBattle.enemies[i].def/100));
 
         this.showActionConf();
 
@@ -82,15 +104,8 @@ window.b = {
         $("#top-section .dimmer").hide();
     },
 
-    endAction() {
-        //unshift
-        const actLog = this.curAction.actor.name + " " + this.curAction.desc + "! <br/>" + this.curAction.target.name + " took " + this.curAction.dmg + " damage.";
-        this.curAction.log.push(actLog);
-        showActionDesc(actLog);
-    },
-
     showActionConf() {
-        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curAction.target.name + " for " + this.curAction.dmg + " damage?");
+        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curBattle.enemies[this.curAction.target].name + " for " + this.curAction.dmg + " damage?");
         $("#next-action").show();
     },
     showActionDesc(desc) { $("#action-desc p").html(desc); }
