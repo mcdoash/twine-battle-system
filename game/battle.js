@@ -31,6 +31,12 @@ window.b = {
     nextTurn() {
         this.curBattle.turnNum++;
         $("header h1").html("Turn " + this.curBattle.turnNum);
+        const turnTitle = $("<div>").addClass("heading").text("Turn " + this.curBattle.turnNum);
+        $("#battle-log tr").ready(() => {
+            $("#battle-log").append(turnTitle);
+        });
+        
+
         //for now: start turn -> ally phase -> enemy phase -> end turn
         $("header h2").html("Ally Phase");
         this.startUserAction();
@@ -43,9 +49,10 @@ window.b = {
     endUserAction() {
         this.curBattle.enemies[this.curAction.target].curHp -= this.curAction.dmg; //imp method later
 
-        this.curBattle.log.push(this.curAction.actor.name + " " + this.curAction.desc + "! <br/>" + this.curBattle.enemies[this.curAction.target].name + " took " + this.curAction.dmg + " damage."); //unshift
+        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!</div><div>" + this.curBattle.enemies[this.curAction.target].name + " took " + this.curAction.dmg + " damage.</div>";
+        this.curBattle.log.push(actDesc); //unshift
         
-        //append to log
+        $("#battle-log").append(actDesc);
     },
 
     atkAction(opt) {

@@ -109,6 +109,7 @@ b.startBattle();
         </div>
 
         <div id="battle-log"></div>
+        </div>
     </div>
 
     <div id="enemy-info" class="battle-section">
