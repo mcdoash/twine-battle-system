@@ -62,7 +62,7 @@ GHW Games
 
 :: Battle Test
 <% 
-b.curBattle = new b.Battle(); 
+b.curBattle = new b.Battle("Test End"); 
 const testEnemy1 = new e.Enemy(
     "Small Slime",
     "Slime",
@@ -85,7 +85,6 @@ b.curBattle.addEnemy(testEnemy1);
 
 b.startBattle(); 
 %>
-<%= story.render("Battle") %>
 
 :: Battle
 <div id="battle">
@@ -108,7 +107,13 @@ b.startBattle();
             </div>
         </div>
 
-        <div id="battle-log"></div>
+        <div id="battle-log">
+            <!--Populate for when entering passage halfway through-->
+            <%
+            $("#battle-log").ready(() => {
+                b.curBattle.log.forEach(l => $("#battle-log").append(l));
+            });
+            %>
         </div>
     </div>
 
@@ -176,3 +181,7 @@ b.curBattle.enemies.forEach((e, i) => {
     print('<div id="' + i + '" class="enemy-card"><div class="card-info"><span class="enemy-name">' + e.name + '</span><div class="enemy-sprite"></div><div class="enemy-stats"><span>HP:</span><div class="current-hp stat-bar"><div class="bar" style="width: ' + e.curHp/e.hp + '%;"></div></div></div></div></div>')
 });
 %>
+
+
+:: Test End
+The battle is over!

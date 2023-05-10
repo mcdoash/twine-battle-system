@@ -10,7 +10,9 @@ window.b = {
         //allies = [];
         enemies = [];
         log = [];
+        endPassage;
 
+        constructor(p) { this.endPassage = p; }
         addEnemy(e) { this.enemies.push(e); }
     },
 
@@ -26,13 +28,21 @@ window.b = {
 
     startBattle() {
         this.curBattle.curPhase = ALLY; //for now
+
+        //show the battle page after current passage has loaded
+        $(window).on("sm.passage.shown", () => {
+            if(window.passage.name != "Battle") 
+                window.story.show("Battle");
+        });
+        
         this.nextTurn();
     },
     nextTurn() {
         this.curBattle.turnNum++;
         $("header h1").html("Turn " + this.curBattle.turnNum);
         const turnTitle = $("<div>").addClass("heading").text("Turn " + this.curBattle.turnNum);
-        $("#battle-log tr").ready(() => {
+        this.curBattle.log.push(turnTitle);
+        $("#battle-log").ready(() => {
             $("#battle-log").append(turnTitle);
         });
         
