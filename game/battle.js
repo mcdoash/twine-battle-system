@@ -31,8 +31,7 @@ window.b = {
 
         //wait for current passage to load before changing
         setTimeout(() => story.show("Battle"), 150);
-        
-        this.nextTurn();
+        setTimeout(() => this.nextTurn(), 150);
     },
     nextTurn() {
         this.curBattle.turnNum++;
@@ -49,11 +48,8 @@ window.b = {
         this.startUserAction();
     },
     startUserAction() {
-        //make sure everything's loaded then render action info
-        setTimeout(() => {
-            $("header h3, #turn-title").html("Your Action");
-            renderToSelector("#turn-info div", "Battle-PlayerAction");
-        }, 150);
+        $("header h3, #turn-title").html("Your Action");
+        renderToSelector("#turn-info div", "Battle-PlayerAction");
         
         this.curAction 
         = new this.Action(story.state.mc);
