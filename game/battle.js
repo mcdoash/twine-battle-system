@@ -29,11 +29,8 @@ window.b = {
     startBattle() {
         this.curBattle.curPhase = ALLY; //for now
 
-        //show the battle page after current passage has loaded
-        $(window).on("sm.passage.shown", () => {
-            if(window.passage.name != "Battle") 
-                window.story.show("Battle");
-        });
+        //wait for current passage to load before changing
+        setTimeout(() => story.show("Battle"), 150);
         
         this.nextTurn();
     },
@@ -63,6 +60,10 @@ window.b = {
         this.curBattle.log.push(actDesc); //unshift
         
         $("#battle-log").append(actDesc);
+        this.endBattle();
+    },
+    endBattle() {
+        story.show(this.curBattle.endPassage);
     },
 
     atkAction(opt) {
