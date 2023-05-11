@@ -46,10 +46,11 @@ window.b = {
         //for now: start turn -> ally phase -> enemy phase -> end turn
         $("header h2").html("Ally Phase");
         this.startUserAction();
+        //this.startEnemyPhase();
     },
     startUserAction() {
-        $("header h3, #turn-title").html("Your Action");
-        renderToSelector("#turn-info div", "Battle-PlayerAction");
+        $("header h3, #action-title").html("Your Action");
+        renderToSelector("#action-info div", "Battle-PlayerAction");
         
         this.curAction 
         = new this.Action(story.state.mc);
@@ -103,7 +104,7 @@ window.b = {
     setSelected(opt) { $(opt).addClass("selected"); },
     clearSelection() {
         //clear selection items
-        $(".turn-opt").removeClass("selected");
+        $(".action-opt").removeClass("selected");
         $(".enemy-card").removeClass("selected");
     },
 
@@ -135,8 +136,8 @@ window.b = {
     showActionDesc(desc) { $("#action-desc p").html(desc); },
 
     enemyAction(e) {
-        $("header h3, #turn-title").html(e.name + "'s Action");
-        renderToSelector("#turn-info div", "Battle-EnemyAction");
+        $("header h3, #action-title").html(e.name + "'s Action");
+        renderToSelector("#action-info div", "Battle-EnemyAction");
     }
 }
 

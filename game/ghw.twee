@@ -100,8 +100,8 @@ b.startBattle();
                 <%= story.render("Battle-Ally") %>
             </div>
 
-            <div id="turn-info" class="battle-section">
-                <span id="turn-title"></span>
+            <div id="action-info" class="battle-section">
+                <span id="action-title"></span>
                 <div></div>
             </div>
         </div>
@@ -142,12 +142,12 @@ b.startBattle();
 
 :: Battle-PlayerAction
 <div id="player-action">
-    <div class="turn-sections">
+    <div class="action-sections">
         <div id="action-menu" class="battle-menu">
-            <div class="turn-opt turn-opt-title">Actions</div>
-            <div class="action turn-opt" onclick="b.atkAction(this)">Attack</div>
-            <div id="use-abil" class="action turn-opt" onclick="b.abilAction(this)">Ability</div>
-            <div class="action turn-opt">Defend</div>
+            <div class="action-opt action-opt-title">Actions</div>
+            <div class="action action-opt" onclick="b.atkAction(this)">Attack</div>
+            <div id="use-abil" class="action action-opt" onclick="b.abilAction(this)">Ability</div>
+            <div class="action action-opt">Defend</div>
         </div>
 
         <div id="option-list" class="battle-menu">
@@ -162,15 +162,22 @@ b.startBattle();
 </div>
 
 :: Battle-Abilities
-<div class="turn-opt turn-opt-title">Abilities</div>
+<div class="action-opt action-opt-title">Abilities</div>
 <% 
 s.mc.abilities.forEach((a, i) => {
-    print('<div class="action-opt turn-opt" onclick="b.setAbil(this, ' + i + ')"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
+    print('<div class="item-opt action-opt" onclick="b.setAbil(this, ' + i + ')"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
 });
 %>
 
 
 :: Battle-EnemyAction
+<div id="enemy-action">
+    <div class="action-sections">
+        <div id="action-desc" class="battle-menu">
+        </div>
+    </div>
+    <button id="next-action" onclick="b.endEnemyAction()">Next</button>
+</div>
 
 
 :: Battle-Enemies
