@@ -101,9 +101,8 @@ b.startBattle();
             </div>
 
             <div id="turn-info" class="battle-section">
-                <div id="player-turn">
-                    <%= story.render("Battle-PlayerTurn") %>
-                </div>
+                <span id="turn-title"></span>
+                <div></div>
             </div>
         </div>
 
@@ -141,23 +140,24 @@ b.startBattle();
 <div class="ally ally-card"></div>
 
 
-:: Battle-PlayerTurn
-<span class="turn-title">Your Action</span>
-<div class="turn-sections">
-    <div id="action-menu" class="battle-menu">
-        <div class="turn-opt turn-opt-title">Actions</div>
-        <div class="action turn-opt" onclick="b.atkAction(this)">Attack</div>
-        <div id="use-abil" class="action turn-opt" onclick="b.abilAction(this)">Ability</div>
-        <div class="action turn-opt">Defend</div>
-    </div>
+:: Battle-PlayerAction
+<div id="player-action">
+    <div class="turn-sections">
+        <div id="action-menu" class="battle-menu">
+            <div class="turn-opt turn-opt-title">Actions</div>
+            <div class="action turn-opt" onclick="b.atkAction(this)">Attack</div>
+            <div id="use-abil" class="action turn-opt" onclick="b.abilAction(this)">Ability</div>
+            <div class="action turn-opt">Defend</div>
+        </div>
 
-    <div id="option-list" class="battle-menu">
-        <!--Populated based on action choosen-->
-    </div>
-    
-    <div id="action-desc" class="battle-menu">
-        <p><!--Populated when action is selected--></p>
-        <button id="next-action" onclick="b.endUserAction()">Confirm</button>
+        <div id="option-list" class="battle-menu">
+            <!--Populated based on action choosen-->
+        </div>
+        
+        <div id="action-desc" class="battle-menu">
+            <p><!--Populated when action is selected--></p>
+            <button id="next-action" onclick="b.endUserAction()">Confirm</button>
+        </div>
     </div>
 </div>
 
@@ -168,6 +168,9 @@ s.mc.abilities.forEach((a, i) => {
     print('<div class="action-opt turn-opt" onclick="b.setAbil(this, ' + i + ')"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
 });
 %>
+
+
+:: Battle-EnemyAction
 
 
 :: Battle-Enemies

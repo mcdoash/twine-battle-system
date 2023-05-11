@@ -49,9 +49,14 @@ window.b = {
         this.startUserAction();
     },
     startUserAction() {
-        $("header h3").html("Your Action");
+        //make sure everything's loaded then render action info
+        setTimeout(() => {
+            $("header h3, #turn-title").html("Your Action");
+            renderToSelector("#turn-info div", "Battle-PlayerAction");
+        }, 150);
+        
         this.curAction 
-        = new this.Action(window.story.state.mc);
+        = new this.Action(story.state.mc);
     },
     endUserAction() {
         this.curBattle.enemies[this.curAction.target].curHp -= this.curAction.dmg; //imp method later
@@ -60,7 +65,12 @@ window.b = {
         this.curBattle.log.push(actDesc); //unshift
         
         $("#battle-log").append(actDesc);
-        this.endBattle();
+        this.startEnemyPhase();
+    },
+    startEnemyPhase() {
+        this.curBattle.curPhase = ENEMY;
+        $("header h2").html("Enemy Phase");
+        this.curBattle.enemies.forEach(e => this.enemyAction(e));
     },
     endBattle() {
         story.show(this.curBattle.endPassage);
@@ -71,9 +81,9 @@ window.b = {
         this.setSelected(opt);
         $("#option-list").html("");
 
-        this.curAction.item = window.p.getWeaponName(this.curAction.actor);
+        this.curAction.item = p.getWeaponName(this.curAction.actor);
         this.curAction.desc = `attacks with ${this.curAction.item}`;
-        this.curAction.dmg = window.p.getWeaponDmg(this.curAction.actor);
+        this.curAction.dmg = p.getWeaponDmg(this.curAction.actor);
 
         this.setupEnemySel();
     },
@@ -90,7 +100,7 @@ window.b = {
         const abil = this.curAction.actor.abilities[i];
         this.curAction.item = abil.name;
         this.curAction.desc = `uses ${this.curAction.item}`;
-        this.curAction.dmg = window.p.getAbilDmg(this.curAction.actor, abil);
+        this.curAction.dmg = p.getAbilDmg(this.curAction.actor, abil);
 
         this.setupEnemySel();
     },
@@ -126,7 +136,12 @@ window.b = {
         $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curBattle.enemies[this.curAction.target].name + " for " + this.curAction.dmg + " damage?");
         $("#next-action").show();
     },
-    showActionDesc(desc) { $("#action-desc p").html(desc); }
+    showActionDesc(desc) { $("#action-desc p").html(desc); },
+
+    enemyAction(e) {
+        $("header h3, #turn-title").html(e.name + "'s Action");
+        renderToSelector("#turn-info div", "Battle-EnemyAction");
+    }
 }
 
 /*
