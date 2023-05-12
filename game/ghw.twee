@@ -174,9 +174,11 @@ s.mc.abilities.forEach((a, i) => {
 <div id="enemy-action">
     <div class="action-sections">
         <div id="action-desc" class="battle-menu">
+            <p></p>
+            <p></p>
         </div>
+        <button id="next-action" onclick="b.endEnemyAction()">Next</button>
     </div>
-    <button id="next-action" onclick="b.endEnemyAction()">Next</button>
 </div>
 
 

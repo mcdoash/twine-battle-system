@@ -7,6 +7,7 @@ window.b = {
     Battle: class {
         turnNum = 0;
         curPhase;
+        actionNum;
         //allies = [];
         enemies = [];
         log = [];
@@ -45,8 +46,8 @@ window.b = {
 
         //for now: start turn -> ally phase -> enemy phase -> end turn
         $("header h2").html("Ally Phase");
-        this.startUserAction();
-        //this.startEnemyPhase();
+        //this.startUserAction();
+        this.startEnemyPhase();
     },
     startUserAction() {
         $("header h3, #action-title").html("Your Action");
@@ -67,7 +68,18 @@ window.b = {
     startEnemyPhase() {
         this.curBattle.curPhase = ENEMY;
         $("header h2").html("Enemy Phase");
-        this.curBattle.enemies.forEach(e => this.enemyAction(e));
+        this.curBattle.actionNum = 0;
+        this.enemyAction(this.curBattle.actionNum);
+    },
+    endEnemyAction() {
+        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!</div><div>" + story.state.mc.name + " took " + this.curAction.dmg + " damage.</div>";
+        this.curBattle.log.push(actDesc); //unshift
+        $("#battle-log").append(actDesc);
+
+        this.curBattle.actionNum++;
+        if(this.curBattle.actionNum < this.curBattle.enemies.length) {
+            this.enemyAction(this.curBattle.actionNum);
+        } else this.endBattle(); //for now
     },
     endBattle() {
         story.show(this.curBattle.endPassage);
@@ -135,9 +147,20 @@ window.b = {
     },
     showActionDesc(desc) { $("#action-desc p").html(desc); },
 
-    enemyAction(e) {
-        $("header h3, #action-title").html(e.name + "'s Action");
+    enemyAction(i) {
+        $("header h3, #action-title").html(this.curBattle.enemies[i].name + "'s Action");
         renderToSelector("#action-info div", "Battle-EnemyAction");
+        this.curAction 
+        = new this.Action(this.curBattle.enemies[i]);
+
+        //tests
+        this.curAction.item = "club";
+        this.curAction.desc = `attacks with ${this.curAction.item}`;
+        this.curAction.dmg = 2;
+        story.state.mc.curHp -= this.curAction.dmg; //imp method later
+
+        $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " attacks " + story.state.mc.name + " with " + this.curAction.item + "!");
+        $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.dmg + " damage!");
     }
 }
 

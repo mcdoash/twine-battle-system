@@ -16,7 +16,7 @@
     
 html {
     font-family: "Arial";
-    font-size: 20px;
+    font-size: 18px;
 }
 
 body {
@@ -199,6 +199,20 @@ $bar-height: 15px;
         font-weight: bold;
         font-variant-caps: all-small-caps;
      }
+    button#next-action {
+        margin: 0 auto;
+        padding: 2% 4%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        font-variant-caps: all-petite-caps;
+        color: #dddddd;
+        background-color: #676565;
+        border: 2px solid #292929;
+
+        &:hover {
+            background-color: #969595;
+        }
+    }
 
     .battle-menu {
         overflow-y: scroll;
@@ -221,21 +235,6 @@ $bar-height: 15px;
             }
         }
 
-        button#next-action {
-            min-width: 100%;
-            margin: 0 auto;
-            padding: 2% 4%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            font-variant-caps: all-petite-caps;
-            color: #dddddd;
-            background-color: #676565;
-            border: 2px solid #292929;
-
-            &:hover {
-                background-color: #969595;
-            }
-        }
         &#action-desc {
             width: 30%;
             height: 7.3rem;
@@ -244,6 +243,7 @@ $bar-height: 15px;
             background-color: #000000; //#3f3f3f;
 
             button#next-action {
+                min-width: 100%;
                 position: absolute;
                 left: 0;
                 right: 0;
@@ -304,6 +304,27 @@ $bar-height: 15px;
         }
     }
 }   
+
+
+//menu's shown on enemy action only
+#enemy-action {
+    #action-desc {
+        @include flex;
+        width: 70% !important;
+        height: 7.3rem !important;
+
+        p {
+            width: 40%;
+            height: 7.3rem;
+            padding: 2% 5%;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            background-color: #484848;
+            &:not(:last-child) { margin-right: 5%; }
+        }
+    }
+}
 
 #enemy-info {
     @include flex;
