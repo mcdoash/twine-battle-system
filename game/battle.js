@@ -159,6 +159,8 @@ window.b = {
         this.curAction.dmg = 2;
         story.state.mc.curHp -= this.curAction.dmg; //imp method later
 
+        $("#player-info #current-hp .bar").css("width", 100 * (story.state.mc.curHp/story.state.mc.maxHp) + "%");
+
         $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " attacks " + story.state.mc.name + " with " + this.curAction.item + "!");
         $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.dmg + " damage!");
     }
