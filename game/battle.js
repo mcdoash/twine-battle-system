@@ -46,8 +46,8 @@ window.b = {
 
         //for now: start turn -> ally phase -> enemy phase -> end turn
         $("header h2").html("Ally Phase");
-        //this.startUserAction();
-        this.startEnemyPhase();
+        this.startUserAction();
+        //this.startEnemyPhase();
     },
     startUserAction() {
         $("header h3, #action-title").html("Your Action");
@@ -59,10 +59,7 @@ window.b = {
     endUserAction() {
         this.curBattle.enemies[this.curAction.target].curHp -= this.curAction.dmg; //imp method later
 
-        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!</div><div>" + this.curBattle.enemies[this.curAction.target].name + " took " + this.curAction.dmg + " damage.</div>";
-        this.curBattle.log.push(actDesc); //unshift
-        
-        $("#battle-log").append(actDesc);
+        this.createLog();
         this.startEnemyPhase();
     },
     startEnemyPhase() {
@@ -72,9 +69,7 @@ window.b = {
         this.enemyAction(this.curBattle.actionNum);
     },
     endEnemyAction() {
-        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!</div><div>" + story.state.mc.name + " took " + this.curAction.dmg + " damage.</div>";
-        this.curBattle.log.push(actDesc); //unshift
-        $("#battle-log").append(actDesc);
+        this.createLog();
 
         this.curBattle.actionNum++;
         if(this.curBattle.actionNum < this.curBattle.enemies.length) {
@@ -83,6 +78,20 @@ window.b = {
     },
     endBattle() {
         story.show(this.curBattle.endPassage);
+    },
+
+    createLog() {
+        let targetName;
+        if(this.curBattle.curPhase == ENEMY) {
+            targetName = story.state.mc.name;
+        }
+        else if(this.curBattle.curPhase == ALLY) {
+            targetName = this.curBattle.enemies[this.curAction.target].name;
+        }
+
+        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!</div><div>" + targetName + " took " + this.curAction.dmg + " damage.</div>";
+        this.curBattle.log.push(actDesc);
+        $("#battle-log").append(actDesc);
     },
 
     atkAction(opt) {
@@ -159,6 +168,7 @@ window.b = {
         this.curAction.dmg = 2;
         story.state.mc.curHp -= this.curAction.dmg; //imp method later
 
+        //update health bar
         $("#player-info #current-hp .bar").css("width", 100 * (story.state.mc.curHp/story.state.mc.maxHp) + "%");
 
         $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " attacks " + story.state.mc.name + " with " + this.curAction.item + "!");
