@@ -21,5 +21,11 @@ function validStats(s) {
 }
 
 window.c = {
-    getHealthPer(c) { return 100 * (c.curHp/c.maxHp); }
+    getHealthPer(c) { return 100 * (c.curHp/c.maxHp); },
+
+    takeDamage(c, dmg) {
+        c.curHp -= dmg;
+        if(c.curHp < 0) c.curHp = 0;
+        return c.curHp;
+    }
 }

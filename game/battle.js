@@ -58,13 +58,16 @@ window.b = {
     },
     endUserAction() {
         this.clearSelection();
-        
-        this.curBattle.enemies[this.curAction.target].curHp -= this.curAction.dmg; //imp method later
-
-        //update health bar
-        $("#" + this.curAction.target + " .bar").css("width", c.getHealthPer(this.curBattle.enemies[this.curAction.target]) + "%");
-
         this.createLog();
+        
+        //remove damage and check if dead
+        if(!c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.dmg)) {
+            this.enemyDeath(this.curAction.target);
+        }
+        else {
+            //update health bar
+            $("#enemy-info #" + this.curAction.target + " .bar").css("width", c.getHealthPer(this.curBattle.enemies[this.curAction.target]) + "%");
+        }
         this.startEnemyPhase();
     },
     startEnemyPhase() {
@@ -97,6 +100,14 @@ window.b = {
         const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!<br/>" + targetName + " takes " + this.curAction.dmg + " damage.</div>";
         this.curBattle.log.push(actDesc);
         $("#battle-log").append(actDesc);
+    },
+    enemyDeath(i) {
+        const log = "<div>" + this.curBattle.enemies[i].name + " perishes!</div>";
+        this.curBattle.log.push(log);
+        $("#battle-log").append(log);
+
+        this.curBattle.enemies.splice(this.curAction.target, 1); //remove
+        renderToSelector("#enemy-info", "Battle-Enemies"); //update
     },
 
     atkAction(opt) {
@@ -171,7 +182,7 @@ window.b = {
         this.curAction.item = "club";
         this.curAction.desc = `attacks with ${this.curAction.item}`;
         this.curAction.dmg = 2;
-        story.state.mc.curHp -= this.curAction.dmg; //imp method later
+        c.takeDamage(story.state.mc, this.curAction.dmg); //check death
 
         //update health bar
         $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
