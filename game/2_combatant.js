@@ -19,3 +19,7 @@ function validStats(s) {
     if(s > 100) s = 100;
     return s;
 }
+
+window.c = {
+    getHealthPer(c) { return 100 * (c.curHp/c.maxHp); }
+}

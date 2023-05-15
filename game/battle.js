@@ -62,10 +62,7 @@ window.b = {
         this.curBattle.enemies[this.curAction.target].curHp -= this.curAction.dmg; //imp method later
 
         //update health bar
-        const hpPer = 100 * (this.curBattle.enemies[this.curAction.target].curHp/this.curBattle.enemies[this.curAction.target].maxHp);
-
-        console.log($("#enemy-info #" + this.curAction.target + " .bar").attr("class"));
-        $("#" + this.curAction.target + " .bar").css("width", hpPer + "%");
+        $("#" + this.curAction.target + " .bar").css("width", c.getHealthPer(this.curBattle.enemies[this.curAction.target]) + "%");
 
         this.createLog();
         this.startEnemyPhase();
@@ -177,7 +174,7 @@ window.b = {
         story.state.mc.curHp -= this.curAction.dmg; //imp method later
 
         //update health bar
-        $("#player-info #current-hp .bar").css("width", 100 * (story.state.mc.curHp/story.state.mc.maxHp) + "%");
+        $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
 
         $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " attacks " + story.state.mc.name + " with " + this.curAction.item + "!");
         $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.dmg + " damage!");
