@@ -113,14 +113,14 @@ window.b = {
         this.curBattle.log.push(log);
         $("#battle-log").append(log);
 
-        setup.popup("You defeated " + this.curBattle.enemies[i].name + "!", this.startEnemyPhase);
+        setup.popup("You defeated " + this.curBattle.enemies[i].name + "!").then(() => this.startEnemyPhase());
 
         this.curBattle.enemies.splice(this.curAction.target, 1); //remove
         renderToSelector("#enemy-info", "Battle-Enemies"); //update
     },
     playerDeath() {
         //simple for now
-        setup.popup("Your HP dropped to zero!", window.story.show, "Game Over");
+        setup.popup("Your HP dropped to zero!").then(() => window.story.show("Game Over"));
     },
 
     atkAction(opt) {

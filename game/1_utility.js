@@ -27,20 +27,26 @@ $(window).on("sm.story.started", function () {
 });
 
 
-window.setup.popup = function(msg,  callback, args) {
-  $("#modal-bg p").text(msg);
-  $("#modal-bg").show();
 
-  $("#modal-bg").click((e) => {
-    if(e.target == $("#modal-bg")[0] ||
-       e.target == $("#modal-btn")[0])
-        window.setup.hidePopup(callback, args);
+//popups
+window.setup.popup = function(msg) {
+  return new Promise((resolve) => {
+      window.setup.showPopup(msg);
+      
+      $("#modal-bg").click((e) => {
+        if(e.target == $("#modal-bg")[0] ||
+           e.target == $("#modal-btn")[0])
+           resolve(window.setup.hidePopup());
+      });
   });
 }
 
-window.setup.hidePopup = function(callback, args) {
-  console.log(callback.name + "(" + args + ")");
-  $("#modal-bg").toggle();
+window.setup.showPopup = function(msg) {
+  $("#modal-bg p").text(msg);
+  $("#modal-bg").show();
+}
+
+window.setup.hidePopup = function() {
+  $("#modal-bg").hide();
   $("#modal-bg p").text("");
-  if(callback) callback(args);
 }
