@@ -267,12 +267,12 @@ button:hover {
   background-color: #676565;
 }
 
-#action-info .battle-menu .action-opt:not(.opt-title) {
+#action-info .battle-menu .action-opt:not(.action-opt-title) {
   cursor: pointer;
   border: 1px solid #676565;
 }
 
-#action-info .battle-menu .action-opt:not(.opt-title):hover, #action-info .battle-menu .action-opt:not(.opt-title).selected {
+#action-info .battle-menu .action-opt:not(.action-opt-title):hover, #action-info .battle-menu .action-opt:not(.action-opt-title).selected {
   background-color: #818080;
 }
 
