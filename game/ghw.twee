@@ -79,9 +79,18 @@ const testEnemy2 = new e.Enemy(
     7, //atk
     [e.enemyAtks.quickHit]
 );
+const testEnemy3 = new e.Enemy(
+    "Large Slime",
+    "Slime",
+    30, //hp
+    7, //def
+    10, //atk
+    [e.enemyAtks.quickHit]
+);
+//must all be different objs
 b.curBattle.addEnemy(testEnemy1);
 b.curBattle.addEnemy(testEnemy2);
-b.curBattle.addEnemy(testEnemy1);
+b.curBattle.addEnemy(testEnemy3);
 
 b.startBattle(); 
 %>
@@ -199,4 +208,4 @@ b.curBattle.enemies.forEach((e, i) => {
 You died! Game over.
 
 :: Test End
-The battle is over!
+The battle is over! You won!

@@ -74,10 +74,14 @@ window.b = {
         }
     },
     startEnemyPhase() {
-        b.curBattle.curPhase = ENEMY;
-        $("header h2").html("Enemy Phase");
-        b.curBattle.actionNum = 0;
-        b.enemyAction(b.curBattle.actionNum);
+        if(this.curBattle.enemies.length == 0)
+            this.endBattle();
+        else {
+            b.curBattle.curPhase = ENEMY;
+            $("header h2").html("Enemy Phase");
+            b.curBattle.actionNum = 0;
+            b.enemyAction(b.curBattle.actionNum);
+        }
     },
     endEnemyAction() {
         this.createLog();
@@ -89,7 +93,7 @@ window.b = {
             this.curBattle.actionNum++;
             if(this.curBattle.actionNum < this.curBattle.enemies.length) {
                 this.enemyAction(this.curBattle.actionNum);
-            } else this.endBattle(); //for now
+            } else this.nextTurn();
         }
     },
     endBattle() {
@@ -196,7 +200,7 @@ window.b = {
         //tests
         this.curAction.item = "club";
         this.curAction.desc = `attacks with ${this.curAction.item}`;
-        this.curAction.finalDmg = 20;
+        this.curAction.finalDmg = 2;
 
         c.takeDamage(story.state.mc, this.curAction.finalDmg);
 
