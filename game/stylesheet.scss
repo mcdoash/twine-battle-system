@@ -167,12 +167,13 @@ $bar-height: 15px;
     #battle-log {
         width: 20%;
         float: left;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         background-color: #2b2b2b;
 
-        * { 
-            width: 100%; 
-            padding: 1% 6%;
+        * { width: 100%; }
+        div:not(.heading) {
+            padding: 3% 6%;
+            line-height: 1.25;
         }
         .heading {
             padding: 3% 4%;

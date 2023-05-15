@@ -89,7 +89,7 @@ window.b = {
             targetName = this.curBattle.enemies[this.curAction.target].name;
         }
 
-        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!</div><div>" + targetName + " took " + this.curAction.dmg + " damage.</div>";
+        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!<br/>" + targetName + " takes " + this.curAction.dmg + " damage.</div>";
         this.curBattle.log.push(actDesc);
         $("#battle-log").append(actDesc);
     },

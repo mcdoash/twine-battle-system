@@ -173,13 +173,17 @@ form .form-inp * {
 #top-section #battle-log {
   width: 20%;
   float: left;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   background-color: #2b2b2b;
 }
 
 #top-section #battle-log * {
   width: 100%;
-  padding: 1% 6%;
+}
+
+#top-section #battle-log div:not(.heading) {
+  padding: 3% 6%;
+  line-height: 1.25;
 }
 
 #top-section #battle-log .heading {
