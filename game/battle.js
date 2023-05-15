@@ -22,7 +22,8 @@ window.b = {
         item; //abil, weapon, etc
         desc;
         target;
-        dmg;
+        baseDmg;
+        finalDmg;
 
         constructor(a) { this.actor = a; }
     },
@@ -61,7 +62,7 @@ window.b = {
         this.createLog();
         
         //remove damage and check if dead
-        c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.dmg);
+        c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.finalDmg);
 
         if(c.isDead(this.curBattle.enemies[this.curAction.target])) {
             this.enemyDeath(this.curAction.target);
@@ -104,7 +105,7 @@ window.b = {
             targetName = this.curBattle.enemies[this.curAction.target].name;
         }
 
-        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!<br/>" + targetName + " takes " + this.curAction.dmg + " damage.</div>";
+        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!<br/>" + targetName + " takes " + this.curAction.finalDmg + " damage.</div>";
         this.curBattle.log.push(actDesc);
         $("#battle-log").append(actDesc);
     },
@@ -130,7 +131,7 @@ window.b = {
 
         this.curAction.item = p.getWeaponName(this.curAction.actor);
         this.curAction.desc = `attacks with ${this.curAction.item}`;
-        this.curAction.dmg = p.getWeaponDmg(this.curAction.actor);
+        this.curAction.baseDmg = p.getWeaponDmg(this.curAction.actor);
 
         this.setupEnemySel();
     },
@@ -147,7 +148,7 @@ window.b = {
         const abil = this.curAction.actor.abilities[i];
         this.curAction.item = abil.name;
         this.curAction.desc = `uses ${this.curAction.item}`;
-        this.curAction.dmg = p.getAbilDmg(this.curAction.actor, abil);
+        this.curAction.baseDmg = p.getAbilDmg(this.curAction.actor, abil);
 
         this.setupEnemySel();
     },
@@ -168,8 +169,9 @@ window.b = {
         $("#top-section .dimmer").show();
     },
     selectEnemy(i) {
+        $(".enemy-card").removeClass("selected");
         this.curAction.target = i;
-        this.curAction.dmg = Math.round(this.curAction.dmg - (this.curBattle.enemies[i].def/100));
+        this.curAction.finalDmg = Math.round(this.curAction.baseDmg - this.curBattle.enemies[i].def);
 
         this.showActionConf();
 
@@ -180,7 +182,7 @@ window.b = {
     },
 
     showActionConf() {
-        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curBattle.enemies[this.curAction.target].name + " for " + this.curAction.dmg + " damage?");
+        $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curBattle.enemies[this.curAction.target].name + " for " + this.curAction.finalDmg + " damage?");
         $("#next-action").show();
     },
     showActionDesc(desc) { $("#action-desc p").html(desc); },
@@ -194,14 +196,14 @@ window.b = {
         //tests
         this.curAction.item = "club";
         this.curAction.desc = `attacks with ${this.curAction.item}`;
-        this.curAction.dmg = 20;
+        this.curAction.finalDmg = 20;
 
-        c.takeDamage(story.state.mc, this.curAction.dmg);
+        c.takeDamage(story.state.mc, this.curAction.finalDmg);
 
         //update health bar
         $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
 
         $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " attacks " + story.state.mc.name + " with " + this.curAction.item + "!");
-        $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.dmg + " damage!");
+        $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.finalDmg + " damage!");
     }
 }
