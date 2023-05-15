@@ -12,7 +12,7 @@ $(window).on("sm.story.started", function () {
   const bg = $("<div>").attr("id", "modal-bg").addClass("dimmer");
   const popup = $("<div>").attr("id", "modal-msg").addClass("popup");
   const par = $("<p>");
-  const btn = $("<button>").text("OK").click(setup.hidePopup);
+  const btn = $("<button>").attr("id", "modal-btn").text("OK");
 
   $(popup).append(par);
   $(popup).append(btn);
@@ -27,12 +27,20 @@ $(window).on("sm.story.started", function () {
 });
 
 
-window.setup.popup = function(msg) {
+window.setup.popup = function(msg,  callback, args) {
   $("#modal-bg p").text(msg);
   $("#modal-bg").show();
+
+  $("#modal-bg").click((e) => {
+    if(e.target == $("#modal-bg")[0] ||
+       e.target == $("#modal-btn")[0])
+        window.setup.hidePopup(callback, args);
+  });
 }
 
-window.setup.hidePopup = function() {
+window.setup.hidePopup = function(callback, args) {
+  console.log(callback.name + "(" + args + ")");
   $("#modal-bg").toggle();
   $("#modal-bg p").text("");
+  if(callback) callback(args);
 }

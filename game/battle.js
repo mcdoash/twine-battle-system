@@ -69,14 +69,14 @@ window.b = {
         else {
             //update health bar
             $("#enemy-info #" + this.curAction.target + " .bar").css("width", c.getHealthPer(this.curBattle.enemies[this.curAction.target]) + "%");
+            this.startEnemyPhase();
         }
-        this.startEnemyPhase();
     },
     startEnemyPhase() {
-        this.curBattle.curPhase = ENEMY;
+        b.curBattle.curPhase = ENEMY;
         $("header h2").html("Enemy Phase");
-        this.curBattle.actionNum = 0;
-        this.enemyAction(this.curBattle.actionNum);
+        b.curBattle.actionNum = 0;
+        b.enemyAction(b.curBattle.actionNum);
     },
     endEnemyAction() {
         this.createLog();
@@ -113,27 +113,14 @@ window.b = {
         this.curBattle.log.push(log);
         $("#battle-log").append(log);
 
-        const waitPopup = new Promise((resolve) => {
-            window.setup.popup("You defeated " + this.curBattle.enemies[i].name + "!");
-        
-            $("#modal-bg").click((e) => {
-            if(e.target == $("#modal-bg")[0])
-                resolve(window.setup.hidePopup());
-            });
-            $("#modal-bg button").click(() => {
-                resolve(window.setup.hidePopup());
-            });
-        });
-        await waitPopup;
-        console.log("done!");
+        setup.popup("You defeated " + this.curBattle.enemies[i].name + "!", this.startEnemyPhase);
 
         this.curBattle.enemies.splice(this.curAction.target, 1); //remove
         renderToSelector("#enemy-info", "Battle-Enemies"); //update
     },
     playerDeath() {
         //simple for now
-        setup.popup("Your HP dropped to zero!");
-        story.show("Game Over");
+        setup.popup("Your HP dropped to zero!", window.story.show, "Game Over");
     },
 
     atkAction(opt) {
