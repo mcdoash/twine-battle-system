@@ -30,11 +30,6 @@ $(window).on("sm.story.started", function () {
 window.setup.popup = function(msg) {
   $("#modal-bg p").text(msg);
   $("#modal-bg").show();
-
-  $("#modal-bg").click((e) => {
-    if(e.target == $("#modal-bg")[0])
-      window.setup.hidePopup();
-  });
 }
 
 window.setup.hidePopup = function() {

@@ -62,8 +62,8 @@ window.b = {
         
         //remove damage and check if dead
         c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.dmg);
-        
-        if(isDead(this.curBattle.enemies[this.curAction.target])) {
+
+        if(c.isDead(this.curBattle.enemies[this.curAction.target])) {
             this.enemyDeath(this.curAction.target);
         }
         else {
@@ -108,12 +108,24 @@ window.b = {
         this.curBattle.log.push(actDesc);
         $("#battle-log").append(actDesc);
     },
-    enemyDeath(i) {
+    async enemyDeath(i) {
         const log = "<div>" + this.curBattle.enemies[i].name + " perishes!</div>";
         this.curBattle.log.push(log);
         $("#battle-log").append(log);
 
-        setup.popup("You defeated " + this.curBattle.enemies[i].name + "!");
+        const waitPopup = new Promise((resolve) => {
+            window.setup.popup("You defeated " + this.curBattle.enemies[i].name + "!");
+        
+            $("#modal-bg").click((e) => {
+            if(e.target == $("#modal-bg")[0])
+                resolve(window.setup.hidePopup());
+            });
+            $("#modal-bg button").click(() => {
+                resolve(window.setup.hidePopup());
+            });
+        });
+        await waitPopup;
+        console.log("done!");
 
         this.curBattle.enemies.splice(this.curAction.target, 1); //remove
         renderToSelector("#enemy-info", "Battle-Enemies"); //update
