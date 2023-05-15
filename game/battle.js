@@ -106,6 +106,8 @@ window.b = {
         this.curBattle.log.push(log);
         $("#battle-log").append(log);
 
+        setup.popup("You defeated " + this.curBattle.enemies[i].name + "!");
+
         this.curBattle.enemies.splice(this.curAction.target, 1); //remove
         renderToSelector("#enemy-info", "Battle-Enemies"); //update
     },
