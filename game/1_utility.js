@@ -12,7 +12,7 @@ $(window).on("sm.story.started", function () {
   const bg = $("<div>").attr("id", "modal-bg").addClass("dimmer");
   const popup = $("<div>").attr("id", "modal-msg").addClass("popup");
   const par = $("<p>");
-  const btn = $("<button>").text("OK").click(setup.hidePopup);
+  const btn = $("<button>").attr("id", "modal-btn").text("OK");
 
   $(popup).append(par);
   $(popup).append(btn);
@@ -27,7 +27,21 @@ $(window).on("sm.story.started", function () {
 });
 
 
+
+//popups
 window.setup.popup = function(msg) {
+  return new Promise((resolve) => {
+      window.setup.showPopup(msg);
+      
+      $("#modal-bg").click((e) => {
+        if(e.target == $("#modal-bg")[0] ||
+           e.target == $("#modal-btn")[0])
+           resolve(window.setup.hidePopup());
+      });
+  });
+}
+
+window.setup.showPopup = function(msg) {
   $("#modal-bg p").text(msg);
   $("#modal-bg").show();
 
@@ -38,7 +52,7 @@ window.setup.popup = function(msg) {
 }
 
 window.setup.hidePopup = function() {
-  $("#modal-bg").toggle();
+  $("#modal-bg").hide();
   $("#modal-bg p").text("");
 
   if(window.setup.popupCallback != null) window.setup.popupCallback(arguments[1]);
