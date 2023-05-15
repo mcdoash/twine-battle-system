@@ -97,6 +97,7 @@ window.b = {
         }
     },
     endBattle() {
+        $("header").html(""); //change to defualt
         story.show(this.curBattle.endPassage);
     },
 
