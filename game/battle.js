@@ -61,7 +61,9 @@ window.b = {
         this.createLog();
         
         //remove damage and check if dead
-        if(!c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.dmg)) {
+        c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.dmg);
+        
+        if(isDead(this.curBattle.enemies[this.curAction.target])) {
             this.enemyDeath(this.curAction.target);
         }
         else {
@@ -79,10 +81,15 @@ window.b = {
     endEnemyAction() {
         this.createLog();
 
-        this.curBattle.actionNum++;
-        if(this.curBattle.actionNum < this.curBattle.enemies.length) {
-            this.enemyAction(this.curBattle.actionNum);
-        } else this.endBattle(); //for now
+        if(c.isDead(story.state.mc)) {
+            this.playerDeath();
+        }
+        else { //continue battle
+            this.curBattle.actionNum++;
+            if(this.curBattle.actionNum < this.curBattle.enemies.length) {
+                this.enemyAction(this.curBattle.actionNum);
+            } else this.endBattle(); //for now
+        }
     },
     endBattle() {
         story.show(this.curBattle.endPassage);
@@ -110,6 +117,11 @@ window.b = {
 
         this.curBattle.enemies.splice(this.curAction.target, 1); //remove
         renderToSelector("#enemy-info", "Battle-Enemies"); //update
+    },
+    playerDeath() {
+        //simple for now
+        setup.popup("Your HP dropped to zero!");
+        story.show("Game Over");
     },
 
     atkAction(opt) {
@@ -183,8 +195,9 @@ window.b = {
         //tests
         this.curAction.item = "club";
         this.curAction.desc = `attacks with ${this.curAction.item}`;
-        this.curAction.dmg = 2;
-        c.takeDamage(story.state.mc, this.curAction.dmg); //check death
+        this.curAction.dmg = 20;
+
+        c.takeDamage(story.state.mc, this.curAction.dmg);
 
         //update health bar
         $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
@@ -193,13 +206,3 @@ window.b = {
         $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.dmg + " damage!");
     }
 }
-
-/*
-//array num + 1 = turn num
-turn = {
-    //list of all ally actions
-    allyPhase = [];
-    //list of all enemy actions
-    enemyPhase = [];
-}
-*/

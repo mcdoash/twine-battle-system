@@ -26,6 +26,9 @@ window.c = {
     takeDamage(c, dmg) {
         c.curHp -= dmg;
         if(c.curHp < 0) c.curHp = 0;
-        return c.curHp;
+    },
+    isDead(c) {
+        if(c.curHp == 0) return true;
+        else return false;
     }
 }

@@ -195,5 +195,8 @@ b.curBattle.enemies.forEach((e, i) => {
 %>
 
 
+:: Game Over
+You died! Game over.
+
 :: Test End
 The battle is over!
