@@ -57,7 +57,15 @@ window.b = {
         = new this.Action(story.state.mc);
     },
     endUserAction() {
+        this.clearSelection();
+        
         this.curBattle.enemies[this.curAction.target].curHp -= this.curAction.dmg; //imp method later
+
+        //update health bar
+        const hpPer = 100 * (this.curBattle.enemies[this.curAction.target].curHp/this.curBattle.enemies[this.curAction.target].maxHp);
+
+        console.log($("#enemy-info #" + this.curAction.target + " .bar").attr("class"));
+        $("#" + this.curAction.target + " .bar").css("width", hpPer + "%");
 
         this.createLog();
         this.startEnemyPhase();
