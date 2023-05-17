@@ -29,8 +29,6 @@ window.b = {
     },
 
     startBattle() {
-        this.curBattle.curPhase = ALLY; //for now
-
         //wait for current passage to load before changing
         setTimeout(() => story.show("Battle"), 150);
         setTimeout(() => this.nextTurn(), 150);
@@ -46,6 +44,7 @@ window.b = {
         
 
         //for now: start turn -> ally phase -> enemy phase -> end turn
+        this.curBattle.curPhase = ALLY; //for now
         $("header h2").html("Ally Phase");
         this.startUserAction();
         //this.startEnemyPhase();
@@ -176,7 +175,7 @@ window.b = {
     selectEnemy(i) {
         $(".enemy-card").removeClass("selected");
         this.curAction.target = i;
-        this.curAction.finalDmg = Math.round(this.curAction.baseDmg - this.curBattle.enemies[i].def);
+        this.curAction.finalDmg = c.calcDamage(this.curBattle.enemies[i], this.curAction.baseDmg);
 
         this.showActionConf();
 
@@ -198,17 +197,16 @@ window.b = {
         this.curAction 
         = new this.Action(this.curBattle.enemies[i]);
 
-        //tests
-        this.curAction.item = "club";
-        this.curAction.desc = `attacks with ${this.curAction.item}`;
-        this.curAction.finalDmg = 2;
+        const atk = e.attack(this.curBattle.enemies[i]);
+        this.curAction.desc = atk.desc;
+        this.curAction.baseDmg = atk.dmg;
+        this.curAction.finalDmg = c.calcDamage(story.state.mc, this.curAction.baseDmg);
 
+        //update health 
         c.takeDamage(story.state.mc, this.curAction.finalDmg);
-
-        //update health bar
         $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
 
-        $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " attacks " + story.state.mc.name + " with " + this.curAction.item + "!");
+        $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " " + this.curAction.desc + " " + story.state.mc.name + "!");
         $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.finalDmg + " damage!");
     }
 }

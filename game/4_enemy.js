@@ -16,5 +16,14 @@ window.e = {
             desc: "uses quick attack",
             dmg: 1,
         }
+    },
+
+    attack(e) {
+        //random for now
+        const a = Math.floor(Math.random() * e.attacks.length);
+        return {
+            desc: e.attacks[a].desc,
+            dmg: e.attacks[a].dmg * e.atk
+        };
     }
 }

@@ -15,7 +15,7 @@ class Combatant {
 
 //ensure stats are within valid range
 function validStats(s) {
-    if(s < 1) s = 1;
+    if(s < 0) s = 0;
     if(s > 100) s = 100;
     return s;
 }
@@ -23,6 +23,11 @@ function validStats(s) {
 window.c = {
     getHealthPer(c) { return 100 * (c.curHp/c.maxHp); },
 
+    calcDamage(c, baseDmg) {
+        let dmg = baseDmg - c.def; //for now
+        if(dmg < 0) dmg = 0;
+        return dmg;
+    },
     takeDamage(c, dmg) {
         c.curHp -= dmg;
         if(c.curHp < 0) c.curHp = 0;
