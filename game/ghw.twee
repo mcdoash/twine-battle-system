@@ -66,26 +66,26 @@ b.curBattle = new b.Battle("Test End");
 const testEnemy1 = new e.Enemy(
     "Small Slime",
     "Slime",
-    15, //hp
-    3, //def
-    5, //atk
+    5, //hp
+    1, //def
+    2, //atk
     [e.enemyAtks.quickHit]
 );
 const testEnemy2 = new e.Enemy(
     "Medium Slime",
     "Slime",
-    20, //hp
-    5, //def
-    7, //atk
+    10, //hp
+    1, //def
+    3, //atk
     [e.enemyAtks.quickHit]
 );
 const testEnemy3 = new e.Enemy(
     "Large Slime",
     "Slime",
-    30, //hp
-    7, //def
-    10, //atk
-    [e.enemyAtks.quickHit]
+    13, //hp
+    2, //def
+    3, //atk
+    [e.enemyAtks.quickHit, e.enemyAtks.regHit]
 );
 //must all be different objs
 b.curBattle.addEnemy(testEnemy1);

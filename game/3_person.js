@@ -26,13 +26,13 @@ window.p = {
         //set default stats per class
         let s = {};
         if(c == "Warrior") {
-            window.story.state.mc = new p.Person(n, c, 50, 25, 15, [15, 10, 5]);
+            window.story.state.mc = new p.Person(n, c, 30, 15, 1, [5, 2, 1]);
         }
         else if(c == "Rouge") {
-            window.story.state.mc = new p.Person(n, c, 40, 35, 10, [10, 15, 5]);
+            window.story.state.mc = new p.Person(n, c, 25, 25, 1, [2, 5, 1]);
         }
         else if(c == "Mage") {
-            window.story.state.mc = new p.Person(n, c, 30, 45, 5, [5, 10, 15]);
+            window.story.state.mc = new p.Person(n, c, 20, 35, 1, [1, 2, 5]);
         }
 
         e.preventDefault();

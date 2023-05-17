@@ -15,6 +15,14 @@ window.e = {
         quickHit: {
             desc: "uses quick attack",
             dmg: 1,
+        },
+        regHit: {
+            desc: "attacks",
+            dmg: 2,
+        },
+        heavyHit: {
+            desc: "uses heavy hit",
+            dmg: 3,
         }
     },
 

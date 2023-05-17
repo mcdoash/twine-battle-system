@@ -4,7 +4,7 @@ window.setup = window.setup || {};
 
 $(window).on("sm.story.started", function () {
   //test user
-  window.story.state.mc = new p.Person("TestName", "Mage", 30, 45, 5, [5, 10, 15]);
+  window.story.state.mc = new p.Person("TestName", "Mage", 20, 35, 1, [1, 2, 5]);
   window.p.addAbility(window.story.state.mc,abils.mightyStrike);
 
   /* Page layout elements */
