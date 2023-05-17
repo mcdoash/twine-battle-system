@@ -245,7 +245,7 @@ button:hover {
 
 #action-info button#next-action {
   margin: 0 auto;
-  padding: 2% 4%;
+  padding: 4% 10%;
   cursor: pointer;
   font-size: 1.2rem;
   font-variant-caps: all-petite-caps;
@@ -366,6 +366,12 @@ button:hover {
   width: 100%;
 }
 
+#enemy-action .action-sections {
+  -webkit-box-align: stretch;
+      -ms-flex-align: stretch;
+          align-items: stretch;
+}
+
 #enemy-action #action-desc {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -373,12 +379,15 @@ button:hover {
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
   overflow: hidden;
-  width: 70% !important;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 65% !important;
   height: 7.3rem !important;
 }
 
 #enemy-action #action-desc p {
-  width: 40%;
+  width: 45%;
   height: 7.3rem;
   padding: 2% 5%;
   display: -webkit-box;
@@ -396,6 +405,20 @@ button:hover {
 
 #enemy-action #action-desc p:not(:last-child) {
   margin-right: 5%;
+}
+
+#enemy-action #continue {
+  width: 30%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
 }
 
 #enemy-info {

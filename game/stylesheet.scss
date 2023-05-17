@@ -220,9 +220,9 @@ $bar-height: 15px;
         font-weight: bold;
         font-variant-caps: all-small-caps;
      }
-    button#next-action {
+     button#next-action {
         margin: 0 auto;
-        padding: 2% 4%;
+        padding: 4% 10%;
         cursor: pointer;
         font-size: 1.2rem;
         font-variant-caps: all-petite-caps;
@@ -329,13 +329,17 @@ $bar-height: 15px;
 
 //menu's shown on enemy action only
 #enemy-action {
+    .action-sections {
+        align-items: stretch;
+    }
     #action-desc {
         @include flex;
-        width: 70% !important;
+        justify-content: center;
+        width: 65% !important;
         height: 7.3rem !important;
 
         p {
-            width: 40%;
+            width: 45%;
             height: 7.3rem;
             padding: 2% 5%;
             display: flex;
@@ -344,6 +348,12 @@ $bar-height: 15px;
             background-color: #484848;
             &:not(:last-child) { margin-right: 5%; }
         }
+    }
+    #continue {
+        width: 30%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
     }
 }
 
