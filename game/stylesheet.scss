@@ -202,6 +202,9 @@ $bar-height: 15px;
             font-variant-caps: all-petite-caps;
             background-color: #3f3f3f;
         }
+        .ally-desc { background-color: rgba($color: #1dbf2b, $alpha: 0.15); }
+        .enemy-desc { background-color: rgba($color: #bf1d1d, $alpha: 0.15); }
+        .death-desc { background-color: rgba($color: #381dbf, $alpha: 0.15); }
     }
 }
 

@@ -221,6 +221,18 @@ button:hover {
   background-color: #3f3f3f;
 }
 
+#top-section #battle-log .ally-desc {
+  background-color: rgba(29, 191, 43, 0.15);
+}
+
+#top-section #battle-log .enemy-desc {
+  background-color: rgba(191, 29, 29, 0.15);
+}
+
+#top-section #battle-log .death-desc {
+  background-color: rgba(56, 29, 191, 0.15);
+}
+
 #action-info {
   margin-bottom: 3%;
 }

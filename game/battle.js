@@ -37,10 +37,10 @@ window.b = {
     nextTurn() {
         this.curBattle.turnNum++;
         $("header h1").html("Turn " + this.curBattle.turnNum);
-        const turnTitle = $("<div>").addClass("heading").text("Turn " + this.curBattle.turnNum);
+        const turnTitle = $("<div>").attr("id", "turn-" + this.curBattle.turnNum).addClass("heading").text("Turn " + this.curBattle.turnNum);
         this.curBattle.log.push(turnTitle);
         $("#battle-log").ready(() => {
-            $("#battle-log").append(turnTitle);
+            $("#battle-log").prepend(turnTitle);
         });
         
         //for now: start turn -> ally phase -> enemy phase -> end turn
@@ -101,24 +101,26 @@ window.b = {
     },
 
     createLog() {
-        let targetName;
+        let targetName, className;
         if(this.curBattle.curPhase == ENEMY) {
             targetName = story.state.mc.name;
+            className = "enemy-desc";
         }
         else if(this.curBattle.curPhase == ALLY) {
             targetName = this.curBattle.enemies[this.curAction.target].name;
+            className = "ally-desc";
         }
 
-        const actDesc = "<div>" + this.curAction.actor.name + " " + this.curAction.desc + "!<br/>" + targetName + " takes " + this.curAction.finalDmg + " damage.</div>";
+        const actDesc = "<div class='" + className + "'>" + this.curAction.actor.name + " " + this.curAction.desc + "!<br/>" + targetName + " takes " + this.curAction.finalDmg + " damage.</div>";
         this.curBattle.log.push(actDesc);
-        $("#battle-log").append(actDesc);
+        $(actDesc).insertAfter("#battle-log .heading#turn-" + this.curBattle.turnNum);
     },
 
     /* Death scenes */
     enemyDeath(i) {
-        const log = "<div>" + this.curBattle.enemies[i].name + " perishes!</div>";
+        const log = "<div class='death-desc'>" + this.curBattle.enemies[i].name + " perishes!</div>";
         this.curBattle.log.push(log);
-        $("#battle-log").append(log);
+        $(log).insertAfter("#battle-log .heading#turn-" + this.curBattle.turnNum);
 
         setup.popup("You defeated " + this.curBattle.enemies[i].name + "!").then(() => this.startEnemyPhase());
 
