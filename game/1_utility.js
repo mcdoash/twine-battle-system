@@ -6,6 +6,7 @@ $(window).on("sm.story.started", function () {
   //test user
   window.story.state.mc = new p.Person("TestName", "Mage", 20, 35, 1, [1, 2, 5]);
   window.p.addAbility(window.story.state.mc,abils.mightyStrike);
+  window.p.addAbility(window.story.state.mc,abils.hugeOne);
 
   /* Page layout elements */
   //create popup base

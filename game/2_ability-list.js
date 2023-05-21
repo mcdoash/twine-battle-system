@@ -24,5 +24,14 @@ const abils = {
         dmg: 2,
         sp: 10,
         stat: STR
-    }
+    },
+
+    /* TEST */
+    hugeOne: {
+        name: "Test Big",
+        desc: "Use a lot of SP!",
+        dmg: 2,
+        sp: 35,
+        stat: MAG
+    },
 };

@@ -219,6 +219,7 @@ button:hover {
   font-weight: bold;
   font-variant-caps: all-petite-caps;
   background-color: #3f3f3f;
+  border-bottom: 2px solid #282828;
 }
 
 #top-section #battle-log .ally-desc {
@@ -289,6 +290,15 @@ button:hover {
 
 #action-info .battle-menu .action-opt:not(.action-opt-title):hover, #action-info .battle-menu .action-opt:not(.action-opt-title).selected {
   background-color: #818080;
+}
+
+#action-info .battle-menu .action-opt.disabled {
+  cursor: not-allowed;
+  background-color: #818080;
+}
+
+#action-info .battle-menu .action-opt.disabled .opt-cost {
+  color: #f0b0b0;
 }
 
 #action-info .battle-menu#action-desc {

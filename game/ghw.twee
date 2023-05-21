@@ -174,7 +174,13 @@ b.startBattle();
 <div class="action-opt action-opt-title">Abilities</div>
 <% 
 s.mc.abilities.forEach((a, i) => {
-    print('<div class="item-opt action-opt" onclick="b.setAbil(this, ' + i + ')"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
+    let click = "b.setAbil(this, " + i + ")";
+    let disabled = "";
+    if(a.sp > s.mc.curSp) {
+        click = null;
+        disabled = " disabled";
+    }
+    print('<div class="item-opt action-opt' + disabled + '" onclick="' + click + '"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
 });
 %>
 

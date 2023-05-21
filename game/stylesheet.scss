@@ -201,6 +201,7 @@ $bar-height: 15px;
             font-weight: bold;
             font-variant-caps: all-petite-caps;
             background-color: #3f3f3f;
+            border-bottom: 2px solid #282828;
         }
         .ally-desc { background-color: rgba($color: #1dbf2b, $alpha: 0.15); }
         .enemy-desc { background-color: rgba($color: #bf1d1d, $alpha: 0.15); }
@@ -256,6 +257,11 @@ $bar-height: 15px;
                 &:hover, &.selected {
                     background-color: #818080;
                 }
+            }
+            &.disabled {
+                cursor: not-allowed;
+                background-color: #818080;
+                .opt-cost { color: #f0b0b0; }
             }
         }
 
