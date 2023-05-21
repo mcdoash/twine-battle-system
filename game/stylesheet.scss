@@ -285,6 +285,24 @@ $bar-height: 15px;
     }
 }
 
+//stat bar styling
+.stats-sec {
+    @include flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    align-items: center;
+    font-size: 0.75rem;
+
+    span, .stat-bar { 
+        display: inline-block; vertical-align: middle; 
+    }
+    .stat-bar { 
+        margin: 0 4%;
+        flex-grow: 1;
+    }
+}
+
+
 //menu's shown on player action only
 #player-action {
     #action-menu {
@@ -411,23 +429,6 @@ $bar-height: 15px;
             margin: 6% 4% 2%;
             padding: 2%;
             background-color: #434343;
-        }
-        .enemy-stats {
-            @include flex;
-            justify-content: space-between;
-            flex-wrap: nowrap;
-            align-items: center;
-            font-size: 0.75rem;
-
-            span, .stat-bar { 
-                display: inline-block; vertical-align: middle; 
-            }
-            .stat-bar { 
-                //width: calc(100% - 2.75rem);
-                //width: fit-content;
-                margin: 0 4%;
-                flex-grow: 1;
-            }
         }
     }
 }

@@ -134,11 +134,19 @@ b.startBattle();
 <div id="player-info" class="ally-card">
     <span id="player-name"><%= s.mc.name %></span>
     <div id="player-stats">
-        <div id="current-hp" class="stat-bar">
-            <div class="bar" style="width: <%= 100 * (s.mc.curHp/s.mc.maxHp) %>%;"></div>
+        <div id="current-hp" class="stats-sec">
+            <span>HP</span>
+            <div class="stat-bar">
+                <div class="bar" style="width: <%= 100 * (s.mc.curHp/s.mc.maxHp) %>%;"></div>
+            </div>
+            <span><% print(s.mc.curHp + "/" + s.mc.maxHp) %></span>
         </div>
-        <div id="current-sp" class="stat-bar">
-            <div class="bar" style="width: <%= 100 * (s.mc.curSp/s.mc.maxSp) %>%;"></div>
+        <div id="current-sp" class="stats-sec">
+            <span>SP</span>
+            <div class="stat-bar">
+                <div class="bar" style="width: <%= 100 * (s.mc.curSp/s.mc.maxSp) %>%;"></div>
+            </div>
+            <span><% print(s.mc.curSp + "/" + s.mc.maxSp) %></span>
         </div>
     </div>
 </div>
@@ -207,7 +215,7 @@ s.mc.abilities.forEach((a, i) => {
 
 <%
 b.curBattle.enemies.forEach((e, i) => {
-    print('<div id="' + i + '" class="enemy-card"><div class="card-info"><span class="enemy-name">' + e.name + '</span><div class="enemy-sprite"></div><div class="enemy-stats"><span>HP</span><div class="current-hp stat-bar"><div class="bar" style="width: ' + 100 * (e.curHp/e.maxHp) + '%;"></div></div><span>' + e.curHp + '/' + e.maxHp + '</span></div></div></div>')
+    print('<div id="' + i + '" class="enemy-card"><div class="card-info"><span class="enemy-name">' + e.name + '</span><div class="enemy-sprite"></div><div class="stats-sec"><span>HP</span><div class="current-hp stat-bar"><div class="bar" style="width: ' + 100 * (e.curHp/e.maxHp) + '%;"></div></div><span>' + e.curHp + '/' + e.maxHp + '</span></div></div></div>')
 });
 %>
 

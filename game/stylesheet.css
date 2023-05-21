@@ -322,6 +322,36 @@ button:hover {
   display: none;
 }
 
+.stats-sec {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  overflow: hidden;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -ms-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-size: 0.75rem;
+}
+
+.stats-sec span, .stats-sec .stat-bar {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.stats-sec .stat-bar {
+  margin: 0 4%;
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
+}
+
 #player-action #action-menu {
   width: 20%;
   margin-right: 2%;
@@ -509,35 +539,5 @@ button:hover {
   margin: 6% 4% 2%;
   padding: 2%;
   background-color: #434343;
-}
-
-#enemy-info .enemy-card .enemy-stats {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
-  overflow: hidden;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-  -ms-flex-wrap: nowrap;
-      flex-wrap: nowrap;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  font-size: 0.75rem;
-}
-
-#enemy-info .enemy-card .enemy-stats span, #enemy-info .enemy-card .enemy-stats .stat-bar {
-  display: inline-block;
-  vertical-align: middle;
-}
-
-#enemy-info .enemy-card .enemy-stats .stat-bar {
-  margin: 0 4%;
-  -webkit-box-flex: 1;
-      -ms-flex-positive: 1;
-          flex-grow: 1;
 }
 /*# sourceMappingURL=stylesheet.css.map */

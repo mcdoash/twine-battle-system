@@ -51,8 +51,7 @@ window.b = {
     startUserAction() {
         //update SP
         p.regainSP(story.state.mc);
-        $("#player-info #current-sp .bar").css("width", p.getSpPer(story.state.mc) + "%");
-        console.log(story.state.mc.curSp + "/" + story.state.mc.maxSp);
+        this.updateSP();
 
         //show player action menus
         $("header h3, #action-title").html("Your Action");
@@ -68,9 +67,8 @@ window.b = {
         //reduce SP if ability used
         if(this.curAction.sp != null) {
             p.useSP(story.state.mc, this.curAction.sp);
-            $("#player-info #current-sp .bar").css("width", p.getSpPer(story.state.mc) + "%");
+            this.updateSP();
         }
-        console.log(story.state.mc.curSp + "/" + story.state.mc.maxSp);
 
         //remove damage and check if dead
         c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.finalDmg);
@@ -127,6 +125,10 @@ window.b = {
         const actDesc = "<div class='" + className + "'>" + this.curAction.actor.name + " " + this.curAction.desc + "!<br/>" + targetName + " takes " + this.curAction.finalDmg + " damage.</div>";
         this.curBattle.log.push(actDesc);
         $(actDesc).insertAfter("#battle-log .heading#turn-" + this.curBattle.turnNum);
+    },
+    updateSP() {
+        $("#player-info #current-sp .bar").css("width", p.getSpPer(story.state.mc) + "%");
+        $("#current-sp span:last-child").html(story.state.mc.curSp + '/' + story.state.mc.maxSp);
     },
 
     /* Death scenes */
