@@ -7,6 +7,7 @@ window.p = {
         class;  
         maxSp; 
         curSp;
+        spRate;
         abilities = [];
         eqpWeapon;
 
@@ -14,6 +15,7 @@ window.p = {
             super(n, hp, d, a);
             this.class = c;
             this.maxSp = this.curSp = sp;
+            this.spRate = sp/10; //10% for now
             this.abilities = p.setDefaultAbils(this.class);
             this.eqpWeapon = p.setDefaultWeapon(this.class);
         }
@@ -88,5 +90,15 @@ window.p = {
     getWeaponName(p) { return p.eqpWeapon.name; },
     getWeaponDmg(p) { return p.eqpWeapon.dmg * p.atk[p.eqpWeapon.stat]; },
 
-    getAbilDmg(p, a) { return a.dmg * p.atk[a.stat]; }
+    getAbilDmg(p, a) { return a.dmg * p.atk[a.stat]; },
+
+    getSpPer(p) { return 100 * (p.curSp/p.maxSp); },
+    useSP(p, sp) {
+        p.curSp -= sp;
+        if(p.curSp < 0) p.curSp = 0; //this should not happen
+    },
+    regainSP(p) { 
+        p.curSp = Math.round(p.curSp + p.spRate);
+        if(p.curSp > p.maxSp) p.curSp = p.maxSp;
+    }
 } 

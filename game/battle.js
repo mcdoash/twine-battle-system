@@ -49,6 +49,12 @@ window.b = {
         this.startUserAction();
     },
     startUserAction() {
+        //update SP
+        p.regainSP(story.state.mc);
+        $("#player-info #current-sp .bar").css("width", p.getSpPer(story.state.mc) + "%");
+        console.log(story.state.mc.curSp + "/" + story.state.mc.maxSp);
+
+        //show player action menus
         $("header h3, #action-title").html("Your Action");
         renderToSelector("#action-info div", "Battle-PlayerAction");
         
@@ -58,7 +64,14 @@ window.b = {
     endUserAction() {
         this.clearSelection();
         this.createLog();
-        
+
+        //reduce SP if ability used
+        if(this.curAction.sp != null) {
+            p.useSP(story.state.mc, this.curAction.sp);
+            $("#player-info #current-sp .bar").css("width", p.getSpPer(story.state.mc) + "%");
+        }
+        console.log(story.state.mc.curSp + "/" + story.state.mc.maxSp);
+
         //remove damage and check if dead
         c.takeDamage(this.curBattle.enemies[this.curAction.target], this.curAction.finalDmg);
 
@@ -141,6 +154,7 @@ window.b = {
         this.curAction.item = p.getWeaponName(this.curAction.actor);
         this.curAction.desc = `attacks with ${this.curAction.item}`;
         this.curAction.baseDmg = p.getWeaponDmg(this.curAction.actor);
+        this.curAction.sp = null;
 
         this.setupEnemySel();
     },
@@ -158,6 +172,7 @@ window.b = {
         this.curAction.item = abil.name;
         this.curAction.desc = `uses ${this.curAction.item}`;
         this.curAction.baseDmg = p.getAbilDmg(this.curAction.actor, abil);
+        this.curAction.sp = abil.sp;
 
         this.setupEnemySel();
     },
