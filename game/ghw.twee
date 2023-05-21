@@ -201,7 +201,7 @@ s.mc.abilities.forEach((a, i) => {
 
 <%
 b.curBattle.enemies.forEach((e, i) => {
-    print('<div id="' + i + '" class="enemy-card"><div class="card-info"><span class="enemy-name">' + e.name + '</span><div class="enemy-sprite"></div><div class="enemy-stats"><span>HP:</span><div class="current-hp stat-bar"><div class="bar" style="width: ' + e.curHp/e.hp + '%;"></div></div></div></div></div>')
+    print('<div id="' + i + '" class="enemy-card"><div class="card-info"><span class="enemy-name">' + e.name + '</span><div class="enemy-sprite"></div><div class="enemy-stats"><span>HP</span><div class="current-hp stat-bar"><div class="bar" style="width: ' + 100 * (e.curHp/e.maxHp) + '%;"></div></div><span>' + e.curHp + '/' + e.maxHp + '</span></div></div></div>')
 });
 %>
 

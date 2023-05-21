@@ -28,6 +28,7 @@ window.b = {
         constructor(a) { this.actor = a; }
     },
 
+    /* Basic battle flow */
     startBattle() {
         //wait for current passage to load before changing
         setTimeout(() => story.show("Battle"), 150);
@@ -42,12 +43,10 @@ window.b = {
             $("#battle-log").append(turnTitle);
         });
         
-
         //for now: start turn -> ally phase -> enemy phase -> end turn
         this.curBattle.curPhase = ALLY; //for now
         $("header h2").html("Ally Phase");
         this.startUserAction();
-        //this.startEnemyPhase();
     },
     startUserAction() {
         $("header h3, #action-title").html("Your Action");
@@ -69,6 +68,7 @@ window.b = {
         else {
             //update health bar
             $("#enemy-info #" + this.curAction.target + " .bar").css("width", c.getHealthPer(this.curBattle.enemies[this.curAction.target]) + "%");
+            $("#enemy-info #" + this.curAction.target + " span:last-child").html(this.curBattle.enemies[this.curAction.target].curHp + '/' + this.curBattle.enemies[this.curAction.target].maxHp);
             this.startEnemyPhase();
         }
     },
@@ -113,6 +113,8 @@ window.b = {
         this.curBattle.log.push(actDesc);
         $("#battle-log").append(actDesc);
     },
+
+    /* Death scenes */
     enemyDeath(i) {
         const log = "<div>" + this.curBattle.enemies[i].name + " perishes!</div>";
         this.curBattle.log.push(log);
@@ -128,6 +130,7 @@ window.b = {
         setup.popup("Your HP dropped to zero!").then(() => window.story.show("Game Over"));
     },
 
+    /* Player action */
     atkAction(opt) {
         this.clearSelection();
         this.setSelected(opt);
