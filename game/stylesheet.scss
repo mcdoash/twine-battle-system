@@ -374,10 +374,11 @@ $bar-height: 15px;
          }
     }
     .enemy-card {
-        width: 15%;
+        width: 20%;
+        max-width: 230px;
         cursor: pointer;
 
-        &:not(:last-child) { margin-right: 4%; }
+        &:not(:last-child) { margin-right: 2%; }
         &:hover, &.selected { background-color: #7c7a7a; }
 
         .card-info {
@@ -397,16 +398,25 @@ $bar-height: 15px;
         .enemy-sprite {
             min-width: 150px;
             min-height: 150px;
-            margin: 6% 4% 5%;
+            margin: 6% 4% 2%;
             padding: 2%;
             background-color: #434343;
         }
         .enemy-stats {
+            @include flex;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            align-items: center;
             font-size: 0.75rem;
+
+            span, .stat-bar { 
+                display: inline-block; vertical-align: middle; 
+            }
             .stat-bar { 
-                width: calc(100% - 1.75rem);
-                display: inline-block; 
-                margin: 0 0 0 2%;
+                //width: calc(100% - 2.75rem);
+                //width: fit-content;
+                margin: 0 4%;
+                flex-grow: 1;
             }
         }
     }

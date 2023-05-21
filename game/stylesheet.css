@@ -449,12 +449,13 @@ button:hover {
 }
 
 #enemy-info .enemy-card {
-  width: 15%;
+  width: 20%;
+  max-width: 230px;
   cursor: pointer;
 }
 
 #enemy-info .enemy-card:not(:last-child) {
-  margin-right: 4%;
+  margin-right: 2%;
 }
 
 #enemy-info .enemy-card:hover, #enemy-info .enemy-card.selected {
@@ -479,18 +480,38 @@ button:hover {
 #enemy-info .enemy-card .enemy-sprite {
   min-width: 150px;
   min-height: 150px;
-  margin: 6% 4% 5%;
+  margin: 6% 4% 2%;
   padding: 2%;
   background-color: #434343;
 }
 
 #enemy-info .enemy-card .enemy-stats {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  overflow: hidden;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -ms-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   font-size: 0.75rem;
 }
 
-#enemy-info .enemy-card .enemy-stats .stat-bar {
-  width: calc(100% - 1.75rem);
+#enemy-info .enemy-card .enemy-stats span, #enemy-info .enemy-card .enemy-stats .stat-bar {
   display: inline-block;
-  margin: 0 0 0 2%;
+  vertical-align: middle;
+}
+
+#enemy-info .enemy-card .enemy-stats .stat-bar {
+  margin: 0 4%;
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
 }
 /*# sourceMappingURL=stylesheet.css.map */
