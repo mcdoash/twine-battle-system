@@ -227,6 +227,7 @@ window.b = {
         //update health 
         c.takeDamage(story.state.mc, this.curAction.finalDmg);
         $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
+        $("#current-hp span:last-child").html(story.state.mc.curHp + '/' + story.state.mc.maxHp);
 
         $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " " + this.curAction.desc + " " + story.state.mc.name + "!");
         $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.finalDmg + " damage!");
