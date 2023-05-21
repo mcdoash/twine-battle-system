@@ -294,7 +294,11 @@ button:hover {
 
 #action-info .battle-menu .action-opt.disabled {
   cursor: not-allowed;
-  background-color: #818080;
+  background-color: #747272;
+}
+
+#action-info .battle-menu .action-opt.disabled:hover {
+  background-color: #747272;
 }
 
 #action-info .battle-menu .action-opt.disabled .opt-cost {
