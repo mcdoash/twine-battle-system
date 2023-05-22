@@ -91,6 +91,10 @@ button:hover {
   background-color: rgba(0, 0, 0, 0.3);
 }
 
+.dimmer#modal-bg {
+  pointer-events: all !important;
+}
+
 .popup {
   width: 30%;
   margin: 0 auto;
