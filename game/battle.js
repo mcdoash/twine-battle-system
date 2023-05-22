@@ -196,7 +196,12 @@ window.b = {
         });
 
         $("#enemy-info").addClass("dim");
-        $("#top-section .dimmer").show();
+        $("#top-section .dimmer").show().on("click", () => {
+            //disable enemy selection & reset
+            $(".enemy-card").off("click"); //set to info later
+            b.endEnemySel();
+            b.clearSelection();
+        });
     },
     selectEnemy(i) {
         $(".enemy-card").removeClass("selected");
@@ -204,11 +209,12 @@ window.b = {
         this.curAction.finalDmg = c.calcDamage(this.curBattle.enemies[i], this.curAction.baseDmg);
 
         this.showActionConf();
-
-        //End enemy selection mode
-        $(".enemy-card").on("click", null); //set to info later
+        this.endEnemySel();        
+    },
+    //End enemy selection dimmer
+    endEnemySel() {
         $("#enemy-info").removeClass("dim");
-        $("#top-section .dimmer").hide();
+        $("#top-section .dimmer").hide().off("click");
     },
 
     showActionConf() {
