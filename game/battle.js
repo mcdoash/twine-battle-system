@@ -28,7 +28,7 @@ window.b = {
         constructor(a) { this.actor = a; }
     },
 
-    /* Basic battle flow */
+    /* Main battle flow */
     startBattle() {
         //wait for current passage to load before changing
         setTimeout(() => story.show("Battle"), 150);
@@ -37,14 +37,16 @@ window.b = {
     nextTurn() {
         this.curBattle.turnNum++;
         $("header h1").html("Turn " + this.curBattle.turnNum);
+
+        //add turn heading to log
         const turnTitle = $("<div>").attr("id", "turn-" + this.curBattle.turnNum).addClass("heading").text("Turn " + this.curBattle.turnNum);
         this.curBattle.log.push(turnTitle);
-        $("#battle-log").ready(() => {
-            $("#battle-log").prepend(turnTitle);
-        });
+
+        $("#battle-log").ready(() =>  $("#battle-log").prepend(turnTitle));
         
+
         //for now: start turn -> ally phase -> enemy phase -> end turn
-        this.curBattle.curPhase = ALLY; //for now
+        this.curBattle.curPhase = ALLY;
         $("header h2").html("Ally Phase");
         this.startUserAction();
     },
@@ -57,8 +59,7 @@ window.b = {
         $("header h3, #action-title").html("Your Action");
         renderToSelector("#action-info div", "Battle-PlayerAction");
         
-        this.curAction 
-        = new this.Action(story.state.mc);
+        this.curAction = new this.Action(story.state.mc);
     },
     endUserAction() {
         this.clearSelection();
@@ -80,18 +81,41 @@ window.b = {
             //update health bar
             $("#enemy-info #" + this.curAction.target + " .bar").css("width", c.getHealthPer(this.curBattle.enemies[this.curAction.target]) + "%");
             $("#enemy-info #" + this.curAction.target + " span:last-child").html(this.curBattle.enemies[this.curAction.target].curHp + '/' + this.curBattle.enemies[this.curAction.target].maxHp);
+
             this.startEnemyPhase();
         }
     },
     startEnemyPhase() {
         if(this.curBattle.enemies.length == 0)
-            this.endBattle();
+            this.endBattle(); //all dead
         else {
             b.curBattle.curPhase = ENEMY;
             $("header h2").html("Enemy Phase");
             b.curBattle.actionNum = 0;
-            b.enemyAction(b.curBattle.actionNum);
+            b.enemyAction(b.curBattle.actionNum); //first enemy
         }
+    },
+    enemyAction(i) {
+        //update action headers
+        $("header h3, #action-title").html(this.curBattle.enemies[i].name + "'s Action");
+        renderToSelector("#action-info div", "Battle-EnemyAction");
+
+        this.curAction = new this.Action(this.curBattle.enemies[i]);
+
+        //create attack
+        const atk = e.attack(this.curBattle.enemies[i]);
+        this.curAction.desc = atk.desc;
+        this.curAction.baseDmg = atk.dmg;
+        this.curAction.finalDmg = c.calcDamage(story.state.mc, this.curAction.baseDmg);
+
+        //update player health 
+        c.takeDamage(story.state.mc, this.curAction.finalDmg);
+        $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
+        $("#current-hp span:last-child").html(story.state.mc.curHp + '/' + story.state.mc.maxHp);
+
+        //show action description
+        $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " " + this.curAction.desc + " " + story.state.mc.name + "!");
+        $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.finalDmg + " damage!");
     },
     endEnemyAction() {
         this.createLog();
@@ -103,14 +127,16 @@ window.b = {
             this.curBattle.actionNum++;
             if(this.curBattle.actionNum < this.curBattle.enemies.length) {
                 this.enemyAction(this.curBattle.actionNum);
-            } else this.nextTurn();
+            } else this.nextTurn(); //all enemy actions done
         }
     },
-    endBattle() {
+    endBattle() { //victory
         $("header").html(""); //change to defualt
         story.show(this.curBattle.endPassage);
     },
 
+
+    //create and display a log entry of current action
     createLog() {
         let targetName, className;
         if(this.curBattle.curPhase == ENEMY) {
@@ -126,33 +152,40 @@ window.b = {
         this.curBattle.log.push(actDesc);
         $(actDesc).insertAfter("#battle-log .heading#turn-" + this.curBattle.turnNum);
     },
+    //update player's sp indicators
     updateSP() {
         $("#player-info #current-sp .bar").css("width", p.getSpPer(story.state.mc) + "%");
         $("#current-sp span:last-child").html(story.state.mc.curSp + '/' + story.state.mc.maxSp);
     },
 
+
     /* Death scenes */
     enemyDeath(i) {
+        //create log
         const log = "<div class='death-desc'>" + this.curBattle.enemies[i].name + " perishes!</div>";
         this.curBattle.log.push(log);
         $(log).insertAfter("#battle-log .heading#turn-" + this.curBattle.turnNum);
 
         setup.popup("You defeated " + this.curBattle.enemies[i].name + "!").then(() => this.startEnemyPhase());
 
-        this.curBattle.enemies.splice(this.curAction.target, 1); //remove
-        renderToSelector("#enemy-info", "Battle-Enemies"); //update
+        //remove enemy and update view
+        this.curBattle.enemies.splice(this.curAction.target, 1); 
+        renderToSelector("#enemy-info", "Battle-Enemies");
     },
     playerDeath() {
         //simple for now
         setup.popup("Your HP dropped to zero!").then(() => window.story.show("Game Over"));
     },
 
+
     /* Player action */
+    //attack ation selected
     atkAction(opt) {
         this.clearSelection();
         this.setSelected(opt);
         $("#option-list").html("");
 
+        //set up action according to eqpt weapon
         this.curAction.item = p.getWeaponName(this.curAction.actor);
         this.curAction.desc = `attacks with ${this.curAction.item}`;
         this.curAction.baseDmg = p.getWeaponDmg(this.curAction.actor);
@@ -160,31 +193,37 @@ window.b = {
 
         this.setupEnemySel();
     },
+    //ability action selected
     abilAction(opt) {
         this.clearSelection();
         this.setSelected(opt);
         $("#dim-battle").show();
+        
         $("#option-list").addClass("abil");
-        renderToSelector("#option-list", "Battle-Abilities");
+        renderToSelector("#option-list", "Battle-Abilities"); //show ability list
     },
+    //specific ability selected
     setAbil(a, i) {
         this.clearSelection();
         $(a).addClass("selected");
         $("#use-abil").addClass("selected");
 
+        //set up action 
         const abil = this.curAction.actor.abilities[i];
         this.curAction.item = abil.name;
         this.curAction.desc = `uses ${this.curAction.item}`;
         this.curAction.baseDmg = p.getAbilDmg(this.curAction.actor, abil);
         this.curAction.sp = abil.sp;
 
+        //remove ability styling
         $("#option-list").removeClass("abil");
         $("#dim-battle").hide();
         this.setupEnemySel();
     },
+
     setSelected(opt) { $(opt).addClass("selected"); },
+    //clear selection items
     clearSelection() {
-        //clear selection items
         $(".action-opt").removeClass("selected");
         $(".enemy-card").removeClass("selected");
     },
@@ -195,6 +234,7 @@ window.b = {
             $(this).addClass("selected");
         });
 
+        //dim upper and bg
         $("#enemy-info").addClass("dim");
         $("#top-section .dimmer").show().on("click", () => {
             //disable enemy selection & reset
@@ -205,41 +245,23 @@ window.b = {
     },
     selectEnemy(i) {
         $(".enemy-card").removeClass("selected");
+
+        //set up prelim action info
         this.curAction.target = i;
         this.curAction.finalDmg = c.calcDamage(this.curBattle.enemies[i], this.curAction.baseDmg);
 
         this.showActionConf();
         this.endEnemySel();        
     },
-    //End enemy selection dimmer
+    //end enemy selection dimmer
     endEnemySel() {
         $("#enemy-info").removeClass("dim");
         $("#top-section .dimmer").hide().off("click");
     },
 
+    //shoe desc of action and confirm button
     showActionConf() {
         $("#action-desc p").html("Use " + this.curAction.item + " on " + this.curBattle.enemies[this.curAction.target].name + " for " + this.curAction.finalDmg + " damage?");
         $("#next-action").show();
-    },
-    showActionDesc(desc) { $("#action-desc p").html(desc); },
-
-    enemyAction(i) {
-        $("header h3, #action-title").html(this.curBattle.enemies[i].name + "'s Action");
-        renderToSelector("#action-info div", "Battle-EnemyAction");
-        this.curAction 
-        = new this.Action(this.curBattle.enemies[i]);
-
-        const atk = e.attack(this.curBattle.enemies[i]);
-        this.curAction.desc = atk.desc;
-        this.curAction.baseDmg = atk.dmg;
-        this.curAction.finalDmg = c.calcDamage(story.state.mc, this.curAction.baseDmg);
-
-        //update health 
-        c.takeDamage(story.state.mc, this.curAction.finalDmg);
-        $("#player-info #current-hp .bar").css("width", c.getHealthPer(story.state.mc) + "%");
-        $("#current-hp span:last-child").html(story.state.mc.curHp + '/' + story.state.mc.maxHp);
-
-        $("#action-desc p:first-child").html(this.curBattle.enemies[i].name + " " + this.curAction.desc + " " + story.state.mc.name + "!");
-        $("#action-desc p:last-child").html(story.state.mc.name + " takes " + this.curAction.finalDmg + " damage!");
     }
 }
