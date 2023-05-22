@@ -98,11 +98,9 @@ button {
     left: 0;
     z-index: 98;
     display: none;
-    pointer-events: none;
     background-color: rgba($color: #000000, $alpha: 0.7);
 
     &.light { background-color: rgba($color: #000000, $alpha: 0.3); }
-    &#modal-bg { pointer-events: all!important; }
 }
 .popup {
     width: 30%;
@@ -126,6 +124,10 @@ button {
 }
 
 /* Battle */
+#battle { 
+    //overflow-y: visible;
+    position: relative;
+ } 
 .battle-section {
     padding: 2% 3%;
 }
