@@ -96,9 +96,12 @@ button {
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 99;
+    z-index: 98;
     display: none;
+    pointer-events: none;
     background-color: rgba($color: #000000, $alpha: 0.7);
+
+    &.light { background-color: rgba($color: #000000, $alpha: 0.3); }
 }
 .popup {
     width: 30%;
@@ -141,6 +144,7 @@ $bar-height: 15px;
 #top-section {
     @include flex;
     position: relative;
+    overflow: visible;
 
     #top-play {
         width: 80%;
@@ -351,6 +355,14 @@ $bar-height: 15px;
                 width: 100%;
             }
         }
+
+        &.abil {
+            height: min-content;
+            max-height: 20rem;
+            position: absolute;
+            left: 20%;
+            z-index: 98;
+        }
     }
 }   
 
@@ -390,6 +402,7 @@ $bar-height: 15px;
     width: 100%;
     height: 30%;
     padding-bottom: 1%;
+    z-index: 97;
     $bg-color: #4f4f4f;
     @include setDimmable($bg-color);
 

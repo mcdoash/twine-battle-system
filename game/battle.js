@@ -163,6 +163,8 @@ window.b = {
     abilAction(opt) {
         this.clearSelection();
         this.setSelected(opt);
+        $("#dim-battle").show();
+        $("#option-list").addClass("abil");
         renderToSelector("#option-list", "Battle-Abilities");
     },
     setAbil(a, i) {
@@ -176,6 +178,8 @@ window.b = {
         this.curAction.baseDmg = p.getAbilDmg(this.curAction.actor, abil);
         this.curAction.sp = abil.sp;
 
+        $("#option-list").removeClass("abil");
+        $("#dim-battle").hide();
         this.setupEnemySel();
     },
     setSelected(opt) { $(opt).addClass("selected"); },

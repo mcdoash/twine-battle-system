@@ -97,6 +97,7 @@ b.startBattle();
 
 :: Battle
 <div id="battle">
+    <div id="dim-battle" class="dimmer light"></div>
     <div id="top-section">
         <!--Popup for enemy selection-->
         <div class="dimmer">
