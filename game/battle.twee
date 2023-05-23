@@ -1,95 +1,6 @@
-<!--
-    tweego -o battle-test.html game --watch
--->
+<!--Battle related passages-->
 
-:: StoryData
-{
-    "ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502",
-    "format": "Snowman",
-    "format-version": "2.0.0",
-    "start": "Battle Test"
-}
-
-:: StoryTitle
-GHW Games
-
-:: Header
-<h1>GHW Test Game</h1>
-<h2></h2>
-<h3></h3>
-
-:: Sidebar
-
-
-:: Start
-<h1>New Character</h1>
-<form id="mcForm" onsubmit="p.newChar(event)">
-    <div class="form-inp">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required>
-    </div>
-
-    <div class="form-inp">
-        <label for="class">Class:</label>
-        <select name="class" id="class" required>
-            <option disabled hidden selected value="">--Select</option>
-            <option value="Warrior">Warrior</option>
-            <option value="Rouge">Rouge</option>
-            <option value="Mage">Mage</option>
-        </select> 
-    </div>
-    <input type="submit" value="Create">
-</form>
-
-
-<!--Create a test player char-->
-:: TestChar
-<% s.mc = new p.Person("TestName", "Mage", 30, 45, 5, [5, 10, 15]); %>
-<br/><br/>
-<%= story.render("Show Player Data") %>
-
-
-<!--Display player information-->
-:: Show Player Data
-<h1>Player Data</h1>
-<h2>Name</h2> <%= s.mc.name %><br/><br/>
-<h2>Class</h2> <%= s.mc.class %><br/><br/>
-<h2>Stats</h2> <%= p.printStats(s.mc) %><br/>
-<h2>Equiped Weapon</h2> <%= s.mc.eqpWeapon.name %><br/><br/>
-<h2>Abilities</h2> <%= p.printAbils(s.mc) %><br/>
-
-
-
-:: Battle Test
-<%  
-const testEnemy1 = new e.Enemy(
-    "Small Slime",
-    "Slime",
-    5, //hp
-    1, //def
-    2, //atk
-    [e.enemyAtks.quickHit]
-);
-const testEnemy2 = new e.Enemy(
-    "Medium Slime",
-    "Slime",
-    10, //hp
-    1, //def
-    3, //atk
-    [e.enemyAtks.quickHit]
-);
-const testEnemy3 = new e.Enemy(
-    "Large Slime",
-    "Slime",
-    13, //hp
-    2, //def
-    3, //atk
-    [e.enemyAtks.quickHit, e.enemyAtks.regHit]
-);
-
-b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]); 
-%>
-
+<!--Main battle screen-->
 :: Battle
 <div id="battle">
     <div id="dim-battle" class="dimmer light"></div>
@@ -126,6 +37,8 @@ b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]);
     </div>
 </div>
 
+
+<!--Ally info cards-->
 :: Battle-Ally
 <div id="player-info" class="ally-card">
     <span id="player-name"><%= s.mc.name %></span>
@@ -153,6 +66,7 @@ b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]);
 <div class="ally ally-card"></div>
 
 
+<!--Player action menus-->
 :: Battle-PlayerAction
 <div id="player-action">
     <div class="action-sections">
@@ -174,6 +88,8 @@ b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]);
     </div>
 </div>
 
+
+<!--Player ability list-->
 :: Battle-Abilities
 <div class="action-opt action-opt-title">Abilities</div>
 <% 
@@ -189,6 +105,7 @@ s.mc.abilities.forEach((a, i) => {
 %>
 
 
+<!--Enemy phase menus-->
 :: Battle-EnemyAction
 <div id="enemy-action">
     <div class="action-sections">
@@ -203,6 +120,7 @@ s.mc.abilities.forEach((a, i) => {
 </div>
 
 
+<!--Enemy info cards-->
 :: Battle-Enemies
 <div id="enemy-desc">
     <span id="enemy-title">Oppenents</span>
@@ -216,8 +134,6 @@ b.enemies.forEach((e, i) => {
 %>
 
 
+<!--Player death screen-->
 :: Game Over
 You died! Game over.
-
-:: Test End
-The battle is over! You won!
