@@ -61,8 +61,7 @@ GHW Games
 
 
 :: Battle Test
-<% 
-b.curBattle = new b.Battle("Test End"); 
+<%  
 const testEnemy1 = new e.Enemy(
     "Small Slime",
     "Slime",
@@ -87,12 +86,8 @@ const testEnemy3 = new e.Enemy(
     3, //atk
     [e.enemyAtks.quickHit, e.enemyAtks.regHit]
 );
-//must all be different objs
-b.curBattle.addEnemy(testEnemy1);
-b.curBattle.addEnemy(testEnemy2);
-b.curBattle.addEnemy(testEnemy3);
 
-b.startBattle(); 
+b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]); 
 %>
 
 :: Battle
@@ -120,7 +115,7 @@ b.startBattle();
             <!--Populate for when entering passage halfway through-->
             <%
             $("#battle-log").ready(() => {
-                b.curBattle.log.forEach(l => $("#battle-log").append(l));
+                b.log.forEach(l => $("#battle-log").append(l));
             });
             %>
         </div>
@@ -215,7 +210,7 @@ s.mc.abilities.forEach((a, i) => {
 </div>
 
 <%
-b.curBattle.enemies.forEach((e, i) => {
+b.enemies.forEach((e, i) => {
     print('<div id="' + i + '" class="enemy-card"><div class="card-info"><span class="enemy-name">' + e.name + '</span><div class="enemy-sprite"></div><div class="stats-sec"><span>HP</span><div class="current-hp stat-bar"><div class="bar" style="width: ' + 100 * (e.curHp/e.maxHp) + '%;"></div></div><span>' + e.curHp + '/' + e.maxHp + '</span></div></div></div>')
 });
 %>
