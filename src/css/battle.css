@@ -32,14 +32,12 @@ header {
   font-size: 1rem;
   background-color: #969595;
 }
-
 header * {
   margin: 0;
   height: 60px;
   line-height: 60px;
   display: inline-block;
 }
-
 header h1, header h2, header h3 {
   padding: 0 2%;
   border-right: 2px solid #dddddd;
@@ -56,7 +54,6 @@ tw-story {
 form .form-inp {
   margin-bottom: 20px;
 }
-
 form .form-inp * {
   display: inline-block;
 }
@@ -70,7 +67,6 @@ button {
   background-color: #969595;
   border: 2px solid #4f4e4e;
 }
-
 button:hover {
   background-color: #676565;
 }
@@ -85,7 +81,6 @@ button:hover {
   display: none;
   background-color: rgba(0, 0, 0, 0.7);
 }
-
 .dimmer.light {
   background-color: rgba(0, 0, 0, 0.3);
 }
@@ -96,26 +91,21 @@ button:hover {
   position: absolute;
   top: 40%;
   left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
   text-align: center;
   background-color: #676565;
   border: 2px solid #3f3f3f;
 }
-
 .popup p {
   padding: 15% 0;
 }
-
 .popup#modal-msg p {
   padding: 10% 0 20% 0;
 }
-
 .popup button {
   position: absolute;
   bottom: 0;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 }
 
 /* Battle */
@@ -133,7 +123,6 @@ button:hover {
   margin-bottom: 10px;
   background-color: #676565;
 }
-
 .stat-bar .bar {
   height: 100%;
   background-color: #969595;
@@ -142,67 +131,56 @@ button:hover {
 #top-section {
   display: -webkit-box;
   display: -ms-flexbox;
+  display: -webkit-flex;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   overflow: hidden;
   position: relative;
   overflow: visible;
 }
-
 #top-section #top-play {
   width: 80%;
   float: left;
 }
-
 #top-section #ally-info {
   display: -webkit-box;
   display: -ms-flexbox;
+  display: -webkit-flex;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   overflow: hidden;
 }
-
 #top-section #ally-info .ally-card {
   margin-left: auto;
 }
-
 #top-section #ally-info .ally-card:not(:last-child) {
   margin-right: 2%;
 }
-
 #top-section #ally-info .ally-card:first-child {
   margin-right: 4%;
 }
-
 #top-section #ally-info #player-info {
   width: 30%;
   padding: 2%;
   margin-left: inherit;
   background-color: #3f3f3f;
 }
-
 #top-section #ally-info #player-info span#player-name {
   font-size: 1.5rem;
 }
-
 #top-section #ally-info #player-info #player-stats {
   width: 90%;
   margin: 10px 0;
 }
-
 #top-section #ally-info #player-info::after {
   content: "";
   clear: both;
   display: table;
 }
-
 #top-section #ally-info .ally {
   width: 20%;
   background-color: #676565;
 }
-
 #top-section #battle-log {
   width: 20%;
   height: 100%;
@@ -212,16 +190,13 @@ button:hover {
   font-size: 0.85rem;
   background-color: #2b2b2b;
 }
-
 #top-section #battle-log * {
   width: 100%;
 }
-
 #top-section #battle-log div:not(.heading) {
   padding: 3% 6%;
   line-height: 1.25;
 }
-
 #top-section #battle-log .heading {
   padding: 3% 4%;
   font-size: 1.2rem;
@@ -230,15 +205,12 @@ button:hover {
   background-color: #3f3f3f;
   border-bottom: 2px solid #282828;
 }
-
 #top-section #battle-log .ally-desc {
   background-color: rgba(29, 191, 43, 0.15);
 }
-
 #top-section #battle-log .enemy-desc {
   background-color: rgba(191, 29, 29, 0.15);
 }
-
 #top-section #battle-log .death-desc {
   background-color: rgba(56, 29, 191, 0.15);
 }
@@ -246,25 +218,20 @@ button:hover {
 #action-info {
   margin-bottom: 3%;
 }
-
 #action-info .action-sections {
   display: -webkit-box;
   display: -ms-flexbox;
+  display: -webkit-flex;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   overflow: hidden;
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
+  align-items: flex-start;
 }
-
 #action-info #action-title {
   font-size: 1.5rem;
   font-weight: bold;
   font-variant-caps: all-small-caps;
 }
-
 #action-info button#next-action {
   margin: 0 auto;
   padding: 4% 10%;
@@ -275,45 +242,36 @@ button:hover {
   background-color: #676565;
   border: 2px solid #292929;
 }
-
 #action-info button#next-action:hover {
   background-color: #969595;
 }
-
 #action-info .battle-menu {
   overflow-y: scroll;
   margin: 10px 0;
   background-color: #969595;
 }
-
 #action-info .battle-menu .action-opt.action-opt-title {
   text-align: center;
   font-weight: bold;
   background-color: #676565;
 }
-
 #action-info .battle-menu .action-opt:not(.action-opt-title) {
   cursor: pointer;
   border: 1px solid #676565;
 }
-
 #action-info .battle-menu .action-opt:not(.action-opt-title):hover, #action-info .battle-menu .action-opt:not(.action-opt-title).selected {
   background-color: #818080;
 }
-
 #action-info .battle-menu .action-opt.disabled {
   cursor: not-allowed;
   background-color: #747272;
 }
-
 #action-info .battle-menu .action-opt.disabled:hover {
   background-color: #747272;
 }
-
 #action-info .battle-menu .action-opt.disabled .opt-cost {
   color: #f0b0b0;
 }
-
 #action-info .battle-menu#action-desc {
   width: 30%;
   height: 7.3rem;
@@ -321,7 +279,6 @@ button:hover {
   position: relative;
   background-color: #000000;
 }
-
 #action-info .battle-menu#action-desc button#next-action {
   min-width: 100%;
   position: absolute;
@@ -334,106 +291,80 @@ button:hover {
 .stats-sec {
   display: -webkit-box;
   display: -ms-flexbox;
+  display: -webkit-flex;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   overflow: hidden;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-  -ms-flex-wrap: nowrap;
-      flex-wrap: nowrap;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: center;
   font-size: 0.75rem;
 }
-
 .stats-sec span, .stats-sec .stat-bar {
   display: inline-block;
   vertical-align: middle;
 }
-
 .stats-sec .stat-bar {
   margin: 0 4%;
-  -webkit-box-flex: 1;
-      -ms-flex-positive: 1;
-          flex-grow: 1;
+  flex-grow: 1;
 }
 
 #player-action #action-menu {
   width: 20%;
   margin-right: 2%;
 }
-
 #player-action #action-menu .action-opt {
   padding: 1% 10%;
 }
-
 #player-action #action-menu .action-opt.selected {
   background-color: #818080;
 }
-
 #player-action #option-list {
   width: 45%;
   height: 7.3rem;
   background-color: #969595;
 }
-
 #player-action #option-list .action-opt {
   padding: 1% 3%;
   gap: 5%;
   text-indent: 4%;
 }
-
 #player-action #option-list .action-opt:not(:first-child) {
   display: -webkit-box;
   display: -ms-flexbox;
+  display: -webkit-flex;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   overflow: hidden;
 }
-
 #player-action #option-list .action-opt * {
   display: block;
 }
-
 #player-action #option-list .action-opt .opt-title {
   font-size: 1.2rem;
   font-weight: bold;
   font-variant-caps: all-petite-caps;
   text-indent: 0;
 }
-
 #player-action #option-list .action-opt .opt-title, #player-action #option-list .action-opt .opt-stats {
   display: inline-block;
 }
-
 #player-action #option-list .action-opt .opt-stats {
-  -webkit-box-flex: 1;
-      -ms-flex-positive: 1;
-          flex-grow: 1;
+  flex-grow: 1;
 }
-
 #player-action #option-list .action-opt .opt-stats * {
   min-width: 4rem;
   display: inline-block;
   float: right;
   text-align: right;
 }
-
 #player-action #option-list .action-opt .opt-stats *:not(:last-child) {
   margin-left: 2%;
 }
-
 #player-action #option-list .action-opt .opt-desc {
   width: 100%;
 }
-
 #player-action #option-list.abil {
-  height: -webkit-min-content;
-  height: -moz-min-content;
   height: min-content;
   max-height: 20rem;
   position: absolute;
@@ -442,66 +373,44 @@ button:hover {
 }
 
 #enemy-action .action-sections {
-  -webkit-box-align: stretch;
-      -ms-flex-align: stretch;
-          align-items: stretch;
+  align-items: stretch;
 }
-
 #enemy-action #action-desc {
   display: -webkit-box;
   display: -ms-flexbox;
+  display: -webkit-flex;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   overflow: hidden;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  justify-content: center;
   width: 65% !important;
   height: 7.3rem !important;
 }
-
 #enemy-action #action-desc p {
   width: 45%;
   height: 7.3rem;
   padding: 2% 5%;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
+  justify-content: center;
+  flex-direction: column;
   background-color: #484848;
 }
-
 #enemy-action #action-desc p:not(:last-child) {
   margin-right: 5%;
 }
-
 #enemy-action #continue {
   width: 30%;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
+  justify-content: center;
+  flex-direction: column;
 }
 
 #enemy-info {
   display: -webkit-box;
   display: -ms-flexbox;
+  display: -webkit-flex;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   overflow: hidden;
   width: 100%;
   height: 30%;
@@ -509,42 +418,34 @@ button:hover {
   z-index: 97;
   background-color: #4f4f4f;
 }
-
 #enemy-info.dim {
   background-color: #3d3d3d;
 }
-
 #enemy-info #enemy-desc {
   width: 35%;
 }
-
 #enemy-info #enemy-desc #enemy-title {
   font-size: 1.25rem;
   font-weight: bold;
   font-variant-caps: all-small-caps;
 }
-
 #enemy-info .enemy-card {
   width: 20%;
   max-width: 230px;
   cursor: pointer;
 }
-
 #enemy-info .enemy-card:not(:last-child) {
   margin-right: 2%;
 }
-
 #enemy-info .enemy-card:hover, #enemy-info .enemy-card.selected {
   background-color: #7c7a7a;
 }
-
 #enemy-info .enemy-card .card-info {
   width: 90%;
   height: 90%;
   margin: 0 auto;
   padding: 5% 0;
 }
-
 #enemy-info .enemy-card .enemy-name {
   width: 100%;
   padding: 1% 5%;
@@ -552,7 +453,6 @@ button:hover {
   text-align: center;
   background-color: #969595;
 }
-
 #enemy-info .enemy-card .enemy-sprite {
   min-width: 150px;
   min-height: 150px;
@@ -560,4 +460,3 @@ button:hover {
   padding: 2%;
   background-color: #434343;
 }
-/*# sourceMappingURL=stylesheet.css.map */

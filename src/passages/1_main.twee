@@ -1,5 +1,5 @@
 <!--
-    tweego -o battle-test.html game --watch
+    tweego -o battle-test.html src --watch
 -->
 
 :: StoryData
