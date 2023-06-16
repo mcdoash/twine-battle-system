@@ -6,12 +6,12 @@
 {
     "ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502",
     "format": "Snowman",
-    "format-version": "2.0.0",
+    "format-version": "3.0.0",
     "start": "Battle Test"
 }
 
 :: StoryTitle
-RPG Battle System
+Battle System
 
 :: Header
 <h1>GHW Test Game</h1>
@@ -22,23 +22,27 @@ RPG Battle System
 
 
 :: Start
-<h1>New Character</h1>
-<form id="mcForm" onsubmit="p.newChar(event)">
-    <div class="form-inp">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required>
-    </div>
+<script>
+$("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });
+</script>
 
-    <div class="form-inp">
-        <label for="class">Class:</label>
-        <select name="class" id="class" required>
-            <option disabled hidden selected value="">--Select</option>
-            <option value="Warrior">Warrior</option>
-            <option value="Rouge">Rouge</option>
-            <option value="Mage">Mage</option>
-        </select> 
-    </div>
-    <input type="submit" value="Create">
+<h1>New Character</h1>
+<form id="mc-form">
+   <div class="form-inp">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+   </div>
+
+   <div class="form-inp">
+      <label for="class">Class:</label>
+      <select name="class" id="class" required>
+         <option disabled hidden selected value="">--Select</option>
+         <option value="Warrior">Warrior</option>
+         <option value="Rouge">Rouge</option>
+         <option value="Mage">Mage</option>
+      </select> 
+   </div>
+   <input type="submit" value="Create">
 </form>
 
 
@@ -54,15 +58,32 @@ RPG Battle System
 <h1>Player Data</h1>
 <h2>Name</h2> <%= s.mc.name %><br/><br/>
 <h2>Class</h2> <%= s.mc.class %><br/><br/>
-<h2>Stats</h2> <%= p.printStats(s.mc) %><br/>
+<h2>Stats</h2> <%- Story.render("Player Stats") %><br/>
 <h2>Equiped Weapon</h2> <%= s.mc.eqpWeapon.name %><br/><br/>
-<h2>Abilities</h2> <%= p.printAbils(s.mc) %><br/>
+<h2>Abilities</h2> <%- Story.render("Player Abilities") %><br/>
 
+
+:: Player Stats
+<b>Hp:</b> <% print(s.mc.curHp + "/" + s.mc.maxHp) %>
+<b>SP:</b> <% print(s.mc.curSp + "/" + s.mc.maxSp) %>
+<b>DEF:</b> <%= s.mc.def %>
+<b>STR:</b> <%= s.mc.atk[STR] %>
+<b>DEX:</b> <%= s.mc.atk[DEX] %>
+<b>MAG:</b> <%= s.mc.atk[MAG] %>
+
+
+:: Player Abilities
+<ul id="ability-list">
+   <% s.mc.abilities.forEach(a => {
+         print("<li>" + a.name + "</li>");
+      });
+   %>
+</ul>
 
 
 :: Battle Test
 <%  
-const testEnemy1 = new e.Enemy(
+const testEnemy1 = new Enemy(
     "Small Slime",
     "Slime",
     5, //hp
@@ -70,7 +91,7 @@ const testEnemy1 = new e.Enemy(
     2, //atk
     [e.enemyAtks.quickHit]
 );
-const testEnemy2 = new e.Enemy(
+const testEnemy2 = new Enemy(
     "Medium Slime",
     "Slime",
     10, //hp
@@ -78,7 +99,7 @@ const testEnemy2 = new e.Enemy(
     3, //atk
     [e.enemyAtks.quickHit]
 );
-const testEnemy3 = new e.Enemy(
+const testEnemy3 = new Enemy(
     "Large Slime",
     "Slime",
     13, //hp
@@ -87,7 +108,7 @@ const testEnemy3 = new e.Enemy(
     [e.enemyAtks.quickHit, e.enemyAtks.regHit]
 );
 
-b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]); 
+b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]);
 %>
 
 

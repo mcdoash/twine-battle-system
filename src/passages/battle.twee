@@ -13,7 +13,7 @@
 
         <div id="top-play">
             <div id="ally-info" class="battle-section">
-                <%= story.render("Battle-Ally") %>
+                <%= Story.render("Battle-Ally") %>
             </div>
 
             <div id="action-info" class="battle-section">
@@ -33,7 +33,7 @@
     </div>
 
     <div id="enemy-info" class="battle-section">
-        <%= story.render("Battle-Enemies") %>
+        <%= Story.render("Battle-Enemies") %>
     </div>
 </div>
 

@@ -2,14 +2,17 @@ const STR = 0, DEX = 1, MAG = 2;
 
 window.setup = window.setup || {};
 
-$(window).on("sm.story.started", function () {
+Story.events.on("start", () => {
   //test user
-  window.story.state.mc = new p.Person("TestName", "Mage", 20, 35, 1, [1, 2, 5]);
-  window.p.addAbility(window.story.state.mc,abils.mightyStrike);
-  window.p.addAbility(window.story.state.mc,abils.hugeOne);
+  //s.mc = new Person("TestName", "Mage", 20, 35, 1, [1, 2, 5]);
+  s.mc = new Person("TestName", "Mage");
+  p.addAbility(s.mc, abils.mightyStrike);
+  p.addAbility(s.mc, abils.hugeOne);
+  Story.show("Show Player Data");
 
   /* Page layout elements */
   //create popup base
+  /*
   const bg = $("<div>").attr("id", "modal-bg").addClass("dimmer");
   const popup = $("<div>").attr("id", "modal-msg").addClass("popup");
   const par = $("<p>");
@@ -24,10 +27,20 @@ $(window).on("sm.story.started", function () {
   //create header
   const header = $("<header>");
   $("body").prepend(header);
-  renderToSelector("header", "Header");
+  renderToSelector("header", "Header");*/
 });
 
 
+Story.events.on("show", () => {
+  
+});
+
+
+//fix Story.include adding text nodes instead of html, and wrap passage in div with name as id
+Story.render = (passage) => {
+  let p = Story.include(passage);
+  return $("<div>").attr("id", passage).html(p)[0].outerHTML;
+}
 
 //popups
 window.setup.popup = function(msg) {

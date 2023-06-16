@@ -1,16 +1,16 @@
 class Combatant {
-    name;
-    maxHp; 
-    curHp;
-    def;
-    atk;
+  name;
+  maxHp; 
+  curHp;
+  def;
+  atk;
 
-    constructor(n, h, d, a) {
-        this.name = n;
-        this.maxHp = this.curHp = validStats(h);
-        this.def = validStats(d);
-        this.atk = validStats(a);
-    }
+  constructor(n, h, d, a) {
+    this.name = n;
+    this.maxHp = this.curHp = validStats(h);
+    this.def = validStats(d);
+    this.atk = validStats(a);
+  }
 }
 
 //ensure stats are within valid range
@@ -20,7 +20,7 @@ function validStats(s) {
     return s;
 }
 
-window.c = {
+let c = {
     getHealthPer(c) { return 100 * (c.curHp/c.maxHp); },
 
     calcDamage(c, baseDmg) {
