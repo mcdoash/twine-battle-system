@@ -43,7 +43,11 @@ header h1, header h2, header h3 {
   border-right: 2px solid #dddddd;
 }
 
-tw-story {
+tw-sidebar {
+  display: none;
+}
+
+tw-passage {
   width: 100vw;
   max-width: none;
   height: calc(100% - 60px);
