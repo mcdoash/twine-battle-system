@@ -2,7 +2,7 @@
 
 <!--Main battle screen-->
 :: Battle
-<div id="battle"><div id="dim-battle" class="dimmer light"></div> <div id="top-section"><!--Popup for enemy selection--><div class="dimmer"><div id="enemy-popup" class="popup"><p>Please select a target</p></div></div><div id="top-play"><div id="ally-info" class="battle-section"><%- Story.render("Battle-Ally") %></div><div id="action-info" class="battle-section"><span id="action-title"></span><div></div></div></div><!--</div>broken--><div id="battle-log"><!--Populate for when entering passage halfway through--><%$("#battle-log").ready(() => {b.log.forEach(l => $("#battle-log").append(l));});%></div></div><!--</div>broken--><div id="enemy-info" class="battle-section"><%- Story.render("Battle-Enemies") %></div>
+<div id="battle"><div id="dim-battle" class="dimmer light"></div> <div id="top-section"><!--Popup for enemy selection--><div class="dimmer"><div id="enemy-popup" class="popup"><p>Please select a target</p></div></div><div id="top-play"><div id="ally-info" class="battle-section"><%- Story.include("Battle-Ally") %></div><div id="action-info" class="battle-section"><span id="action-title"></span><div></div></div></div><!--</div>broken--><div id="battle-log"><!--Populate for when entering passage halfway through--><%$("#battle-log").ready(() => {b.log.forEach(l => $("#battle-log").append(l));});%></div></div><!--</div>broken--><div id="enemy-info" class="battle-section"><%- Story.include("Battle-Enemies") %></div>
 </div>
 
 

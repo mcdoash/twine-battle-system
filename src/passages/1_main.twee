@@ -88,7 +88,7 @@ $("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });
 :: TestChar
 <% s.mc = new p.Person("TestName", "Mage", 30, 45, 5, [5, 10, 15]); %>
 <br/><br/>
-<%- story.render("Show Player Data") %>
+<%- story.include("Show Player Data") %>
 
 
 <!--Display player information-->
@@ -96,9 +96,9 @@ $("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });
 <h1>Player Data</h1>
 <h2>Name</h2> <%= s.mc.name %><br/><br/>
 <h2>Class</h2> <%= s.mc.class %><br/><br/>
-<h2>Stats</h2> <%- Story.render("Player Stats") %><br/>
+<h2>Stats</h2> <%- Story.include("Player Stats") %><br/>
 <h2>Equiped Weapon</h2> <%= s.mc.eqpWeapon.name %><br/><br/>
-<h2>Abilities</h2> <%- Story.render("Player Abilities") %><br/>
+<h2>Abilities</h2> <%- Story.include("Player Abilities") %><br/>
 
 
 :: Player Stats

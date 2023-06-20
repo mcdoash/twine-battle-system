@@ -53,48 +53,12 @@ function setupPassage() {
 
   //once everything is fully loaded, fix broken html
   $(document).ready(() => {
-    /**fixHTML().done(() => */Story.events.emit("ready");//);
+    Story.events.emit("ready");
   });
 }
 
-//fix broken html due to markdown (?)
-function fixHTML() {
-  return $("tw-passage pre").each((i, e) => {
-    let n = $(e).children("code")[0].innerHTML || e.innerHTML;
-    
-    //unescape
-    n = n.replace(/&lt;/g, "<")
-         .replace(/&gt;/g, ">")
-         .replace(/&quot;/g, '"')
-         .replace(/&#039;/g, "'")
-         .replace(/&amp;/g, "&");
-
-    $(e).replaceWith(n);
-  }).promise();
-}
 
 
-//fix Story.include adding text nodes instead of html
-Story.render = (passage) => {
-  let p = Story.include(passage);
-  //return $("<div>").html(p)[0].innerHTML;
-  return p;
-}
-
-/**
-   * Fixed passage rendering to selector
-   *
-   * @function renderToSelector
-   * @param {object} passage Passage to render
-   * @param {string} selector jQuery selector
-   */
-Story.renderToSelector = (passage, selector) => {
-  //get fixed source
-  const passageSource = Story.render(passage);
-  $(selector).html(passageSource);
-  
-  //fixHTML(); //fix <pre><code>
-}
 
 //popups
 window.setup.popup = function(msg) {

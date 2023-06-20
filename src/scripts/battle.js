@@ -65,7 +65,7 @@ const b = {
 
       //show player action menus
       $("header h3, #action-title").html("Your Action");
-      Story.renderToSelector("Battle-PlayerAction", "#action-info div");
+      Story.renderPassageToSelector("Battle-PlayerAction", "#action-info div");
       
       b.curAction = new b.Action(s.mc);
   },
@@ -106,7 +106,7 @@ const b = {
   enemyAction(i) {
       //update action headers
       $("header h3, #action-title").html(b.enemies[i].name + "'s Action");
-      Story.renderToSelector("Battle-EnemyAction", "#action-info div");
+      Story.renderPassageToSelector("Battle-EnemyAction", "#action-info div");
 
       b.curAction = new b.Action(b.enemies[i]);
 
@@ -178,7 +178,7 @@ const b = {
 
       //remove enemy and update view
       b.enemies.splice(b.curAction.target, 1); 
-      Story.renderToSelector("Battle-Enemies", "#enemy-info");
+      Story.renderPassageToSelector("Battle-Enemies", "#enemy-info");
   },
   playerDeath() {
       //simple for now
@@ -208,7 +208,7 @@ const b = {
       $("#dim-battle").show();
       
       $("#option-list").addClass("abil");
-      Story.renderToSelector("Battle-Abilities", "#option-list"); //show ability list
+      Story.renderPassageToSelector("Battle-Abilities", "#option-list"); //show ability list
   },
   //specific ability selected
   setAbil(a, i) {
