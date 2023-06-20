@@ -8,7 +8,10 @@ Story.events.on("start", () => {
   s.mc = new Person("TestName", "Mage");
   p.addAbility(s.mc, abils.mightyStrike);
   p.addAbility(s.mc, abils.hugeOne);
-  fixHTML();
+  
+  $("#wrapper").hide();
+  setupPassage();
+  setTimeout(() => $("#wrapper").show(), 1000);
   //Story.show("Show Player Data");
 
   /* Page layout elements */
@@ -33,34 +36,65 @@ Story.events.on("start", () => {
 
 
 Story.events.on("show", () => {
-  fixHTML();
+  $("#wrapper").hide();
+  setupPassage();
 });
 
-function fixHTML() {
-  $("tw-passage pre code").each((i, e) => {
-    //unescape
-    const n = e.innerHTML
-      .replace(/&lt;/g, "<")
-      .replace(/&gt;/g, ">")
-      .replace(/&quot;/g, '"')
-      .replace(/&#039;/g, "'")
-      .replace(/&amp;/g, "&");
-    //console.log(n);
-    $(e).replaceWith(n);
+//passage fully loaded and fixed, ready to show
+Story.events.on("ready", () => {
+  $("#wrapper").show();
+});
+
+function setupPassage() {
+  //wrap passage content
+  const content = $("tw-passage").html();
+  const container = $("<div>").html(content).attr("id", "wrapper").hide();
+  $("tw-passage").html(container);
+
+  //once everything is fully loaded, fix broken html
+  $(document).ready(() => {
+    /**fixHTML().done(() => */Story.events.emit("ready");//);
   });
 }
+
+//fix broken html due to markdown (?)
+function fixHTML() {
+  return $("tw-passage pre").each((i, e) => {
+    let n = $(e).children("code")[0].innerHTML || e.innerHTML;
+    
+    //unescape
+    n = n.replace(/&lt;/g, "<")
+         .replace(/&gt;/g, ">")
+         .replace(/&quot;/g, '"')
+         .replace(/&#039;/g, "'")
+         .replace(/&amp;/g, "&");
+
+    $(e).replaceWith(n);
+  }).promise();
+}
+
 
 //fix Story.include adding text nodes instead of html
 Story.render = (passage) => {
   let p = Story.include(passage);
-  Story.events.emit("render", e);
-  return $("<div>").html(p)[0].innerHTML;
+  //return $("<div>").html(p)[0].innerHTML;
+  return p;
 }
 
-Story.events.on("render", () => {
-  setTimeout(() => fixHTML(), 1000);
-});
-
+/**
+   * Fixed passage rendering to selector
+   *
+   * @function renderToSelector
+   * @param {object} passage Passage to render
+   * @param {string} selector jQuery selector
+   */
+Story.renderToSelector = (passage, selector) => {
+  //get fixed source
+  const passageSource = Story.render(passage);
+  $(selector).html(passageSource);
+  
+  //fixHTML(); //fix <pre><code>
+}
 
 //popups
 window.setup.popup = function(msg) {

@@ -33,9 +33,14 @@ const b = {
 
   /* Main battle flow */
   startBattle() {
-      //wait for current passage to load before changing
-      setTimeout(() => Story.show("Battle"), 150);
-      setTimeout(() => b.nextTurn(), 150);
+    //wait for current passage to load before changing
+    //Story.show("Battle");
+    Story.events.on("ready", () => {
+        console.log("R");
+        b.nextTurn();
+    });
+    setTimeout(() => Story.show("Battle"), 150);
+    //setTimeout(() => b.nextTurn(), 150);
   },
   nextTurn() {
       b.turnNum++;
@@ -60,7 +65,7 @@ const b = {
 
       //show player action menus
       $("header h3, #action-title").html("Your Action");
-      Story.renderPassageToSelector("Battle-PlayerAction", "#action-info div");
+      Story.renderToSelector("Battle-PlayerAction", "#action-info div");
       
       b.curAction = new b.Action(s.mc);
   },
@@ -101,7 +106,7 @@ const b = {
   enemyAction(i) {
       //update action headers
       $("header h3, #action-title").html(b.enemies[i].name + "'s Action");
-      Story.renderPassageToSelector("Battle-EnemyAction", "#action-info div");
+      Story.renderToSelector("Battle-EnemyAction", "#action-info div");
 
       b.curAction = new b.Action(b.enemies[i]);
 
@@ -109,7 +114,7 @@ const b = {
       const atk = e.attack(b.enemies[i]);
       b.curAction.desc = atk.desc;
       b.curAction.baseDmg = atk.dmg;
-      b.curAction.finalDmg = c.calcDamage(s.state.mc, b.curAction.baseDmg);
+      b.curAction.finalDmg = c.calcDamage(s.mc, b.curAction.baseDmg);
 
       //update player health 
       c.takeDamage(s.mc, b.curAction.finalDmg);
@@ -173,7 +178,7 @@ const b = {
 
       //remove enemy and update view
       b.enemies.splice(b.curAction.target, 1); 
-      Story.renderPassageToSelector("Battle-Enemies", "#enemy-info");
+      Story.renderToSelector("Battle-Enemies", "#enemy-info");
   },
   playerDeath() {
       //simple for now
@@ -203,7 +208,7 @@ const b = {
       $("#dim-battle").show();
       
       $("#option-list").addClass("abil");
-      Story.renderPassageToSelector("Battle-Abilities", "#option-list"); //show ability list
+      Story.renderToSelector("Battle-Abilities", "#option-list"); //show ability list
   },
   //specific ability selected
   setAbil(a, i) {
@@ -232,6 +237,7 @@ const b = {
   },
 
   setupEnemySel() {
+      console.log("ooo");
       $(".enemy-card").on("click", function(e) {
           b.selectEnemy($(this).attr("id"));
           $(this).addClass("selected");
