@@ -22,8 +22,8 @@ let inventory = {
     inventory.removeItem(i);
   },
 
-  removeItem(i) {
-    s.inventory[i]--;
+  removeItem(i, quan = 1) {
+    s.inventory[i] -= quan;
     if(s.inventory[i] <= 0) {
       delete s.inventory[i];
     }
@@ -35,13 +35,13 @@ let inventory = {
 const itemList = {
   healthPotion: {
     name: "Health Potion",
-    desc: "heal 5 HP",
+    desc: "Heals 5 HP.",
     pow: 5,
     efct: "heal"
   },
   spPotion: {
     name: "SP Potion",
-    desc: "regain 10 SP",
+    desc: "Restores 10 SP.",
     pow: 10,
     efct: "sp regain"
   }

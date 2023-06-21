@@ -79,7 +79,6 @@ const p = {
       if(p.curSp < 0) p.curSp = 0; //this should not happen
   },
   regainSP(p, amt = p.spRate) { 
-      console.log("regain " + amt);
       p.curSp = Math.round(p.curSp + amt);
       if(p.curSp > p.maxSp) p.curSp = p.maxSp;
   }

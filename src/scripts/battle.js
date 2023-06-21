@@ -29,6 +29,9 @@ const b = {
         else if(this.type == "heal") {
           return this.heal();
         }
+        else if(this.type == "sp regain") {
+          return this.regainSP();
+        }
         else if(this.type == "defend") {
           return this.defBuff();
         }
@@ -43,6 +46,10 @@ const b = {
       heal() {
         c.heal(s.mc, this.finalPow);
         return "healed";
+      }
+      regainSP() {
+        p.regainSP(s.mc, this.finalPow);
+        return "regained sp";
       }
       defBuff() {
         c.addBuff(this.target, "def+");
@@ -109,6 +116,11 @@ const b = {
           b.updateSP();
       }
 
+      //remove item if used
+      if(b.curAction.usedItem) {
+        inventory.removeItem(b.curAction.usedItem);
+      }
+
       let result = b.curAction.act();
       //update buff list
       Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
@@ -122,6 +134,9 @@ const b = {
         }
         else if(result === "healed") {
           b.updateHP("player", s.mc);
+        }
+        else if(result === "regained sp") {
+          b.updateSP();
         }
         b.startEnemyPhase();
       }
@@ -258,7 +273,7 @@ const b = {
       b.setSelected(opt);
       $("#dim-battle").show();
       
-      $("#option-list").addClass("abil");
+      $("#option-list").addClass("expanded");
       Story.renderPassageToSelector("Battle-Abilities", "#option-list"); //show ability list
   },
   //specific ability selected
@@ -281,12 +296,12 @@ const b = {
       }
       if(abil.type === "heal") {
         b.curAction.finalPow = b.curAction.basePow;
-        b.curAction.desc = `uses {b.curAction.item} to heal ${b.curAction.finalPow} HP`;
+        b.curAction.desc = `uses ${b.curAction.item} to heal ${b.curAction.finalPow} HP`;
         b.showActionConf();
       }
 
       //remove ability styling
-      $("#option-list").removeClass("abil");
+      $("#option-list").removeClass("expanded");
       $("#dim-battle").hide();
   },
   //defence action selected
@@ -301,6 +316,42 @@ const b = {
       b.curAction.target = s.mc;
       b.curAction.sp = null;
       b.showActionConf();
+  },
+  //item action selected
+  itemAction(opt) {
+    b.clearSelection();
+    b.setSelected(opt);
+    $("#dim-battle").show();
+    
+    $("#option-list").addClass("expanded");
+    Story.renderPassageToSelector("Battle-Inventory", "#option-list"); //show inventory
+  },
+  //specific ability selected
+  setItem(opt, i) {
+      b.clearSelection();
+      $(opt).addClass("selected");
+      $("#use-abil").addClass("selected");
+
+      //set up action 
+      const item = itemList[i];
+      b.curAction.type = item.efct;
+      b.curAction.usedItem = i;
+      b.curAction.item = item.name;
+      b.curAction.basePow = b.curAction.finalPow = item.pow;
+      b.curAction.sp = null;
+
+      b.curAction.desc = `uses ${b.curAction.item} to `;
+      if(item.efct === "heal") {
+        b.curAction.desc += `heal ${b.curAction.finalPow} HP`;
+      }
+      else if(item.efct === "sp regain") {
+        b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
+      }
+      b.showActionConf();
+
+      //remove ability styling
+      $("#option-list").removeClass("expanded");
+      $("#dim-battle").hide();
   },
 
   setSelected(opt) { $(opt).addClass("selected"); },

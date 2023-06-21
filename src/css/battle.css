@@ -289,7 +289,7 @@ button:hover {
 }
 #action-info .battle-menu#action-desc {
   width: 30%;
-  height: 7.3rem;
+  height: 9.1rem;
   margin-left: 3%;
   position: relative;
   background-color: #000000;
@@ -336,7 +336,7 @@ button:hover {
 }
 #player-action #option-list {
   width: 45%;
-  height: 7.3rem;
+  height: 9.1rem;
   background-color: #969595;
 }
 #player-action #option-list .action-opt {
@@ -379,7 +379,7 @@ button:hover {
 #player-action #option-list .action-opt .opt-desc {
   width: 100%;
 }
-#player-action #option-list.abil {
+#player-action #option-list.expanded {
   height: min-content;
   max-height: 20rem;
   position: absolute;
@@ -399,11 +399,11 @@ button:hover {
   overflow: hidden;
   justify-content: center;
   width: 65% !important;
-  height: 7.3rem !important;
+  height: 9.1rem !important;
 }
 #enemy-action #action-desc p {
   width: 45%;
-  height: 7.3rem;
+  height: 9.1rem;
   padding: 2% 5%;
   display: flex;
   justify-content: center;

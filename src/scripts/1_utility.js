@@ -9,6 +9,7 @@ Story.events.on("start", () => {
   p.addAbility(s.mc, abils.quickHeal);
   p.addAbility(s.mc, abils.hugeOne);
 
+  s.inventory = {};
   inventory.addItem("healthPotion", 2);
   inventory.addItem("spPotion");
   
