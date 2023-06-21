@@ -34,7 +34,7 @@ const b = {
         //remove damage and check if dead
         c.takeDamage(b.enemies[this.target], this.finalPow);
         if(c.isDead(b.enemies[this.target])) {
-          return "dead";
+          return "death";
         } else return "injured";
       }
       heal() {
@@ -104,15 +104,11 @@ const b = {
           b.enemyDeath(b.curAction.target);
       }
       else {
-        if(result == "injured") {
-          //update health bar
-          $("#enemy-info #" + b.curAction.target + " .bar").css("width", c.getHealthPer(b.enemies[b.curAction.target]) + "%");
-          $("#enemy-info #" + b.curAction.target + " span:last-child").html(b.enemies[b.curAction.target].curHp + '/' + b.enemies[b.curAction.target].maxHp);
+        if(result === "injured") {
+          b.updateHP("enemy", b.enemies[b.curAction.target]);
         }
-        else if(result == "healed") {
-          //update hp
-          $("#player-info #current-hp .bar").css("width", c.getHealthPer(s.mc) + "%");
-          $("#current-hp span:last-child").html(s.mc.curHp + '/' + s.mc.maxHp);
+        else if(result === "healed") {
+          b.updateHP("player", s.mc);
         }
         b.startEnemyPhase();
       }
@@ -143,8 +139,7 @@ const b = {
 
       //update player health 
       c.takeDamage(s.mc, b.curAction.finalPow);
-      $("#player-info #current-hp .bar").css("width", c.getHealthPer(s.mc) + "%");
-      $("#current-hp span:last-child").html(s.mc.curHp + '/' + s.mc.maxHp);
+      b.updateHP("player", s.mc);
 
       //show action description
       $("#action-desc p:first-child").html(b.enemies[i].name + " " + b.curAction.desc + " " + s.mc.name + "!");
@@ -191,12 +186,19 @@ const b = {
     b.log.push(actDesc);
     $(actDesc).insertAfter("#battle-log .heading#turn-" + b.turnNum);
   },
+  updateHP(type, p) {
+    let id;
+    if(type == "player") id = "#player-info #current-hp";
+    if(type == "enemy") id = "#enemy-info #" + b.curAction.target;
+
+    $(id + " .bar").css("width", c.getHealthPer(p) + "%");
+    $(id + " span:last-child").html(p.curHp + '/' + p.maxHp);
+  },
   //update player's sp indicators
   updateSP() {
       $("#player-info #current-sp .bar").css("width", p.getSpPer(s.mc) + "%");
       $("#current-sp span:last-child").html(s.mc.curSp + '/' + s.mc.maxSp);
   },
-
 
   /* Death scenes */
   enemyDeath(i) {
@@ -205,7 +207,7 @@ const b = {
       b.log.push(log);
       $(log).insertAfter("#battle-log .heading#turn-" + b.turnNum);
 
-      setup.popup("You defeated " + b.enemies[i].name + "!").then(() => b.startEnemyPhase());
+      popup("You defeated " + b.enemies[i].name + "!").then(() => b.startEnemyPhase());
 
       //remove enemy and update view
       b.enemies.splice(b.curAction.target, 1); 
@@ -213,7 +215,7 @@ const b = {
   },
   playerDeath() {
       //simple for now
-      setup.popup("Your HP dropped to zero!").then(() => Story.show("Game Over"));
+      popup("Your HP dropped to zero!").then(() => Story.show("Game Over"));
   },
 
 

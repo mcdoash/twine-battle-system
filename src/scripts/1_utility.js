@@ -4,7 +4,6 @@ window.setup = window.setup || {};
 
 Story.events.on("start", () => {
   //test user
-  //s.mc = new Person("TestName", "Mage", 20, 35, 1, [1, 2, 5]);
   s.mc = new Person("TestName", "Mage");
   p.addAbility(s.mc, abils.mightyStrike);
   p.addAbility(s.mc, abils.quickHeal);
@@ -17,7 +16,6 @@ Story.events.on("start", () => {
 
   /* Page layout elements */
   //create popup base
-  /*
   const bg = $("<div>").attr("id", "modal-bg").addClass("dimmer");
   const popup = $("<div>").attr("id", "modal-msg").addClass("popup");
   const par = $("<p>");
@@ -26,13 +24,13 @@ Story.events.on("start", () => {
   $(popup).append(par);
   $(popup).append(btn);
   $(bg).prepend(popup);
-  $("body").prepend(bg);
+  $("tw-story").prepend(bg);
 
 
   //create header
-  const header = $("<header>");
-  $("body").prepend(header);
-  renderToSelector("header", "Header");*/
+  /*const header = $("<header>");
+  $("tw-passage").prepend(header);
+  Story.renderPassageToSelector("Header", "header");*/
 });
 
 
@@ -62,32 +60,29 @@ function setupPassage() {
 
 
 //popups
-window.setup.popup = function(msg) {
+popup = function(msg) {
   return new Promise((resolve) => {
-      window.setup.showPopup(msg);
+      showPopup(msg);
       
       $("#modal-bg").click((e) => {
         if(e.target == $("#modal-bg")[0] ||
            e.target == $("#modal-btn")[0])
-           resolve(window.setup.hidePopup());
+           resolve(hidePopup());
       });
   });
-}
 
-window.setup.showPopup = function(msg) {
-  $("#modal-bg p").text(msg);
-  $("#modal-bg").show();
+  function showPopup(msg) {
+    $("#modal-bg p").text(msg);
+    $("#modal-bg").show();
+  
+    $("#modal-bg").click((e) => {
+      if(e.target == $("#modal-bg")[0])
+        hidePopup();
+    });
+  }
 
-  $("#modal-bg").click((e) => {
-    if(e.target == $("#modal-bg")[0])
-      window.setup.hidePopup();
-  });
-}
-
-window.setup.hidePopup = function() {
-  $("#modal-bg").hide();
-  $("#modal-bg p").text("");
-
-  if(window.setup.popupCallback != null) window.setup.popupCallback(arguments[1]);
-  window.setup.popupCallback = null;
+  function hidePopup () {
+    $("#modal-bg").hide();
+    $("#modal-bg p").text("");
+  }
 }
