@@ -8,6 +8,9 @@ Story.events.on("start", () => {
   p.addAbility(s.mc, abils.mightyStrike);
   p.addAbility(s.mc, abils.quickHeal);
   p.addAbility(s.mc, abils.hugeOne);
+
+  inventory.addItem("healthPotion", 2);
+  inventory.addItem("spPotion");
   
   $("#wrapper").hide();
   setupPassage();
