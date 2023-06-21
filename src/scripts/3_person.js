@@ -69,18 +69,18 @@ const p = {
 
 
   getWeaponName(p) { return p.eqpWeapon.name; },
-  getWeaponDmg(p) { return p.eqpWeapon.dmg * p.atk[p.eqpWeapon.stat]; },
+  getWeaponDmg(p) { return p.eqpWeapon.dmg * p.atk[p.eqpWeapon.stat]; },//(baseDmg * buff[ATK])
 
   getAbilPow(p, a) { return a.pow * p.atk[a.stat]; },
 
   getSpPer(p) { return 100 * (p.curSp/p.maxSp); },
   useSP(p, sp) {
-      p.curSp -= sp;
-      if(p.curSp < 0) p.curSp = 0; //this should not happen
+    p.curSp -= sp;
+    if(p.curSp < 0) p.curSp = 0; //this should not happen
   },
   regainSP(p, amt = p.spRate) { 
-      p.curSp = Math.round(p.curSp + amt);
-      if(p.curSp > p.maxSp) p.curSp = p.maxSp;
+    p.curSp = Math.round(p.curSp + amt);
+    if(p.curSp > p.maxSp) p.curSp = p.maxSp;
   }
 }
 

@@ -6,8 +6,6 @@ Battle System
 <h1>GHW Test Game</h1><h2></h2><h3></h3>
 ::  Sidebar
 
-::  Test
-<p>Test TIme</p>[[Test3]]
 ::  Start
 <script>$("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });</script><h1>New Character</h1><form id="mc-form"><div class="form-inp"><label for="name">Name:</label><input type="text" id="name" name="name" required></div><div class="form-inp"><label for="class">Class:</label><select name="class" id="class" required><option disabled hidden selected value="">--Select</option><option value="Warrior">Warrior</option><option value="Rouge">Rouge</option><option value="Mage">Mage</option></select></div><input type="submit" value="Create"></form><!--Create a test player char-->
 ::  TestChar
@@ -17,7 +15,7 @@ Battle System
 ::  Player Stats
 <b>Hp:</b> <% print(s.mc.curHp + "/" + s.mc.maxHp) %><b>SP:</b> <% print(s.mc.curSp + "/" + s.mc.maxSp) %><b>DEF:</b> <%= s.mc.def %><b>STR:</b> <%= s.mc.atk[STR] %><b>DEX:</b> <%= s.mc.atk[DEX] %><b>MAG:</b> <%= s.mc.atk[MAG] %>
 ::  Player Abilities
-<ul id="ability-list"><% s.mc.abilities.forEach(a => {print("<li>" + a.name + "</li>");});%></ul>
+<ul id="ability-list"><% s.mc.abilities.forEach(a => {print(`<li> ${a.name} </li>`);});%></ul>
 ::  Player Buffs
 <%if(s.mc.buff[DEF].cool > 0)print("<span>Defence up!</span>");%>
 ::  Battle Test

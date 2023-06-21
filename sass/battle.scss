@@ -3,98 +3,98 @@
 
 #battle { position: relative; } 
 .battle-section {
-    padding: 2% 3%;
+  padding: 2% 3%;
 }
 $bar-height: 15px;
 .stat-bar {
-    width: 100%;
-    height: $bar-height;
-    margin-bottom: 10px;
-    background-color: #676565;
+  width: 100%;
+  height: $bar-height;
+  margin-bottom: 10px;
+  background-color: #676565;
 
-    .bar {
-        height: 100%;
-        background-color: #969595;
-    }
+  .bar {
+    height: 100%;
+    background-color: #969595;
+  }
 }
 
 #top-section {
+  @include flex;
+  position: relative;
+  overflow: visible;
+
+  #top-play {
+    width: 80%;
+    float: left;
+  }
+
+  #ally-info {
     @include flex;
-    position: relative;
-    overflow: visible;
-
-    #top-play {
-        width: 80%;
-        float: left;
+    .ally-card {
+      margin-left: auto;
+      &:not(:last-child) { margin-right: 2%; }
+      &:first-child { margin-right: 4%; }
     }
 
-    #ally-info {
-        @include flex;
-        .ally-card {
-            margin-left: auto;
-            &:not(:last-child) { margin-right: 2%; }
-            &:first-child { margin-right: 4%; }
-        }
-
-        #player-info {
-            width: 30%;
-            padding: 2%;
-            margin-left: inherit;
-            background-color: #3f3f3f;
-        
-            span#player-name {
-                font-size: 1.5rem;
-            }
-            #player-stats {
-                width: 90%;
-                margin: 10px 0;
-            }
-            #current-buffs {
-                 margin: 0.5rem 0 -0.5rem 0; 
-                 span { 
-                     display: inline-block;
-                     margin-right: 20px; 
-                    }
-                }
-            &::after {
-                content: "";
-                clear: both;
-                display: table;
-              }
-        }
-
-        .ally {
-            width: 20%;
-            background-color: #676565;
-        }
+    #player-info {
+      width: 30%;
+      padding: 2%;
+      margin-left: inherit;
+      background-color: #3f3f3f;
+  
+      span#player-name {
+        font-size: 1.5rem;
+      }
+      #player-stats {
+        width: 90%;
+        margin: 10px 0;
+      }
+      #current-buffs {
+        margin: 0.5rem 0 -0.5rem 0; 
+        span { 
+            display: inline-block;
+            margin-right: 20px; 
+          }
+      }
+      &::after {
+        content: "";
+        clear: both;
+        display: table;
+      }
     }
 
-    #battle-log {
-        width: 20%;
-        height: 100%;
-        position: absolute;
-        right: 0;
-        overflow-y: scroll;
-        font-size: 0.85rem;
-        background-color: #2b2b2b;
-
-        * { width: 100%; }
-        div:not(.heading) {
-            padding: 3% 6%;
-            line-height: 1.25;
-        }
-        .heading {
-            padding: 3% 4%;
-            font-size: 1.2rem;
-            font-weight: bold;
-            font-variant-caps: all-petite-caps;
-            background-color: #3f3f3f;
-            border-bottom: 2px solid #282828;
-        }
-        .ally-desc { background-color: rgba($color: #1dbf2b, $alpha: 0.15); }
-        .enemy-desc { background-color: rgba($color: #bf1d1d, $alpha: 0.15); }
-        .death-desc { background-color: rgba($color: #381dbf, $alpha: 0.15); }
+    .ally {
+      width: 20%;
+      background-color: #676565;
     }
+  }
+
+  #battle-log {
+    width: 20%;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    overflow-y: scroll;
+    font-size: 0.85rem;
+    background-color: #2b2b2b;
+
+    * { width: 100%; }
+    div:not(.heading) {
+      padding: 3% 6%;
+      line-height: 1.25;
+    }
+    .heading {
+      padding: 3% 4%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      font-variant-caps: all-petite-caps;
+      background-color: #3f3f3f;
+      border-bottom: 2px solid #282828;
+    }
+    .ally-desc { background-color: rgba($color: #1dbf2b, $alpha: 0.15); }
+    .enemy-desc { background-color: rgba($color: #bf1d1d, $alpha: 0.15); }
+    .death-desc { background-color: rgba($color: #381dbf, $alpha: 0.15); }
+  }
 }
 
 
@@ -103,231 +103,229 @@ $bar-height: 15px;
 $menu-height: 9.1rem;
 
 #action-info {
-    margin-bottom: 3%;
+  margin-bottom: 3%;
 
-    .action-sections {
-        @include flex;
-        align-items: flex-start;
+  .action-sections {
+    @include flex;
+    align-items: flex-start;
+  }
+  #action-title { 
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-variant-caps: all-small-caps;
+  }
+  button#next-action {
+    margin: 0 auto;
+    padding: 4% 10%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-variant-caps: all-petite-caps;
+    color: #dddddd;
+    background-color: #676565;
+    border: 2px solid #292929;
+
+    &:hover {
+      background-color: #969595;
     }
-    #action-title { 
-        font-size: 1.5rem;
+  }
+
+  .battle-menu {
+    overflow-y: scroll;
+    margin: 10px 0;
+    background-color: #969595;
+
+    .action-opt {
+      &.action-opt-title {
+        text-align: center;
         font-weight: bold;
-        font-variant-caps: all-small-caps;
-     }
-     button#next-action {
-        margin: 0 auto;
-        padding: 4% 10%;
-        cursor: pointer;
-        font-size: 1.2rem;
-        font-variant-caps: all-petite-caps;
-        color: #dddddd;
         background-color: #676565;
-        border: 2px solid #292929;
+      }
+      &:not(.action-opt-title) {
+        cursor: pointer;
+        border: 1px solid #676565;
 
-        &:hover {
-            background-color: #969595;
+        &:hover, &.selected {
+          background-color: #818080;
         }
+      }
+      &.disabled {
+        cursor: not-allowed;
+        background-color: #747272;
+        &:hover { background-color: #747272; }
+        .opt-cost { color: #f0b0b0; }
+      }
     }
 
-    .battle-menu {
-        overflow-y: scroll;
-        margin: 10px 0;
-        background-color: #969595;
+    &#action-desc {
+      width: 30%;
+      height: $menu-height;
+      margin-left: 3%;
+      position: relative;
+      background-color: #000000; //#3f3f3f;
 
-        .action-opt {
-            &.action-opt-title {
-                text-align: center;
-                font-weight: bold;
-                background-color: #676565;
-            }
-            &:not(.action-opt-title) {
-                cursor: pointer;
-                border: 1px solid #676565;
-
-                &:hover, &.selected {
-                    background-color: #818080;
-                }
-            }
-            &.disabled {
-                cursor: not-allowed;
-                background-color: #747272;
-                &:hover { background-color: #747272; }
-                .opt-cost { color: #f0b0b0; }
-            }
-        }
-
-        &#action-desc {
-            width: 30%;
-            height: $menu-height;
-            margin-left: 3%;
-            position: relative;
-            background-color: #000000; //#3f3f3f;
-
-            button#next-action {
-                min-width: 100%;
-                position: absolute;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                display: none;
-            }
-        }
+      button#next-action {
+        min-width: 100%;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: none;
+      }
     }
+  }
 }
 
 //stat bar styling
 .stats-sec {
-    @include flex;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    align-items: center;
-    font-size: 0.75rem;
+  @include flex;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: center;
+  font-size: 0.75rem;
 
-    span, .stat-bar { 
-        display: inline-block; vertical-align: middle; 
-    }
-    .stat-bar { 
-        margin: 0 4%;
-        flex-grow: 1;
-    }
+  span, .stat-bar { 
+    display: inline-block; vertical-align: middle; 
+  }
+  .stat-bar { 
+    margin: 0 4%;
+    flex-grow: 1;
+  }
 }
 
 
 //menu's shown on player action only
 #player-action {
-    #action-menu {
-        width: 20%;
-        margin-right: 2%;
+  #action-menu {
+    width: 20%;
+    margin-right: 2%;
 
-        .action-opt { 
-            padding: 1% 10%; 
-            &.selected { background-color: #818080; }
-        }
+    .action-opt { 
+      padding: 1% 10%; 
+      &.selected { background-color: #818080; }
     }
+  }
 
-    #option-list {
-        width: 45%;
-        height: $menu-height;
-        background-color: #969595;
+  #option-list {
+    width: 45%;
+    height: $menu-height;
+    background-color: #969595;
 
-        .action-opt { 
-            padding: 1% 3%;
-            gap: 5%;
-            text-indent: 4%;
-            &:not(:first-child) { @include flex;}
+    .action-opt { 
+      padding: 1% 3%;
+      gap: 5%;
+      text-indent: 4%;
+      &:not(:first-child) { @include flex;}
 
-            * { display: block; }
-            .opt-title {
-                font-size: 1.2rem;
-                font-weight: bold;
-                font-variant-caps: all-petite-caps;
-                text-indent: 0;
-            }
-            .opt-title, .opt-stats  { 
-                display: inline-block;
-            }
-            .opt-stats {
-                flex-grow: 1;
-                
-                * {
-                    min-width: 4rem;
-                    display: inline-block;
-                    float: right;
-                    text-align: right;
-                    &:not(:last-child) { margin-left: 2%; }
-                }
-            }
-            .opt-desc {
-                width: 100%;
-            }
+      * { display: block; }
+      .opt-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        font-variant-caps: all-petite-caps;
+        text-indent: 0;
+      }
+      .opt-title, .opt-stats  { 
+        display: inline-block;
+      }
+      .opt-stats {
+        flex-grow: 1;
+        
+        * {
+          min-width: 4rem;
+          display: inline-block;
+          float: right;
+          text-align: right;
+          &:not(:last-child) { margin-left: 2%; }
         }
-
-        &.expanded {
-            height: min-content;
-            max-height: 20rem;
-            position: absolute;
-            left: 20%;
-            z-index: 98;
-        }
+      }
+      .opt-desc {
+        width: 100%;
+      }
     }
+    &.expanded {
+      height: min-content;
+      max-height: 20rem;
+      position: absolute;
+      left: 20%;
+      z-index: 98;
+    }
+  }
 }   
 
 
 //menu's shown on enemy action only
 #enemy-action {
-    .action-sections {
-        align-items: stretch;
-    }
-    #action-desc {
-        @include flex;
-        justify-content: center;
-        width: 65% !important;
-        height: $menu-height !important;
+  .action-sections {
+    align-items: stretch;
+  }
+  #action-desc {
+    @include flex;
+    justify-content: center;
+    width: 65% !important;
+    height: $menu-height !important;
 
-        p {
-            width: 45%;
-            height: $menu-height;
-            padding: 2% 5%;
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            background-color: #484848;
-            &:not(:last-child) { margin-right: 5%; }
-        }
+    p {
+      width: 45%;
+      height: $menu-height;
+      padding: 2% 5%;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      background-color: #484848;
+      &:not(:last-child) { margin-right: 5%; }
     }
-    #continue {
-        width: 30%;
-        display: flex;
-        justify-content: center;
-        flex-direction: column;
-    }
+  }
+  #continue {
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
 }
 
 #enemy-info {
-    @include flex;
-    width: 100%;
-    height: 30%;
-    padding-bottom: 1%;
-    z-index: 97;
-    $bg-color: #4f4f4f;
-    @include setDimmable($bg-color);
+  @include flex;
+  width: 100%;
+  height: 30%;
+  padding-bottom: 1%;
+  z-index: 97;
+  $bg-color: #4f4f4f;
+  @include setDimmable($bg-color);
 
-    #enemy-desc {
-        width: 35%;
-        #enemy-title { 
-            font-size: 1.25rem;
-            font-weight: bold;
-            font-variant-caps: all-small-caps;
-         }
+  #enemy-desc {
+    width: 35%;
+    #enemy-title { 
+      font-size: 1.25rem;
+      font-weight: bold;
+      font-variant-caps: all-small-caps;
     }
-    .enemy-card {
-        width: 20%;
-        max-width: 230px;
-        cursor: pointer;
+  }
+  .enemy-card {
+    width: 20%;
+    max-width: 230px;
+    cursor: pointer;
 
-        &:not(:last-child) { margin-right: 2%; }
-        &:hover, &.selected { background-color: #7c7a7a; }
+    &:not(:last-child) { margin-right: 2%; }
+    &:hover, &.selected { background-color: #7c7a7a; }
 
-        .card-info {
-            width: 90%;
-            height: 90%;
-            margin: 0 auto;
-            padding: 5% 0;
-        }
-
-        .enemy-name {
-            width: 100%;
-            padding: 1% 5%;
-            display: block;
-            text-align: center;
-            background-color: #969595;
-        }
-        .enemy-sprite {
-            min-width: 150px;
-            min-height: 150px;
-            margin: 6% 4% 2%;
-            padding: 2%;
-            background-color: #434343;
-        }
+    .card-info {
+      width: 90%;
+      height: 90%;
+      margin: 0 auto;
+      padding: 5% 0;
     }
+    .enemy-name {
+      width: 100%;
+      padding: 1% 5%;
+      display: block;
+      text-align: center;
+      background-color: #969595;
+    }
+    .enemy-sprite {
+      min-width: 150px;
+      min-height: 150px;
+      margin: 6% 4% 2%;
+      padding: 2%;
+      background-color: #434343;
+    }
+  }
 }

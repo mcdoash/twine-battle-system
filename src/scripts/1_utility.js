@@ -54,7 +54,6 @@ function setupPassage() {
   const container = $("<div>").html(content).attr("id", "wrapper").hide();
   $("tw-passage").html(container);
 
-  //once everything is fully loaded, fix broken html
   $(document).ready(() => {
     Story.events.emit("ready");
   });
@@ -66,13 +65,13 @@ function setupPassage() {
 //popups
 popup = function(msg) {
   return new Promise((resolve) => {
-      showPopup(msg);
-      
-      $("#modal-bg").click((e) => {
-        if(e.target == $("#modal-bg")[0] ||
-           e.target == $("#modal-btn")[0])
-           resolve(hidePopup());
-      });
+    showPopup(msg);
+    
+    $("#modal-bg").click((e) => {
+      if(e.target == $("#modal-bg")[0] ||
+        e.target == $("#modal-btn")[0])
+        resolve(hidePopup());
+    });
   });
 
   function showPopup(msg) {
