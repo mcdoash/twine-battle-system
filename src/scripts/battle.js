@@ -271,10 +271,7 @@ const b = {
   abilAction(opt) {
       b.clearSelection();
       b.setSelected(opt);
-      $("#dim-battle").show();
-      
-      $("#option-list").addClass("expanded");
-      Story.renderPassageToSelector("Battle-Abilities", "#option-list"); //show ability list
+      b.showOptionList("Battle-Abilities"); //show ability list
   },
   //specific ability selected
   setAbil(a, i) {
@@ -300,9 +297,7 @@ const b = {
         b.showActionConf();
       }
 
-      //remove ability styling
-      $("#option-list").removeClass("expanded");
-      $("#dim-battle").hide();
+      b.hideOptionList();
   },
   //defence action selected
   defAction(opt) {
@@ -321,10 +316,7 @@ const b = {
   itemAction(opt) {
     b.clearSelection();
     b.setSelected(opt);
-    $("#dim-battle").show();
-    
-    $("#option-list").addClass("expanded");
-    Story.renderPassageToSelector("Battle-Inventory", "#option-list"); //show inventory
+    b.showOptionList("Battle-Inventory"); //show inventory
   },
   //specific ability selected
   setItem(opt, i) {
@@ -348,10 +340,7 @@ const b = {
         b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
       }
       b.showActionConf();
-
-      //remove ability styling
-      $("#option-list").removeClass("expanded");
-      $("#dim-battle").hide();
+      b.hideOptionList();
   },
 
   setSelected(opt) { $(opt).addClass("selected"); },
@@ -359,6 +348,15 @@ const b = {
   clearSelection() {
       $(".action-opt").removeClass("selected");
       $(".enemy-card").removeClass("selected");
+  },
+  showOptionList(list) {
+    $("#dim-battle").show().on("click", () => b.hideOptionList());
+    $("#option-list").addClass("expanded");
+    Story.renderPassageToSelector(list, "#option-list");
+  },
+  hideOptionList() {
+    $("#option-list").removeClass("expanded");
+    $("#dim-battle").hide();
   },
 
   setupEnemySel() {
