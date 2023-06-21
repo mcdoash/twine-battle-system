@@ -91,6 +91,7 @@ const b = {
 
       //apply cooldowns
       c.cooldown(s.mc);
+      Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
 
       //show player action menus
       $("header h3, #action-title").html("Your Action");
@@ -109,6 +110,8 @@ const b = {
       }
 
       let result = b.curAction.act();
+      //update buff list
+      Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
 
       if(result === "death") {
           b.enemyDeath(b.curAction.target);

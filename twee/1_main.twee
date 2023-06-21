@@ -25,39 +25,6 @@ Battle System
 [[Test3]]
 
 
-:: Test2
-<% s.test = "k" %>
-<div>
-
-
-   <p>
-      This is a <b>test</b>
-   </p>
-
-   <div>
-    <%= s.test %>
-   </div>
-</div>
-
-
-:: Test3
-<div id="battle">
-   <div id="dim-battle" class="dimmer light"></div>
-   <div id="top-section">
-      <!--Popup for enemy selection-->
-      <div class="dimmer">
-         <div id="enemy-popup" class="popup"><p>Please select a target</p></div>
-      </div>
-      <div id="top-play">
-         <div id="ally-info" class="battle-section">
-            
-         </div>
-      </div>
-   </div>
-</div>
-
-
-
 
 :: Start
 <script>
@@ -117,6 +84,13 @@ $("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });
       });
    %>
 </ul>
+
+
+:: Player Buffs
+<%
+   if(s.mc.buff[DEF].cool > 0)
+      print("<span>Defence up!</span>");
+%>
 
 
 :: Battle Test

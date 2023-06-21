@@ -60,6 +60,10 @@
          <span><% print(s.mc.curSp + "/" + s.mc.maxSp) %></span>
       </div>
 
+      <div id="current-buffs">
+         <%- Story.include("Player Buffs") %>
+      </div>
+
    </div>
 </div>
 

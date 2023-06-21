@@ -180,6 +180,13 @@ button:hover {
   width: 90%;
   margin: 10px 0;
 }
+#top-section #ally-info #player-info #current-buffs {
+  margin: 0.5rem 0 -0.5rem 0;
+}
+#top-section #ally-info #player-info #current-buffs span {
+  display: inline-block;
+  margin-right: 20px;
+}
 #top-section #ally-info #player-info::after {
   content: "";
   clear: both;

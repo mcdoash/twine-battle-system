@@ -49,6 +49,13 @@ $bar-height: 15px;
                 width: 90%;
                 margin: 10px 0;
             }
+            #current-buffs {
+                 margin: 0.5rem 0 -0.5rem 0; 
+                 span { 
+                     display: inline-block;
+                     margin-right: 20px; 
+                    }
+                }
             &::after {
                 content: "";
                 clear: both;

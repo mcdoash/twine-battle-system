@@ -8,10 +8,6 @@ Battle System
 
 ::  Test
 <p>Test TIme</p>[[Test3]]
-::  Test2
-<% s.test = "k" %><div><p>This is a <b>test</b></p><div><%= s.test %></div></div>
-::  Test3
-<div id="battle"><div id="dim-battle" class="dimmer light"></div><div id="top-section"><!--Popup for enemy selection--><div class="dimmer"><div id="enemy-popup" class="popup"><p>Please select a target</p></div></div><div id="top-play"><div id="ally-info" class="battle-section"></div></div></div></div>
 ::  Start
 <script>$("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });</script><h1>New Character</h1><form id="mc-form"><div class="form-inp"><label for="name">Name:</label><input type="text" id="name" name="name" required></div><div class="form-inp"><label for="class">Class:</label><select name="class" id="class" required><option disabled hidden selected value="">--Select</option><option value="Warrior">Warrior</option><option value="Rouge">Rouge</option><option value="Mage">Mage</option></select></div><input type="submit" value="Create"></form><!--Create a test player char-->
 ::  TestChar
@@ -22,6 +18,8 @@ Battle System
 <b>Hp:</b> <% print(s.mc.curHp + "/" + s.mc.maxHp) %><b>SP:</b> <% print(s.mc.curSp + "/" + s.mc.maxSp) %><b>DEF:</b> <%= s.mc.def %><b>STR:</b> <%= s.mc.atk[STR] %><b>DEX:</b> <%= s.mc.atk[DEX] %><b>MAG:</b> <%= s.mc.atk[MAG] %>
 ::  Player Abilities
 <ul id="ability-list"><% s.mc.abilities.forEach(a => {print("<li>" + a.name + "</li>");});%></ul>
+::  Player Buffs
+<%if(s.mc.buff[DEF].cool > 0)print("<span>Defence up!</span>");%>
 ::  Battle Test
 <%const testEnemy1 = new Enemy("Small Slime","Slime",5, /*hp*/1, /*def*/2, /*atk*/[e.enemyAtks.quickHit]);const testEnemy2 = new Enemy("Medium Slime","Slime",10, /*hp*/1, /*def*/3, /*atk*/[e.enemyAtks.quickHit]);const testEnemy3 = new Enemy("Large Slime","Slime",13, /*hp*/2, /*def*/3, /*atk*/[e.enemyAtks.quickHit, e.enemyAtks.regHit]);b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]);%>
 ::  Test End
