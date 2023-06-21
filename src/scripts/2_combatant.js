@@ -35,5 +35,9 @@ let c = {
     isDead(c) {
         if(c.curHp == 0) return true;
         else return false;
+    },
+    heal(c, p) {
+        c.curHp += p;
+        if(c.curHp > c.maxHp) c.curHp = c.maxHp;
     }
 }

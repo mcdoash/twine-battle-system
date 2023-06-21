@@ -3,7 +3,16 @@ const abils = {
     fireball: {
         name: "Fireball",
         desc: "Hurl a huge fireball at the enemy.",
-        dmg: 2,
+        type: "attack",
+        pow: 2,
+        sp: 10,
+        stat: MAG
+    },
+    quickHeal: {
+        name: "Quick Heal",
+        desc: "Heal a small amount of HP.",
+        type: "heal",
+        pow: 1,
         sp: 10,
         stat: MAG
     },
@@ -12,7 +21,8 @@ const abils = {
     arrowBarrage: {
         name: "Arrow Barrage",
         desc: "Shoot a barrage of arrows at a foe.",
-        dmg: 2,
+        type: "attack",
+        pow: 2,
         sp: 10,
         stat: DEX
     },
@@ -21,7 +31,8 @@ const abils = {
     mightyStrike: {
         name: "Mighty Strike",
         desc: "Add tremendous power to a single blow.",
-        dmg: 2,
+        type: "attack",
+        pow: 2,
         sp: 10,
         stat: STR
     },
@@ -30,7 +41,8 @@ const abils = {
     hugeOne: {
         name: "Test Big",
         desc: "Use a lot of SP!",
-        dmg: 2,
+        type: "attack",
+        pow: 2,
         sp: 35,
         stat: MAG
     },

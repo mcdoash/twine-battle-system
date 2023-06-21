@@ -7,6 +7,7 @@ Story.events.on("start", () => {
   //s.mc = new Person("TestName", "Mage", 20, 35, 1, [1, 2, 5]);
   s.mc = new Person("TestName", "Mage");
   p.addAbility(s.mc, abils.mightyStrike);
+  p.addAbility(s.mc, abils.quickHeal);
   p.addAbility(s.mc, abils.hugeOne);
   
   $("#wrapper").hide();

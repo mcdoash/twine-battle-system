@@ -104,7 +104,11 @@ s.mc.abilities.forEach((a, i) => {
         click = null;
         disabled = " disabled";
     }
-    print('<div class="item-opt action-opt' + disabled + '" onclick="' + click + '"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + a.dmg + ' DMG</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
+    let pow;
+    if(a.type == "attack") pow = "DMG";
+    else if(a.type == "heal") pow = "HEAL";
+
+    print('<div class="item-opt action-opt' + disabled + '" onclick="' + click + '"><span class="opt-title">' + a.name + '</span><div class="opt-stats"><span class="opt-cost">' + a.sp + ' SP</span><span class="opt-dmg">' + p.getAbilPow(s.mc, a) + ' ' + pow + '</span></div><p class="opt-desc">' + a.desc + '</p></div>');         
 });
 %>
 

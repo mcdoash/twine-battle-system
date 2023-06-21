@@ -71,7 +71,7 @@ const p = {
   getWeaponName(p) { return p.eqpWeapon.name; },
   getWeaponDmg(p) { return p.eqpWeapon.dmg * p.atk[p.eqpWeapon.stat]; },
 
-  getAbilDmg(p, a) { return a.dmg * p.atk[a.stat]; },
+  getAbilPow(p, a) { return a.pow * p.atk[a.stat]; },
 
   getSpPer(p) { return 100 * (p.curSp/p.maxSp); },
   useSP(p, sp) {
