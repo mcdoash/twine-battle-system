@@ -77,7 +77,7 @@
          <div class="action-opt action-opt-title">Actions</div>
          <div class="action action-opt" onclick="b.atkAction(this)">Attack</div>
          <div id="use-abil" class="action action-opt" onclick="b.abilAction(this)">Ability</div>
-         <div class="action action-opt">Defend</div>
+         <div class="action action-opt" onclick="b.defAction(this)">Defend</div>
       </div>
 
       <div id="option-list" class="battle-menu">

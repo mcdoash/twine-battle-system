@@ -29,6 +29,9 @@ const b = {
         else if(this.type == "heal") {
           return this.heal();
         }
+        else if(this.type == "defend") {
+          return this.defBuff();
+        }
       }
       attack() {
         //remove damage and check if dead
@@ -40,6 +43,10 @@ const b = {
       heal() {
         c.heal(s.mc, this.finalPow);
         return "healed";
+      }
+      defBuff() {
+        c.addBuff(this.target, "def+");
+        return "defended";
       }
   },
 
@@ -81,6 +88,9 @@ const b = {
       //update SP
       p.regainSP(s.mc);
       b.updateSP();
+
+      //apply cooldowns
+      c.cooldown(s.mc);
 
       //show player action menus
       $("header h3, #action-title").html("Your Action");
@@ -136,7 +146,7 @@ const b = {
       b.curAction.desc = atk.desc;
       b.curAction.basePow = atk.dmg;
       b.curAction.finalPow = c.calcDamage(s.mc, b.curAction.basePow);
-
+      
       //update player health 
       c.takeDamage(s.mc, b.curAction.finalPow);
       b.updateHP("player", s.mc);
@@ -159,7 +169,7 @@ const b = {
       }
   },
   endBattle() { //victory
-      $("header").html(""); //change to defualt
+      $("header").html(""); //change to default
       Story.show(b.endPassage);
   },
 
@@ -188,8 +198,12 @@ const b = {
   },
   updateHP(type, p) {
     let id;
-    if(type == "player") id = "#player-info #current-hp";
-    if(type == "enemy") id = "#enemy-info #" + b.curAction.target;
+    if(type == "player") {
+      id = "#player-info #current-hp";
+    }
+    if(type == "enemy") {
+      id = "#enemy-info #" + b.curAction.target;
+    }
 
     $(id + " .bar").css("width", c.getHealthPer(p) + "%");
     $(id + " span:last-child").html(p.curHp + '/' + p.maxHp);
@@ -203,11 +217,11 @@ const b = {
   /* Death scenes */
   enemyDeath(i) {
       //create log
-      const log = "<div class='death-desc'>" + b.enemies[i].name + " perishes!</div>";
+      const log = `<div class="death-desc"> ${b.enemies[i].name} perishes!</div>`;
       b.log.push(log);
       $(log).insertAfter("#battle-log .heading#turn-" + b.turnNum);
 
-      popup("You defeated " + b.enemies[i].name + "!").then(() => b.startEnemyPhase());
+      popup(`You defeated ${b.enemies[i].name}!`).then(() => b.startEnemyPhase());
 
       //remove enemy and update view
       b.enemies.splice(b.curAction.target, 1); 
@@ -264,13 +278,26 @@ const b = {
       }
       if(abil.type === "heal") {
         b.curAction.finalPow = b.curAction.basePow;
-        b.curAction.desc = `heals ${b.curAction.finalPow} HP`;
+        b.curAction.desc = `uses {b.curAction.item} to heal ${b.curAction.finalPow} HP`;
         b.showActionConf();
       }
 
       //remove ability styling
       $("#option-list").removeClass("abil");
       $("#dim-battle").hide();
+  },
+  //defence action selected
+  defAction(opt) {
+      b.clearSelection();
+      b.setSelected(opt);
+      
+      $("#option-list").html("");
+
+      b.curAction.type = "defend";
+      b.curAction.desc = "prepares defence";
+      b.curAction.target = s.mc;
+      b.curAction.sp = null;
+      b.showActionConf();
   },
 
   setSelected(opt) { $(opt).addClass("selected"); },
@@ -315,10 +342,13 @@ const b = {
   showActionConf() {
     let conf;
     if(b.curAction.type == "attack") {
-      conf = "Use " + b.curAction.item + " on " + b.enemies[b.curAction.target].name + " for " + b.curAction.finalPow + " damage?";
+      conf = `Use ${b.curAction.item} on ${b.enemies[b.curAction.target].name} for ${b.curAction.finalPow} damage?`;
     }
     else if(b.curAction.type == "heal") {
-      conf = `Heal ${b.curAction.finalPow} HP?`
+      conf = `Use ${b.curAction.item} to heal ${b.curAction.finalPow} HP?`
+    }
+    else if(b.curAction.type == "defend") {
+      conf = "Bolster your defence for the next turn?"
     }
     $("#action-desc p").html(conf);
     $("#next-action").show();
