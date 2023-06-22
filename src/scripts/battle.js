@@ -13,7 +13,7 @@ const b = {
 
   Action: class {
     actor; //who's doing the action
-    type; //attack, heal, item, etc.
+    type; //attack, heal, etc.
     item; //abil, weapon, etc
     desc;
     target;
@@ -70,7 +70,7 @@ const b = {
   startBattle() {
     //wait for current passage to load before changing
     setTimeout(() => Story.show("Battle"), 150);
-    Story.events.on("ready", () => b.nextTurn());
+    setTimeout(() => b.nextTurn(), 150);
   },
   nextTurn() {
     b.turnNum++;
@@ -98,13 +98,14 @@ const b = {
     Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
 
     //show player action menus
-    $("header h3, #action-title").html("Your Action");
-    Story.renderPassageToSelector("Battle-PlayerAction", "#action-info div");
+    //$("header h3, #action-title").html("Your Action");
+    Story.renderPassageToSelector("Battle-PlayerAction", "#action-info");
     
     b.curAction = new b.Action(s.mc);
   },
   endUserAction() {
     b.clearSelection();
+    b.b.hideOptionList();
     b.createLog();
 
     //reduce SP if ability used
@@ -150,7 +151,7 @@ const b = {
   },
   enemyAction(i) {
     //update action headers
-    $("header h3, #action-title").html(b.enemies[i].name + "'s Action");
+    //$("header h3, #action-title").html(b.enemies[i].name + "'s Action");
     Story.renderPassageToSelector("Battle-EnemyAction", "#action-info div");
 
     b.curAction = new b.Action(b.enemies[i]);
@@ -253,7 +254,7 @@ const b = {
   atkAction(opt) {
     b.clearSelection();
     b.setSelected(opt);
-    $("#option-list").html("");
+    b.hideOptionList();
 
     //set up action according to eqpt weapon
     b.curAction.type = "attack";
@@ -294,14 +295,13 @@ const b = {
       b.showActionConf();
     }
 
-    b.hideOptionList();
+    b.b.hideOptionList();
   },
   //defence action selected
   defAction(opt) {
     b.clearSelection();
     b.setSelected(opt);
-    
-    $("#option-list").html("");
+    b.hideOptionList();
 
     b.curAction.type = "defend";
     b.curAction.desc = "prepares defence";
@@ -337,7 +337,7 @@ const b = {
       b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
     }
     b.showActionConf();
-    b.hideOptionList();
+    b.b.hideOptionList();
   },
 
   setSelected(opt) { $(opt).addClass("selected"); },
@@ -346,16 +346,14 @@ const b = {
     $(".action-opt").removeClass("selected");
     $(".enemy-card").removeClass("selected");
   },
-  //populate & expand option list
+  //populate & show option list
   showOptionList(list) {
-    $("#dim-battle").show().on("click", () => b.hideOptionList());
-    $("#option-list").addClass("expanded");
+    $("#option-list").show();
     Story.renderPassageToSelector(list, "#option-list");
   },
-  //retract option list focus
+  //hide option list
   hideOptionList() {
-    $("#option-list").removeClass("expanded");
-    $("#dim-battle").hide();
+    $("#option-list").hide();
   },
 
   setupEnemySel() {
