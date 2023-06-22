@@ -208,7 +208,7 @@ $menu-height: 9.1rem;
   #option-list {
     width: 100%;
     max-width: 500px;
-    height: $menu-height;
+    max-height: $menu-height;
     display: none;
     background-color: #969595;
 

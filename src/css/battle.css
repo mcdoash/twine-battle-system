@@ -334,7 +334,7 @@ button:hover {
 #player-action #option-list {
   width: 100%;
   max-width: 500px;
-  height: 9.1rem;
+  max-height: 9.1rem;
   display: none;
   background-color: #969595;
 }

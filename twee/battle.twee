@@ -77,10 +77,10 @@
   <div class="action-sections">
     <div id="action-menu" class="battle-menu">
       <div class="action-opt action-opt-title">Actions</div>
-      <div class="action action-opt" onclick="b.atkAction(this)">Attack</div>
-      <div id="use-abil" class="action action-opt" onclick="b.abilAction(this)">Ability</div>
-      <div class="action action-opt" onclick="b.defAction(this)">Defend</div>
-      <div class="action action-opt" onclick="b.itemAction(this)">Item</div>
+      <div class="action action-opt" onclick="b.selectAction(this)">Attack</div>
+      <div class="action action-opt" onclick="b.selectAction(this)">Ability</div>
+      <div class="action action-opt" onclick="b.selectAction(this)">Item</div>
+      <div class="action action-opt" onclick="b.selectAction(this)">Defend</div>
     </div>
 
     <div id="option-list" class="battle-menu">

@@ -250,12 +250,20 @@ const b = {
 
 
   /* Player action */
-  //attack ation selected
-  atkAction(opt) {
+  selectAction(opt) {
+    b.endEnemySel();
     b.clearSelection();
     b.setSelected(opt);
     b.hideOptionList();
 
+    const action = $(opt).text();
+    if(action === "Attack") b.atkAction();
+    else if(action === "Ability") b.abilAction();
+    else if(action === "Item") b.itemAction();
+    else if(action === "Defend") b.defAction();
+  },
+  //attack ation selected
+  atkAction() {
     //set up action according to eqpt weapon
     b.curAction.type = "attack";
     b.curAction.item = p.getWeaponName(b.curAction.actor);
@@ -266,16 +274,12 @@ const b = {
     b.setupEnemySel();
   },
   //ability action selected
-  abilAction(opt) {
-    b.clearSelection();
-    b.setSelected(opt);
-    b.showOptionList("Battle-Abilities"); //show ability list
+  abilAction() {
+    b.showOptionList("Battle-Abilities");
   },
   //specific ability selected
   setAbil(a, i) {
-    b.clearSelection();
     $(a).addClass("selected");
-    $("#use-abil").addClass("selected");
 
     //set up action 
     const abil = b.curAction.actor.abilities[i];
@@ -296,11 +300,7 @@ const b = {
     }
   },
   //defence action selected
-  defAction(opt) {
-    b.clearSelection();
-    b.setSelected(opt);
-    b.hideOptionList();
-
+  defAction() {
     b.curAction.type = "defend";
     b.curAction.desc = "prepares defence";
     b.curAction.target = s.mc;
@@ -308,16 +308,12 @@ const b = {
     b.showActionConf();
   },
   //item action selected
-  itemAction(opt) {
-    b.clearSelection();
-    b.setSelected(opt);
-    b.showOptionList("Battle-Inventory"); //show inventory
+  itemAction() {
+    b.showOptionList("Battle-Inventory");
   },
   //specific ability selected
   setItem(opt, i) {
-    b.clearSelection();
     $(opt).addClass("selected");
-    $("#use-abil").addClass("selected");
 
     //set up action 
     const item = itemList[i];
@@ -335,7 +331,7 @@ const b = {
       b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
     }
     b.showActionConf();
-    b.b.hideOptionList();
+    b.hideOptionList();
   },
 
   setSelected(opt) { $(opt).addClass("selected"); },
