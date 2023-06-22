@@ -99,13 +99,13 @@ const b = {
 
     //show player action menus
     //$("header h3, #action-title").html("Your Action");
-    Story.renderPassageToSelector("Battle-PlayerAction", "#action-info");
+    Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
     
     b.curAction = new b.Action(s.mc);
   },
   endUserAction() {
     b.clearSelection();
-    b.b.hideOptionList();
+    b.hideOptionList();
     b.createLog();
 
     //reduce SP if ability used
@@ -152,7 +152,7 @@ const b = {
   enemyAction(i) {
     //update action headers
     //$("header h3, #action-title").html(b.enemies[i].name + "'s Action");
-    Story.renderPassageToSelector("Battle-EnemyAction", "#action-info div");
+    Story.renderPassageToSelector("Battle-EnemyAction", "#action-info #menus");
 
     b.curAction = new b.Action(b.enemies[i]);
 
@@ -294,8 +294,6 @@ const b = {
       b.curAction.desc = `uses ${b.curAction.item} to heal ${b.curAction.finalPow} HP`;
       b.showActionConf();
     }
-
-    b.b.hideOptionList();
   },
   //defence action selected
   defAction(opt) {
@@ -362,9 +360,8 @@ const b = {
       $(this).addClass("selected");
     });
 
-    //dim upper and bg
-    $("#enemy-info").addClass("dim");
-    $("#top-section .dimmer").show().on("click", () => {
+    $("#enemy-popup").show();
+    $("#enemy-popup button").on("click", () => {
       //disable enemy selection & reset
       $(".enemy-card").off("click"); //set to info later
       b.endEnemySel();
@@ -381,10 +378,9 @@ const b = {
     b.showActionConf();
     b.endEnemySel();        
   },
-  //end enemy selection dimmer
+  //end enemy selection popup
   endEnemySel() {
-    $("#enemy-info").removeClass("dim");
-    $("#top-section .dimmer").hide().off("click");
+    $("#enemy-popup").hide();
   },
 
   //show desc of action and confirm button

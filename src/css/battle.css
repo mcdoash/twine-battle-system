@@ -248,6 +248,7 @@ button:hover {
 
 #action-info {
   margin-top: 3%;
+  position: relative;
 }
 #action-info .action-sections {
   display: -webkit-box;
@@ -374,6 +375,21 @@ button:hover {
 }
 #player-action #option-list .action-opt .opt-desc {
   width: 100%;
+}
+
+#enemy-popup {
+  width: 9rem;
+  display: none;
+  position: absolute;
+  left: 20%;
+  top: 20%;
+}
+#enemy-popup p {
+  padding: 10% 5%;
+  margin-bottom: 2rem;
+}
+#enemy-popup button {
+  bottom: -0.5rem;
 }
 
 #enemy-action .action-sections {

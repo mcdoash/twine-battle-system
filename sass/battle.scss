@@ -119,6 +119,7 @@ $bar-height: 15px;
 $menu-height: 9.1rem;
 #action-info {
   margin-top: 3%;
+  position: relative;
 
   .action-sections {
     @include flex;
@@ -245,6 +246,20 @@ $menu-height: 9.1rem;
   }
 }   
 
+
+#enemy-popup {
+  width: 9rem;
+  display: none;
+  position: absolute;
+  left: 20%;
+  top: 20%;
+
+  p { 
+    padding: 10% 5%;
+    margin-bottom: 2rem;
+   }
+   button { bottom: -0.5rem; }
+}
 
 //menu's shown on enemy action only
 #enemy-action {

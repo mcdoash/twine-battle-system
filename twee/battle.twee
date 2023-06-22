@@ -5,11 +5,6 @@
 <div id="battle">
   <div id="dim-battle" class="dimmer light"></div>
 
-  <!--Popup for enemy selection-->
-  <div class="dimmer">
-    <div id="enemy-popup" class="popup"><p>Please select a target</p></div>
-  </div>
-
   <div id="ally-info" class="battle-section">
     <%- Story.include("Battle-Ally") %>
   </div>
@@ -20,6 +15,13 @@
     </div>
 
     <div id="action-info" class="battle-section">
+      <div id="menus"></div>
+
+      <!--Popup for enemy selection-->
+      <div id="enemy-popup" class="popup">
+        <p>Select target</p>
+        <button>Cancel</button>
+      </div>
     </div>
   </div>
 
