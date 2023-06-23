@@ -100,12 +100,14 @@ const b = {
     //show player action menus
     //$("header h3, #action-title").html("Your Action");
     Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
+    $("#player-info").addClass("current-action");
     
     b.curAction = new b.Action(s.mc);
   },
   endUserAction() {
     b.clearSelection();
     b.hideOptionList();
+    $("#player-info").removeClass("current-action");
     b.createLog();
 
     //reduce SP if ability used
@@ -153,6 +155,7 @@ const b = {
     //update action headers
     //$("header h3, #action-title").html(b.enemies[i].name + "'s Action");
     Story.renderPassageToSelector("Battle-EnemyAction", "#action-info #menus");
+    $("#enemy-info #" + i).addClass("current-action");
 
     b.curAction = new b.Action(b.enemies[i]);
 
@@ -170,10 +173,11 @@ const b = {
     //show action description
     $("#action-desc p:first-child").html(b.enemies[i].name + " " + b.curAction.desc + " " + s.mc.name + "!");
     $("#action-desc p:last-child").html(s.mc.name + " takes " + b.curAction.finalPow + " damage!");
-    
+
     $("#battle").removeClass("pause");
   },
   endEnemyAction() {
+    $("#enemy-info #" + b.actionNum).removeClass("current-action");
     b.createLog();
 
     if(c.isDead(s.mc)) {

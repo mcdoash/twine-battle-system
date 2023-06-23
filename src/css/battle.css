@@ -166,6 +166,21 @@ button:hover {
   background-color: #969595;
 }
 
+@keyframes blink-shadow {
+  0% {
+    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 5px 3px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.5);
+  }
+}
+.current-action {
+  animation: blink-shadow 2.5s ease-in-out infinite;
+}
+
 #ally-info {
   display: -webkit-box;
   display: -ms-flexbox;
