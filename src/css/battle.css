@@ -205,24 +205,26 @@ button:hover {
   padding: 5% 7%;
 }
 #ally-info #player-info {
-  margin-left: inherit;
   background-color: #3f3f3f;
 }
-#ally-info #player-info span#player-name {
+#ally-info #player-info #player-name {
   font-size: 1.5rem;
 }
-#ally-info #player-info #player-stats {
+#ally-info span.ally-name {
+  font-size: 1.25rem;
+}
+#ally-info .ally-stats {
   width: 90%;
   margin: 10px 0;
 }
-#ally-info #player-info #current-buffs {
+#ally-info .current-buffs {
   margin: 0.5rem 0 -0.5rem 0;
 }
-#ally-info #player-info #current-buffs span {
+#ally-info .current-buffs span {
   display: inline-block;
   margin-right: 20px;
 }
-#ally-info #player-info::after {
+#ally-info::after {
   content: "";
   clear: both;
   display: table;

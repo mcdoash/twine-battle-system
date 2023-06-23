@@ -31,10 +31,8 @@ Story.events.on("start", () => {
   $("tw-story").prepend(bg);
 
 
-  //create header
-  /*const header = $("<header>");
-  $("tw-passage").prepend(header);
-  Story.renderPassageToSelector("Header", "header");*/
+  //create temp allies
+  createAllies();
 });
 
 
@@ -60,7 +58,14 @@ function setupPassage() {
 }
 
 
-
+function createAllies() {
+  const mage = new Person("TestMage", "Mage");
+  const rouge = new Person("TestRouge", "Rouge");
+  const warrior = new Person("TestWarrior", "Warrior");
+  const throwaway = new Person("throwaway", "Rouge");
+  s.allies = [mage, rouge, throwaway, warrior];
+  s.party = [0, 1, 3];
+}
 
 //popups
 popup = function(msg, btn = "OK", modal = "#modal-bg") {

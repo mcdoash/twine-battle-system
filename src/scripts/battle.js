@@ -99,7 +99,7 @@ const b = {
 
     //apply cooldowns
     c.cooldown(s.mc);
-    Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
+    Story.renderPassageToSelector("Player Buffs", "#player-info .current-buffs");
 
     //show player action menus
     Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
@@ -243,7 +243,7 @@ const b = {
   updateHP(type, p) {
     let id;
     if(type == "player") {
-      id = "#player-info #current-hp";
+      id = "#player-info .current-hp";
     }
     if(type == "enemy") {
       id = "#enemy-info #" + b.curAction.target;
@@ -254,8 +254,8 @@ const b = {
   },
   //update player's sp indicators
   updateSP() {
-    $("#player-info #current-sp .bar").css("width", p.getSpPer(s.mc) + "%");
-    $("#current-sp span:last-child").html(s.mc.curSp + '/' + s.mc.maxSp);
+    $("#player-info .current-sp .bar").css("width", p.getSpPer(s.mc) + "%");
+    $("#player-info .current-sp span:last-child").html(s.mc.curSp + '/' + s.mc.maxSp);
   },
 
   /* Death scenes */

@@ -43,36 +43,62 @@
 :: Battle-Ally
 <!--Ally info cards-->
 <div id="player-info" class="ally-card">
-  <span id="player-name"><%= s.mc.name %></span><!--buff icons after name?-->
-  <div id="player-stats">
+  <span id="player-name" class="ally-name"><%= s.mc.name %></span><!--buff icons after name?-->
+  <div id="player-stats" class="ally-stats">
 
-    <div id="current-hp" class="stats-sec">
+    <div class="stats-sec current-hp">
       <span>HP</span>
       <div class="stat-bar">
-          <div class="bar" style="width: <%= 100 * (s.mc.curHp/s.mc.maxHp) %>%;"></div>
+          <div class="bar" style="width: <%= c.getHealthPer(s.mc) %>%;"></div>
       </div>
       <span><% print(s.mc.curHp + "/" + s.mc.maxHp) %></span>
     </div>
 
-    <div id="current-sp" class="stats-sec">
+    <div class="stats-sec current-sp">
       <span>SP</span>
       <div class="stat-bar">
-        <div class="bar" style="width: <%= 100 * (s.mc.curSp/s.mc.maxSp) %>%;"></div>
+        <div class="bar" style="width: <%= p.getSpPer(s.mc) %>%;"></div>
       </div>
       <span><% print(s.mc.curSp + "/" + s.mc.maxSp) %></span>
     </div>
 
-    <div id="current-buffs">
+    <div class="current-buffs">
       <%- Story.include("Player Buffs") %>
     </div>
 
   </div>
 </div>
 
-<!--placeholders-->
-<div class="ally ally-card"></div>
-<div class="ally ally-card"></div>
-<div class="ally ally-card"></div>
+<%
+s.party.forEach((i) => {
+  print(`
+  <div id="${i}" class="ally ally-card">
+    <span class="ally-name">${s.allies[i].name}</span>
+    <div class="ally-stats">
+
+      <div class="stats-sec current-hp">
+        <span>HP</span>
+        <div class="stat-bar">
+            <div class="bar" style="width: ${c.getHealthPer(s.allies[i])}%;"></div>
+        </div>
+        <span>${s.allies[i].curHp}/${s.allies[i].maxHp}</span>
+      </div>
+
+      <div class="stats-sec current-sp">
+        <span>SP</span>
+        <div class="stat-bar">
+          <div class="bar" style="width: ${p.getSpPer(s.allies[i])}%;"></div>
+        </div>
+        <span>${s.allies[i].curSp}/${s.allies[i].maxSp}</span>
+      </div>
+
+      <div class="current-buffs">
+      </div>
+    </div>
+  </div>
+`);
+});
+%>
 
 
 :: Battle-PlayerAction
@@ -172,7 +198,7 @@ b.enemies.forEach((e, i) => {
         <div class="stats-sec">
           <span>HP</span>
           <div class="current-hp stat-bar">
-            <div class="bar" style="width: ${100 * (e.curHp/e.maxHp)}%;"></div>
+            <div class="bar" style="width: ${c.getHealthPer(e)}%;"></div>
           </div>
           <span>${e.curHp}/${e.maxHp}</span>
         </div>

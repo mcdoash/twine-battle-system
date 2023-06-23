@@ -80,28 +80,26 @@ $bar-height: 15px;
   }
 
   #player-info {
-    margin-left: inherit;
     background-color: #3f3f3f;
+    #player-name { font-size: 1.5rem; }
+  }
 
-    span#player-name {
-      font-size: 1.5rem;
-    }
-    #player-stats {
-      width: 90%;
-      margin: 10px 0;
-    }
-    #current-buffs {
-      margin: 0.5rem 0 -0.5rem 0; 
-      span { 
-          display: inline-block;
-          margin-right: 20px; 
-        }
-    }
-    &::after {
-      content: "";
-      clear: both;
-      display: table;
-    }
+  span.ally-name { font-size: 1.25rem; }
+  .ally-stats {
+    width: 90%;
+    margin: 10px 0;
+  }
+  .current-buffs {
+    margin: 0.5rem 0 -0.5rem 0; 
+    span { 
+        display: inline-block;
+        margin-right: 20px; 
+      }
+  }
+  &::after {
+    content: "";
+    clear: both;
+    display: table;
   }
 
   .ally {
