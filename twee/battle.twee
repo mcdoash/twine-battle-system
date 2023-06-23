@@ -89,7 +89,10 @@
       
     <div id="action-desc" class="battle-menu">
       <p><!--Populated when action is selected--></p>
-      <button id="next-action" onclick="b.endUserAction()">Confirm</button>
+      <div id="conf-btns">
+        <button id="next-action" onclick="b.endUserAction()">Yes</button>
+        <button id="cancel-action" onclick="b.cancelAction()">No</button>
+      </div>
     </div>
   </div>
 </div>

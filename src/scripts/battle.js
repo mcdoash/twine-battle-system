@@ -170,6 +170,8 @@ const b = {
     //show action description
     $("#action-desc p:first-child").html(b.enemies[i].name + " " + b.curAction.desc + " " + s.mc.name + "!");
     $("#action-desc p:last-child").html(s.mc.name + " takes " + b.curAction.finalPow + " damage!");
+    
+    $("#battle").removeClass("pause");
   },
   endEnemyAction() {
     b.createLog();
@@ -331,7 +333,6 @@ const b = {
       b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
     }
     b.showActionConf();
-    b.hideOptionList();
   },
 
   setSelected(opt) { $(opt).addClass("selected"); },
@@ -349,6 +350,11 @@ const b = {
   hideOptionList() {
     $("#option-list").hide();
   },
+  cancelAction() {
+    $("#action-desc").hide();
+    b.clearSelection();
+    $("#battle").removeClass("pause");
+  },
 
   setupEnemySel() {
     $(".enemy-card").on("click", function(e) {
@@ -360,8 +366,7 @@ const b = {
     $("#enemy-popup button").on("click", () => {
       //disable enemy selection & reset
       $(".enemy-card").off("click"); //set to info later
-      b.endEnemySel();
-      b.clearSelection();
+      b.cancelAction();
     });
   },
   selectEnemy(i) {
@@ -392,6 +397,7 @@ const b = {
       conf = "Bolster your defence for the next turn?"
     }
     $("#action-desc p").html(conf);
-    $("#next-action").show();
+    $("#action-desc").show();
+    $("#battle").addClass("pause");
   }
 }
