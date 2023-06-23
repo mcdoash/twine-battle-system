@@ -288,16 +288,11 @@ $menu-height: 9.1rem;
    button { bottom: -0.5rem; }
 }
 
-//menu's shown on enemy action only
-#enemy-action {
-  .action-sections {
-    align-items: stretch;
-  }
-  #action-desc {
-      left: 30%!important;
-      top: 60%!important;
-      button { margin-top: 1rem; }
-  }
+
+#action-confirm #action-desc {
+    left: 30%!important;
+    top: 60%!important;
+    button { margin-top: 1rem; }
 }
 
 #enemy-info {

@@ -434,14 +434,11 @@ button:hover {
   bottom: -0.5rem;
 }
 
-#enemy-action .action-sections {
-  align-items: stretch;
-}
-#enemy-action #action-desc {
+#action-confirm #action-desc {
   left: 30% !important;
   top: 60% !important;
 }
-#enemy-action #action-desc button {
+#action-confirm #action-desc button {
   margin-top: 1rem;
 }
 

@@ -146,9 +146,8 @@ for(const item in s.inventory) {
 %>
 
 
-:: Battle-EnemyAction
-<!--Enemy phase menus-->
-<div id="enemy-action">
+:: Battle-ActionConfirm
+<div id="action-confirm">
   <div id="action-desc" class="battle-menu">
     <p><!--Populated when action occurs--></p>
     <button id="confirm-btn"></button>

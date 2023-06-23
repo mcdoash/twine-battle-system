@@ -24,15 +24,19 @@ const b = {
 
     act() {
       if(this.type == "attack") {
+        this.quickDesc = `${b.enemies[b.curAction.target].name} took ${this.finalPow} damage!`;
         return this.attack();
       }
       else if(this.type == "heal") {
+        this.quickDesc = `You regained ${this.finalPow} HP!`;
         return this.heal();
       }
       else if(this.type == "sp regain") {
+        this.quickDesc = `You regained ${this.finalPow} SP!`;
         return this.regainSP();
       }
       else if(this.type == "defend") {
+        this.quickDesc = `Defence up!`;
         return this.defBuff();
       }
     }
@@ -107,8 +111,6 @@ const b = {
   endUserAction() {
     b.clearSelection();
     b.hideOptionList();
-    $("#player-info").removeClass("current-action");
-    $(".enemy-card").removeClass("current-target");
     b.createLog();
 
     //reduce SP if ability used
@@ -123,26 +125,35 @@ const b = {
     }
 
     let result = b.curAction.act();
-    //update buff list
-    Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
 
-    if(result === "death") {
-      b.enemyDeath(b.curAction.target);
+    //update statuses
+    if(result === "injured" || result === "death") {
+      b.updateHP("enemy", b.enemies[b.curAction.target]);
     }
-    else {
-      if(result === "injured") {
-        b.updateHP("enemy", b.enemies[b.curAction.target]);
-      }
-      else if(result === "healed") {
-        b.updateHP("player", s.mc);
-      }
-      else if(result === "regained sp") {
-        b.updateSP();
-      }
-      b.startEnemyPhase();
+    else if(result === "healed") {
+      b.updateHP("player", s.mc);
     }
+    else if(result === "regained sp") {
+      b.updateSP();
+    }
+    else if(result === "defended") {
+      Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
+    }
+
+    //show action & confirm
+    Story.renderPassageToSelector("Battle-ActionConfirm", "#action-info #menus");
+
+    popup(b.curAction.quickDesc, "OK", "#action-desc").then(() => {
+      if(result === "death") {
+        b.enemyDeath(b.curAction.target);
+      }
+      else b.startEnemyPhase();
+    });
   },
   startEnemyPhase() {
+    $("#player-info").removeClass("current-action");
+    $(".enemy-card").removeClass("current-target");
+
     if(b.enemies.length == 0)
       b.endBattle(); //all dead
     else {
@@ -155,7 +166,6 @@ const b = {
   enemyAction(i) {
     //update action headers
     //$("header h3, #action-title").html(b.enemies[i].name + "'s Action");
-    Story.renderPassageToSelector("Battle-EnemyAction", "#action-info #menus");
     $("#enemy-info #" + i).addClass("current-action");
     $("#battle").removeClass("pause");
 
@@ -249,7 +259,7 @@ const b = {
     b.log.push(log);
     $(log).insertAfter("#battle-log .heading#turn-" + b.turnNum);
 
-    popup(`You defeated ${b.enemies[i].name}!`).then(() => b.startEnemyPhase());
+    popup(`You defeated ${b.enemies[i].name}!`, "OK", "#action-desc").then(() => b.startEnemyPhase());
 
     //remove enemy and update view
     b.enemies.splice(b.curAction.target, 1); 
@@ -349,7 +359,7 @@ const b = {
   //clear selection items
   clearSelection() {
     $(".action-opt").removeClass("selected");
-    $(".enemy-card").removeClass("selected");
+    $(".enemy-card").removeClass("current-target");
   },
   //populate & show option list
   showOptionList(list) {
@@ -396,7 +406,7 @@ const b = {
   showActionConf() {
     let conf;
     if(b.curAction.type == "attack") {
-      conf = `Use ${b.curAction.item} on ${b.enemies[b.curAction.target].name} for ${b.curAction.finalPow} damage?`;
+      conf = `Use ${b.curAction.item} on ${b.enemies[b.curAction.target].name}?`;
     }
     else if(b.curAction.type == "heal") {
       conf = `Use ${b.curAction.item} to heal ${b.curAction.finalPow} HP?`
