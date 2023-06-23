@@ -89,6 +89,7 @@ const b = {
 
     //for now: start turn -> ally phase -> enemy phase -> end turn
     b.curPhase = ALLY;
+    b.actionNum = 0;
     $("header h2").html("Ally Phase");
     b.startUserAction();
   },
@@ -108,10 +109,6 @@ const b = {
     b.curAction = new b.Action(s.mc);
   },
   endUserAction() {
-    b.clearSelection();
-    b.hideOptionList();
-    b.createLog();
-
     //reduce SP if ability used
     if(b.curAction.sp != null) {
       p.useSP(s.mc, b.curAction.sp);
@@ -141,16 +138,24 @@ const b = {
 
     //show action & confirm
     Story.renderPassageToSelector("Battle-ActionConfirm", "#action-info #menus");
+    $("#battle").removeClass("pause");
 
     popup(b.curAction.quickDesc, "OK", "#action-desc").then(() => {
+      b.clearSelection();
+      b.hideOptionList();
+      b.createLog();
+
       if(result === "death") {
         b.enemyDeath(b.curAction.target);
       }
-      else b.startEnemyPhase();
+      else b.allyAction(b.actionNum);
     });
   },
+  allyAction() { //placeholder for now
+    b.startEnemyPhase();
+  },
   startEnemyPhase() {
-    $("#player-info").removeClass("current-action");
+    $(".ally-card").removeClass("current-action");
     $(".enemy-card").removeClass("current-target");
 
     if(b.enemies.length == 0)
@@ -165,26 +170,38 @@ const b = {
   enemyAction(i) {
     //update action headers
     $("#enemy-info #" + i).addClass("current-action");
-    $("#battle").removeClass("pause");
-
-    b.curAction = new b.Action(b.enemies[i]);
+    
     //create attack
     const atk = e.attack(b.enemies[i]);
+    let target = Math.floor(Math.random() * s.party.length + 1);
+
+    let targetCard = "#ally-info ";
+    if(target >= s.party.length) {
+      target = s.mc;
+      targetCard += "#player-info"
+    } 
+    else {
+      targetCard += "#" + s.party[target];
+      target = s.allies[s.party[target]];
+    }
+    $(targetCard).addClass("current-target"); 
+
+    //define action
+    b.curAction = new b.Action(b.enemies[i]);
     b.curAction.type = "attack";
     b.curAction.desc = atk.desc;
     b.curAction.basePow = atk.dmg;
-    b.curAction.finalPow = c.calcDamage(s.mc, b.curAction.basePow);
+    b.curAction.finalPow = c.calcDamage(target, b.curAction.basePow);
 
-    $("#player-info").addClass("current-target"); //specific later
-    
+
     //show action description
-    popup(`${b.enemies[i].name} ${b.curAction.desc} on ${s.mc.name}!`, "Next", "#action-desc").then(() => {
+    popup(`${b.enemies[i].name} ${b.curAction.desc} on ${target.name}!`, "Next", "#action-desc").then(() => {
       //update player health 
-      c.takeDamage(s.mc, b.curAction.finalPow);
-      b.updateHP("player", s.mc);
+      c.takeDamage(target, b.curAction.finalPow);
+      b.updateHP("ally", target, targetCard);
 
-      popup(`${s.mc.name} takes ${b.curAction.finalPow} damage!`, "Next", "#action-desc").then(() => {
-        $("#player-info").removeClass("current-target");
+      popup(`${target.name} takes ${b.curAction.finalPow} damage!`, "Next", "#action-desc").then(() => {
+        $(".ally-card").removeClass("current-target");
         b.endEnemyAction();
       });
     });
@@ -240,17 +257,19 @@ const b = {
     b.log.push(actDesc);
     $(actDesc).insertAfter("#battle-log .heading#turn-" + b.turnNum);
   },
-  updateHP(type, p) {
-    let id;
+  updateHP(type, p, card) {
     if(type == "player") {
-      id = "#player-info .current-hp";
+      card = "#player-info .current-hp";
     }
-    if(type == "enemy") {
-      id = "#enemy-info #" + b.curAction.target;
+    else if(type == "ally") {
+      card += "  .current-hp";
+    }
+    else if(type == "enemy") {
+      card = "#enemy-info #" + b.curAction.target;
     }
 
-    $(id + " .bar").css("width", c.getHealthPer(p) + "%");
-    $(id + " span:last-child").html(p.curHp + '/' + p.maxHp);
+    $(card + " .bar").css("width", c.getHealthPer(p) + "%");
+    $(card + " span:last-child").html(p.curHp + '/' + p.maxHp);
   },
   //update player's sp indicators
   updateSP() {
@@ -265,7 +284,7 @@ const b = {
     b.log.push(log);
     $(log).insertAfter("#battle-log .heading#turn-" + b.turnNum);
 
-    popup(`You defeated ${b.enemies[i].name}!`, "OK", "#action-desc").then(() => b.startEnemyPhase());
+    popup(`You defeated ${b.enemies[i].name}!`, "OK", "#action-desc").then(() => b.allyAction(b.actionNum));
 
     //remove enemy and update view
     b.enemies.splice(b.curAction.target, 1); 
