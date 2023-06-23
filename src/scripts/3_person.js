@@ -81,6 +81,10 @@ const p = {
   regainSP(p, amt = p.spRate) { 
     p.curSp = Math.round(p.curSp + amt);
     if(p.curSp > p.maxSp) p.curSp = p.maxSp;
+  },
+
+  randAbil(p) {
+    return Math.floor(Math.random() * p.abilities.length);
   }
 }
 

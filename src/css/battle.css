@@ -150,7 +150,7 @@ button:hover {
   height: 15px;
   margin: 0 4%;
   flex-grow: 1;
-  background-color: #676565;
+  background-color: #525151;
 }
 .stats-sec .stat-bar .bar {
   height: 100%;
@@ -230,7 +230,7 @@ button:hover {
   display: table;
 }
 #ally-info .ally {
-  background-color: #676565;
+  background-color: #636363;
 }
 
 #right-section {

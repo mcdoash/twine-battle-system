@@ -118,7 +118,10 @@ const b = {
   allyAction(i) {
     let partyMbr;
     if(i < 0) partyMbr = s.mc;
-    else partyMbr = s.allies[s.party[i]];
+    else  {
+      partyMbr = s.allies[s.party[i]];
+      i = s.party[i];
+    }
 
     //reduce SP if ability used
     if(b.curAction.sp != null) {
@@ -153,24 +156,51 @@ const b = {
       if(result === "death") {
         b.enemyDeath(b.curAction.target);
       }
-      else b.startAllyAction(b.actionNum);
+      else {
+        b.endAllyAction();
+      }
     });
   },
-  startAllyAction(i) { //placeholder for now
-    b.startEnemyPhase();
+  startAllyAction(i) {
+    const ally = s.allies[s.party[i]];
+    b.curAction = new b.Action(ally);
+
+    $(".ally-card").removeClass("current-action");
+    $(".enemy-card").removeClass("current-target");
+    $("#ally-info #" + s.party[i]).addClass("current-action");
+
+    //create attack
+    const abil = p.randAbil(ally);
+    const target = Math.floor(Math.random() * b.enemies.length);
+
+    b.abilAction(abil);
+
+    b.curAction.target = target;
+    b.curAction.finalPow = c.calcDamage(b.enemies[target], b.curAction.basePow);
+    $("#enemy-info #" + target).addClass("current-target");
+
+    popup(`${ally.name} ${b.curAction.desc} on ${b.enemies[target].name}!`, "Next", "#action-desc").then(() => {
+      b.allyAction(i);
+      b.actionNum++;
+    });
+  },
+  endAllyAction() {
+    if(b.enemies.length == 0) {
+      b.endBattle(); //all dead
+    }
+    else if(b.actionNum < s.party.length) {
+      b.startAllyAction(b.actionNum);
+    }
+    else b.startEnemyPhase(); //all ally actions done
   },
   startEnemyPhase() {
     $(".ally-card").removeClass("current-action");
     $(".enemy-card").removeClass("current-target");
 
-    if(b.enemies.length == 0)
-      b.endBattle(); //all dead
-    else {
-      b.curPhase = ENEMY;
-      $("header h2").html("Enemy Phase");
-      b.actionNum = 0;
-      b.enemyAction(b.actionNum); //first enemy
-    }
+    b.curPhase = ENEMY;
+    $("header h2").html("Enemy Phase");
+    b.actionNum = 0;
+    b.enemyAction(b.actionNum); //first enemy
   },
   enemyAction(i) {
     //update action headers
@@ -292,7 +322,7 @@ const b = {
     b.log.push(log);
     $(log).insertAfter("#battle-log .heading#turn-" + b.turnNum);
 
-    popup(`You defeated ${b.enemies[i].name}!`, "OK", "#action-desc").then(() => b.startAllyAction(b.actionNum));
+    popup(`${b.enemies[i].name} is defeated!`, "OK", "#action-desc").then(() => b.endAllyAction());
 
     //remove enemy and update view
     b.enemies.splice(b.curAction.target, 1); 
