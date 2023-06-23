@@ -36,22 +36,15 @@ header {
   height: $header-height;
   margin: 0;
   padding: 0 30px;
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  overflow: hidden;
   font-size: 1rem;
-  background-color: #969595;
 
-  * {
-    margin: 0;
-    height: $header-height;
-    line-height: $header-height;
-    display: inline-block;
-  }
   h1, h2, h3 {
+    height: $header-height;
+    margin: 0;
     padding: 0 2%;
-    border-right: 2px solid #dddddd;
+    display: inline-block;
+    line-height: $header-height;
+    text-shadow: 2px 2px #000000;
   }
 }
 
@@ -63,13 +56,9 @@ tw-story {
 //for now
 tw-sidebar { display: none; }
 
-$rest-height: calc(100% - #{$header-height});
 tw-passage {
   width: 100vw;
   max-width: none;
-  height: $rest-height;
-  float: left;
-  overflow-y: scroll;
 }
 
 

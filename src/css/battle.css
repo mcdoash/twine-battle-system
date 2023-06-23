@@ -24,22 +24,15 @@ header {
   height: 60px;
   margin: 0;
   padding: 0 30px;
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  overflow: hidden;
   font-size: 1rem;
-  background-color: #969595;
-}
-header * {
-  margin: 0;
-  height: 60px;
-  line-height: 60px;
-  display: inline-block;
 }
 header h1, header h2, header h3 {
+  height: 60px;
+  margin: 0;
   padding: 0 2%;
-  border-right: 2px solid #dddddd;
+  display: inline-block;
+  line-height: 60px;
+  text-shadow: 2px 2px #000000;
 }
 
 tw-story {
@@ -54,9 +47,6 @@ tw-sidebar {
 tw-passage {
   width: 100vw;
   max-width: none;
-  height: calc(100% - 60px);
-  float: left;
-  overflow-y: scroll;
 }
 
 form .form-inp {
@@ -238,40 +228,6 @@ button:hover {
 }
 #ally-info .ally {
   background-color: #676565;
-}
-
-#battle-log {
-  width: 20%;
-  height: 100%;
-  position: absolute;
-  right: 0;
-  overflow-y: scroll;
-  font-size: 0.85rem;
-  background-color: #2b2b2b;
-}
-#battle-log * {
-  width: 100%;
-}
-#battle-log div:not(.heading) {
-  padding: 3% 6%;
-  line-height: 1.25;
-}
-#battle-log .heading {
-  padding: 3% 4%;
-  font-size: 1.2rem;
-  font-weight: bold;
-  font-variant-caps: all-petite-caps;
-  background-color: #3f3f3f;
-  border-bottom: 2px solid #282828;
-}
-#battle-log .ally-desc {
-  background-color: rgba(29, 191, 43, 0.15);
-}
-#battle-log .enemy-desc {
-  background-color: rgba(191, 29, 29, 0.15);
-}
-#battle-log .death-desc {
-  background-color: rgba(56, 29, 191, 0.15);
 }
 
 #right-section {
@@ -494,4 +450,58 @@ button:hover {
   margin: 6% 0 2%;
   padding: 2%;
   background-color: #434343;
+}
+
+#battle-log {
+  width: 0;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  right: 0;
+  overflow-x: hidden;
+  font-size: 0.85rem;
+  background-color: #2b2b2b;
+  transition: width 0.5s ease;
+}
+#battle-log.open {
+  width: 25%;
+}
+#battle-log * {
+  width: 100%;
+}
+#battle-log div:not(.heading) {
+  padding: 3% 6%;
+  line-height: 1.25;
+}
+#battle-log .heading {
+  padding: 3% 4%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-variant-caps: all-petite-caps;
+  background-color: #3f3f3f;
+  border-bottom: 2px solid #282828;
+}
+#battle-log .ally-desc {
+  background-color: rgba(29, 191, 43, 0.15);
+}
+#battle-log .enemy-desc {
+  background-color: rgba(191, 29, 29, 0.15);
+}
+#battle-log .death-desc {
+  background-color: rgba(56, 29, 191, 0.15);
+}
+
+button#open-log {
+  height: 2rem;
+  padding: 1%;
+  position: absolute;
+  top: -5px;
+  right: 5px;
+  z-index: 90;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 2px 2px #000000;
+  background-color: rgba(0, 0, 0, 0);
+  border: none;
 }

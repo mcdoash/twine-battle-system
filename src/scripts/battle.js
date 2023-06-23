@@ -102,7 +102,6 @@ const b = {
     Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
 
     //show player action menus
-    //$("header h3, #action-title").html("Your Action");
     Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
     $("#player-info").addClass("current-action");
     
@@ -165,7 +164,6 @@ const b = {
   },
   enemyAction(i) {
     //update action headers
-    //$("header h3, #action-title").html(b.enemies[i].name + "'s Action");
     $("#enemy-info #" + i).addClass("current-action");
     $("#battle").removeClass("pause");
 
@@ -211,7 +209,15 @@ const b = {
     Story.show(b.endPassage);
   },
 
-
+  toggleLog() {
+    $("#battle-log").toggleClass("open");
+    if($("#battle-log").hasClass("open")) {
+      $("#open-log").text("Close \u003E");
+    } 
+    else {
+      $("#open-log").text("Log \u003C");
+    }
+  },
   //create and display a log entry of current action
   createLog() {
     let targetName, className;
@@ -387,6 +393,7 @@ const b = {
       //disable enemy selection & reset
       $(".enemy-card").off("click"); //set to info later
       b.cancelAction();
+      $("#enemy-popup").hide();
     });
   },
   selectEnemy(i) {

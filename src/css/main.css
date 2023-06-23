@@ -24,22 +24,15 @@ header {
   height: 60px;
   margin: 0;
   padding: 0 30px;
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  overflow: hidden;
   font-size: 1rem;
-  background-color: #969595;
-}
-header * {
-  margin: 0;
-  height: 60px;
-  line-height: 60px;
-  display: inline-block;
 }
 header h1, header h2, header h3 {
+  height: 60px;
+  margin: 0;
   padding: 0 2%;
-  border-right: 2px solid #dddddd;
+  display: inline-block;
+  line-height: 60px;
+  text-shadow: 2px 2px #000000;
 }
 
 tw-story {
@@ -54,9 +47,6 @@ tw-sidebar {
 tw-passage {
   width: 100vw;
   max-width: none;
-  height: calc(100% - 60px);
-  float: left;
-  overflow-y: scroll;
 }
 
 form .form-inp {
