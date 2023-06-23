@@ -174,10 +174,7 @@ const b = {
     const target = Math.floor(Math.random() * b.enemies.length);
 
     b.abilAction(abil);
-
-    b.curAction.target = target;
-    b.curAction.finalPow = c.calcDamage(b.enemies[target], b.curAction.basePow);
-    $("#enemy-info #" + target).addClass("current-target");
+    b.setTarget(target);
 
     popup(`${ally.name} ${b.curAction.desc} on ${b.enemies[target].name}!`, "Next", "#action-desc").then(() => {
       b.allyAction(i);
@@ -400,8 +397,9 @@ const b = {
 
   setupEnemySel() {
     $(".enemy-card").on("click", function(e) {
-      b.selectEnemy($(this).attr("id"));
-      $(this).addClass("current-target");
+      b.setTarget($(this).attr("id"));
+      b.showActionConf();
+      b.endEnemySel();   
     });
 
     $("#enemy-popup").show();
@@ -411,14 +409,6 @@ const b = {
       b.cancelAction();
       $("#enemy-popup").hide();
     });
-  },
-  selectEnemy(i) {
-    //set up prelim action info
-    b.curAction.target = i;
-    b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow);
-
-    b.showActionConf();
-    b.endEnemySel();        
   },
   //end enemy selection popup
   endEnemySel() {
@@ -495,5 +485,14 @@ const b = {
     else if(item.efct === "sp regain") {
       b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
     }
+  },
+
+  //set ally's action's target
+  setTarget(i) {
+    $("#enemy-info #" + i).addClass("current-target");
+
+    //set up prelim action info
+    b.curAction.target = i;
+    b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow);     
   }
 }
