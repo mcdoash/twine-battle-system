@@ -23,7 +23,7 @@ Story.events.on("start", () => {
   const bg = $("<div>").attr("id", "modal-bg").addClass("dimmer");
   const popup = $("<div>").attr("id", "modal-msg").addClass("popup");
   const par = $("<p>");
-  const btn = $("<button>").attr("id", "modal-btn").text("OK");
+  const btn = $("<button>").attr("id", "confirm-btn").text("OK");
 
   $(popup).append(par);
   $(popup).append(btn);
@@ -63,29 +63,30 @@ function setupPassage() {
 
 
 //popups
-popup = function(msg) {
+popup = function(msg, btn = "OK", modal = "#modal-bg") {
   return new Promise((resolve) => {
-    showPopup(msg);
+    showPopup(msg, btn, modal);
     
-    $("#modal-bg").click((e) => {
-      if(e.target == $("#modal-bg")[0] ||
-        e.target == $("#modal-btn")[0])
+    $(modal).click((e) => {
+      if(e.target == $(modal)[0] ||
+        e.target == $(modal + " #confirm-btn")[0])
         resolve(hidePopup());
     });
   });
 
-  function showPopup(msg) {
-    $("#modal-bg p").text(msg);
-    $("#modal-bg").show();
+  function showPopup(msg, btn, modal) {
+    $(modal + " p").text(msg);
+    $(modal + " #confirm-btn").text(btn);
+    $(modal).show();
   
-    $("#modal-bg").click((e) => {
-      if(e.target == $("#modal-bg")[0])
-        hidePopup();
+    $(modal).click((e) => {
+      if(e.target == $(modal)[0])
+        hidePopup(modal);
     });
   }
 
-  function hidePopup () {
-    $("#modal-bg").hide();
-    $("#modal-bg p").text("");
+  function hidePopup (modal) {
+    $(modal).hide();
+    $(modal + " p").text("");
   }
 }

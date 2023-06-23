@@ -108,6 +108,7 @@ const b = {
     b.clearSelection();
     b.hideOptionList();
     $("#player-info").removeClass("current-action");
+    $(".enemy-card").removeClass("current-target");
     b.createLog();
 
     //reduce SP if ability used
@@ -156,25 +157,30 @@ const b = {
     //$("header h3, #action-title").html(b.enemies[i].name + "'s Action");
     Story.renderPassageToSelector("Battle-EnemyAction", "#action-info #menus");
     $("#enemy-info #" + i).addClass("current-action");
+    $("#battle").removeClass("pause");
 
     b.curAction = new b.Action(b.enemies[i]);
-
     //create attack
     const atk = e.attack(b.enemies[i]);
     b.curAction.type = "attack";
     b.curAction.desc = atk.desc;
     b.curAction.basePow = atk.dmg;
     b.curAction.finalPow = c.calcDamage(s.mc, b.curAction.basePow);
+
+    $("#player-info").addClass("current-target"); //specific later
     
-    //update player health 
-    c.takeDamage(s.mc, b.curAction.finalPow);
-    b.updateHP("player", s.mc);
-
     //show action description
-    $("#action-desc p:first-child").html(b.enemies[i].name + " " + b.curAction.desc + " " + s.mc.name + "!");
-    $("#action-desc p:last-child").html(s.mc.name + " takes " + b.curAction.finalPow + " damage!");
+    popup(`${b.enemies[i].name} ${b.curAction.desc} on ${s.mc.name}!`, "Next", "#action-desc").then(() => {
+      //update player health 
+      c.takeDamage(s.mc, b.curAction.finalPow);
+      b.updateHP("player", s.mc);
 
-    $("#battle").removeClass("pause");
+      popup(`${s.mc.name} takes ${b.curAction.finalPow} damage!`, "Next", "#action-desc").then(() => {
+        $("#player-info").removeClass("current-target");
+        b.endEnemyAction();
+      });
+    });
+
   },
   endEnemyAction() {
     $("#enemy-info #" + b.actionNum).removeClass("current-action");
@@ -363,7 +369,7 @@ const b = {
   setupEnemySel() {
     $(".enemy-card").on("click", function(e) {
       b.selectEnemy($(this).attr("id"));
-      $(this).addClass("selected");
+      $(this).addClass("current-target");
     });
 
     $("#enemy-popup").show();
@@ -374,8 +380,6 @@ const b = {
     });
   },
   selectEnemy(i) {
-    $(".enemy-card").removeClass("selected");
-
     //set up prelim action info
     b.curAction.target = i;
     b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow);

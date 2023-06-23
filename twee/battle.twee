@@ -39,7 +39,7 @@
 :: Battle-Ally
 <!--Ally info cards-->
 <div id="player-info" class="ally-card">
-  <span id="player-name"><%= s.mc.name %></span>
+  <span id="player-name"><%= s.mc.name %></span><!--buff icons after name?-->
   <div id="player-stats">
 
     <div id="current-hp" class="stats-sec">
@@ -149,14 +149,9 @@ for(const item in s.inventory) {
 :: Battle-EnemyAction
 <!--Enemy phase menus-->
 <div id="enemy-action">
-  <div class="action-sections">
-    <div id="action-desc" class="battle-menu">
-      <p></p>
-      <p></p>
-    </div>
-    <div id="continue">
-      <button id="next-action" onclick="b.endEnemyAction()">Next</button>
-    </div>
+  <div id="action-desc" class="battle-menu">
+    <p><!--Populated when action occurs--></p>
+    <button id="confirm-btn"></button>
   </div>
 </div>
 

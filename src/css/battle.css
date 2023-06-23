@@ -166,19 +166,34 @@ button:hover {
   background-color: #969595;
 }
 
-@keyframes blink-shadow {
+.current-action {
+  animation: action 2.5s ease-in-out infinite;
+}
+@keyframes action {
   0% {
-    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.8);
   }
   50% {
-    box-shadow: 0 0 5px 3px rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 5px 3px white;
   }
   100% {
-    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.8);
   }
 }
-.current-action {
-  animation: blink-shadow 2.5s ease-in-out infinite;
+
+.current-target {
+  animation: target 2.5s ease-in-out infinite;
+}
+@keyframes target {
+  0% {
+    box-shadow: 0 0 5px 0px rgba(228, 81, 81, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 5px 3px #e45151;
+  }
+  100% {
+    box-shadow: 0 0 5px 0px rgba(228, 81, 81, 0.8);
+  }
 }
 
 #ally-info {
@@ -423,34 +438,11 @@ button:hover {
   align-items: stretch;
 }
 #enemy-action #action-desc {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: -webkit-flex;
-  display: flex;
-  flex-wrap: wrap;
-  overflow: hidden;
-  justify-content: center;
-  width: 65% !important;
-  height: 9.1rem !important;
-  position: absolute;
+  left: 30% !important;
+  top: 60% !important;
 }
-#enemy-action #action-desc p {
-  width: 45%;
-  height: 9.1rem;
-  padding: 2% 5%;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  background-color: #484848;
-}
-#enemy-action #action-desc p:not(:last-child) {
-  margin-right: 5%;
-}
-#enemy-action #continue {
-  width: 30%;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
+#enemy-action #action-desc button {
+  margin-top: 1rem;
 }
 
 #enemy-info {

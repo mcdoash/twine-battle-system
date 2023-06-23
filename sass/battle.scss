@@ -41,19 +41,27 @@ $bar-height: 15px;
   }
 }
 
-@keyframes blink-shadow {
-  0% {
-    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 5px 3px rgba(255, 255, 255, 0.6);
-  }
-  100% {
-    box-shadow: 0 0 5px 0px rgba(255, 255, 255, 0.5);
+@mixin blink($name, $shadow-color) {
+  animation: $name 2.5s ease-in-out infinite;
+
+  @keyframes #{$name} {
+    0% {
+      box-shadow: 0 0 5px 0px rgba($color: $shadow-color, $alpha: 0.8);
+    }
+    50% {
+      box-shadow: 0 0 5px 3px rgba($color: $shadow-color, $alpha: 1);
+    }
+    100% {
+      box-shadow: 0 0 5px 0px rgba($color: $shadow-color, $alpha: 0.8);
+    }
   }
 }
+
 .current-action {
-  animation: blink-shadow 2.5s ease-in-out infinite;
+  @include blink(action, #ffffff);
+}
+.current-target {
+  @include blink(target, #e45151);
 }
 
 
@@ -286,28 +294,9 @@ $menu-height: 9.1rem;
     align-items: stretch;
   }
   #action-desc {
-    @include flex;
-    justify-content: center;
-    width: 65% !important;
-    height: $menu-height !important;
-    position: absolute;
-
-    p {
-      width: 45%;
-      height: $menu-height;
-      padding: 2% 5%;
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      background-color: #484848;
-      &:not(:last-child) { margin-right: 5%; }
-    }
-  }
-  #continue {
-    width: 30%;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
+      left: 30%!important;
+      top: 60%!important;
+      button { margin-top: 1rem; }
   }
 }
 
