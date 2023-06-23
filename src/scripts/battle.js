@@ -28,11 +28,11 @@ const b = {
         return this.attack();
       }
       else if(this.type == "heal") {
-        this.quickDesc = `You regained ${this.finalPow} HP!`;
+        this.quickDesc = `${this.target.name} regained ${this.finalPow} HP!`;
         return this.heal();
       }
       else if(this.type == "sp regain") {
-        this.quickDesc = `You regained ${this.finalPow} SP!`;
+        this.quickDesc = `${this.target.name} regained ${this.finalPow} SP!`;
         return this.regainSP();
       }
       else if(this.type == "defend") {
@@ -48,11 +48,11 @@ const b = {
       } else return "injured";
     }
     heal() {
-      c.heal(s.mc, this.finalPow);
+      c.heal(this.target, this.finalPow);
       return "healed";
     }
     regainSP() {
-      p.regainSP(s.mc, this.finalPow);
+      p.regainSP(this.target, this.finalPow);
       return "regained sp";
     }
     defBuff() {
@@ -189,6 +189,7 @@ const b = {
     //define action
     b.curAction = new b.Action(b.enemies[i]);
     b.curAction.type = "attack";
+    b.curAction.target = target;
     b.curAction.desc = atk.desc;
     b.curAction.basePow = atk.dmg;
     b.curAction.finalPow = c.calcDamage(target, b.curAction.basePow);
@@ -240,7 +241,7 @@ const b = {
     let targetName, className;
 
     if(b.curPhase == ENEMY) {
-      targetName = s.mc.name;
+      targetName = b.curAction.target.name;
       className = "enemy-desc";
     }
     else if(b.curPhase == ALLY) {
@@ -262,7 +263,7 @@ const b = {
       card = "#player-info .current-hp";
     }
     else if(type == "ally") {
-      card += "  .current-hp";
+      card += " .current-hp";
     }
     else if(type == "enemy") {
       card = "#enemy-info #" + b.curAction.target;
@@ -304,81 +305,40 @@ const b = {
     b.hideOptionList();
 
     const action = $(opt).text();
-    if(action === "Attack") b.atkAction();
-    else if(action === "Ability") b.abilAction();
-    else if(action === "Item") b.itemAction();
-    else if(action === "Defend") b.defAction();
-  },
-  //attack ation selected
-  atkAction() {
-    //set up action according to eqpt weapon
-    b.curAction.type = "attack";
-    b.curAction.item = p.getWeaponName(b.curAction.actor);
-    b.curAction.desc = `attacks with ${b.curAction.item}`;
-    b.curAction.basePow = p.getWeaponDmg(b.curAction.actor);
-    b.curAction.sp = null;
-
-    b.setupEnemySel();
-  },
-  //ability action selected
-  abilAction() {
-    b.showOptionList("Battle-Abilities");
+    if(action === "Attack") {
+      b.atkAction();
+      b.setupEnemySel();
+    }
+    else if(action === "Ability") {
+      b.showOptionList("Battle-Abilities");
+    }
+    else if(action === "Item") {
+      b.showOptionList("Battle-Inventory");
+    }
+    else if(action === "Defend") {
+      b.defAction();
+      b.showActionConf();
+    }
   },
   //specific ability selected
   setAbil(a, i) {
     $(a).addClass("selected");
-
-    //set up action 
-    const abil = b.curAction.actor.abilities[i];
-    b.curAction.type = abil.type;
-    b.curAction.item = abil.name;
-    b.curAction.basePow = p.getAbilPow
-    (b.curAction.actor, abil);
-    b.curAction.sp = abil.sp;
-
-    if(abil.type === "attack") {
-      b.curAction.desc = `uses ${b.curAction.item}`;
+    b.abilAction(i);
+    
+    if(b.curAction.type === "attack") {
       b.setupEnemySel();
     }
-    if(abil.type === "heal") {
-      b.curAction.finalPow = b.curAction.basePow;
-      b.curAction.desc = `uses ${b.curAction.item} to heal ${b.curAction.finalPow} HP`;
+    else if(b.curAction.type === "heal") {
       b.showActionConf();
     }
   },
-  //defence action selected
-  defAction() {
-    b.curAction.type = "defend";
-    b.curAction.desc = "prepares defence";
-    b.curAction.target = s.mc;
-    b.curAction.sp = null;
-    b.showActionConf();
-  },
-  //item action selected
-  itemAction() {
-    b.showOptionList("Battle-Inventory");
-  },
-  //specific ability selected
+  //specific item selected
   setItem(opt, i) {
     $(opt).addClass("selected");
-
-    //set up action 
-    const item = itemList[i];
-    b.curAction.type = item.efct;
-    b.curAction.usedItem = i;
-    b.curAction.item = item.name;
-    b.curAction.basePow = b.curAction.finalPow = item.pow;
-    b.curAction.sp = null;
-
-    b.curAction.desc = `uses ${b.curAction.item} to `;
-    if(item.efct === "heal") {
-      b.curAction.desc += `heal ${b.curAction.finalPow} HP`;
-    }
-    else if(item.efct === "sp regain") {
-      b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
-    }
+    b.itemAction(i);
     b.showActionConf();
   },
+
 
   setSelected(opt) { $(opt).addClass("selected"); },
   //clear selection items
@@ -443,5 +403,60 @@ const b = {
     $("#action-desc p").html(conf);
     $("#action-desc").show();
     $("#battle").addClass("pause");
+  },
+
+
+  /* ALLY ACTIONS */
+  //create attack action
+  atkAction() {
+    //set up action according to eqpt weapon
+    b.curAction.type = "attack";
+    b.curAction.item = p.getWeaponName(b.curAction.actor);
+    b.curAction.desc = `attacks with ${b.curAction.item}`;
+    b.curAction.basePow = p.getWeaponDmg(b.curAction.actor);
+    b.curAction.sp = null;
+  },
+  //create ability action
+  abilAction(i) {
+    const abil = b.curAction.actor.abilities[i];
+    b.curAction.type = abil.type;
+    b.curAction.item = abil.name;
+    b.curAction.basePow = p.getAbilPow
+    (b.curAction.actor, abil);
+    b.curAction.sp = abil.sp;
+
+    if(abil.type === "attack") {
+      b.curAction.desc = `uses ${b.curAction.item}`;
+    }
+    if(abil.type === "heal") {
+      b.curAction.target = b.curAction.actor; //for now
+      b.curAction.finalPow = b.curAction.basePow;
+      b.curAction.desc = `uses ${b.curAction.item} to heal ${b.curAction.finalPow} HP`;
+    }
+  },
+  //create defence action
+  defAction() {
+    b.curAction.type = "defend";
+    b.curAction.desc = "prepares defence";
+    b.curAction.target = b.curAction.actor;
+    b.curAction.sp = null;
+  },
+  //item action selected
+  itemAction(i) {
+    const item = itemList[i];
+    b.curAction.type = item.efct;
+    b.curAction.target = b.curAction.actor; //for now
+    b.curAction.usedItem = i;
+    b.curAction.item = item.name;
+    b.curAction.basePow = b.curAction.finalPow = item.pow;
+    b.curAction.sp = null;
+
+    b.curAction.desc = `uses ${b.curAction.item} to `;
+    if(item.efct === "heal") {
+      b.curAction.desc += `heal ${b.curAction.finalPow} HP`;
+    }
+    else if(item.efct === "sp regain") {
+      b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
+    }
   }
 }
