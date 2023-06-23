@@ -181,7 +181,7 @@ const b = {
 
     //select random target (for now)
     const target = Math.floor(Math.random() * b.enemies.length);
-    b.setTarget(target);
+    b.setTarget("enemy", target);
 
     popup(`${ally.name} ${b.curAction.desc}!`, "Next", "#action-desc").then(() => {
       b.allyAction(i);
@@ -340,7 +340,7 @@ const b = {
 
   /* Player action */
   selectAction(opt) {
-    b.endEnemySel();
+    b.endTargetSel();
     b.clearSelection();
     b.setSelected(opt);
     b.hideOptionList();
@@ -348,7 +348,7 @@ const b = {
     const action = $(opt).text();
     if(action === "Attack") {
       b.atkAction();
-      b.setupEnemySel();
+      b.setupSelection("enemy");
     }
     else if(action === "Ability") {
       b.showOptionList("Battle-Abilities");
@@ -367,9 +367,10 @@ const b = {
     b.abilAction(i);
     
     if(b.curAction.type === "attack") {
-      b.setupEnemySel();
+      b.setupSelection("enemy");
     }
     else if(b.curAction.type === "heal") {
+      b.setupAllySel();
       b.showActionConf();
     }
   },
@@ -402,24 +403,24 @@ const b = {
     $("#battle").removeClass("pause");
   },
 
-  setupEnemySel() {
-    $(".enemy-card").on("click", function(e) {
-      b.setTarget($(this).attr("id"));
+  setupSelection(type) {
+    $("." + type + "-card").on("click", function(e) {
+      b.setTarget(type, $(this).attr("id"));
       b.showActionConf();
-      b.endEnemySel();   
+      b.endTargetSel();   
     });
 
-    $("#enemy-popup").show();
-    $("#enemy-popup button").on("click", () => {
+    $("#target-popup").show();
+    $("#target-popup button").on("click", () => {
       //disable enemy selection & reset
-      $(".enemy-card").off("click"); //set to info later
+      $("." + type + "-card").off("click"); //set to info later
       b.cancelAction();
-      $("#enemy-popup").hide();
+      $("#target-popup").hide();
     });
   },
   //end enemy selection popup
-  endEnemySel() {
-    $("#enemy-popup").hide();
+  endTargetSel() {
+    $("#target-popup").hide();
   },
 
   //show desc of action and confirm button
@@ -495,11 +496,17 @@ const b = {
   },
 
   //set ally's action's target
-  setTarget(i) {
-    $("#enemy-info #" + i).addClass("current-target");
+  setTarget(type, i) {
+    $("#" + type + "-info #" + i).addClass("current-target");
 
-    //set up prelim action info
-    b.curAction.target = i;
-    b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow);     
+    //set up prelim action info 
+    if(type == "enemy") {
+      b.curAction.target = i;
+      b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow);    
+    }
+    else if(type == "ally") {
+      b.curAction.target = s.allies[s.party[i]];
+    }
+
   }
 }
