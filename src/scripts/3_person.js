@@ -62,29 +62,47 @@ const p = {
     }
   },
 
-  addAbility(p, a) {
+  addAbility(psn, a) {
     //check if already exists (id??)
-    p.abilities.push(a);
+    psn.abilities.push(a);
   },
 
 
-  getWeaponName(p) { return p.eqpWeapon.name; },
-  getWeaponDmg(p) { return p.eqpWeapon.dmg * p.atk[p.eqpWeapon.stat]; },//(baseDmg * buff[ATK])
+  getWeaponName(psn) { return psn.eqpWeapon.name; },
+  getWeaponDmg(psn) { return psn.eqpWeapon.dmg * psn.atk[psn.eqpWeapon.stat]; },//(baseDmg * buff[ATK])
 
-  getAbilPow(p, a) { return a.pow * p.atk[a.stat]; },
+  getAbilPow(psn, a) { return a.pow * psn.atk[a.stat]; },
 
-  getSpPer(p) { return 100 * (p.curSp/p.maxSp); },
-  useSP(p, sp) {
-    p.curSp -= sp;
-    if(p.curSp < 0) p.curSp = 0; //this should not happen
+  getSpPer(psn) { return 100 * (psn.curSp/psn.maxSp); },
+  useSP(psn, sp) {
+    psn.curSp -= sp;
+    if(psn.curSp < 0) psn.curSp = 0; //this should not happen
   },
-  regainSP(p, amt = p.spRate) { 
-    p.curSp = Math.round(p.curSp + amt);
-    if(p.curSp > p.maxSp) p.curSp = p.maxSp;
+  regainSP(psn, amt = psn.spRate) { 
+    psn.curSp = Math.round(psn.curSp + amt);
+    if(psn.curSp > psn.maxSp) psn.curSp = psn.maxSp;
   },
 
-  randAbil(p) {
-    return Math.floor(Math.random() * p.abilities.length);
+  /* NPC battle functions */
+
+  /* Decide which action to take 
+   * for now either use random ability if enough sp for it or attack
+  */
+  action(psn) {
+    if(p.getSpPer(psn) > 30) {
+      const abil = p.randAbil(psn);
+      console.log(p.getSpPer(psn));
+      console.log(abil);
+      if(abil != "none") {
+        return {type: "ability", abil: abil};
+      }
+    }
+    return {type: "attack"};
+  },
+  randAbil(psn) {
+    const i = Math.floor(Math.random() * psn.abilities.length);
+    if(psn.curSp < psn.abilities[i]) return "none";
+    else return i;
   }
 }
 

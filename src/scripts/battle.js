@@ -170,13 +170,20 @@ const b = {
     $("#ally-info #" + s.party[i]).addClass("current-action");
 
     //create attack
-    const abil = p.randAbil(ally);
-    const target = Math.floor(Math.random() * b.enemies.length);
+    const allyAction = p.action(ally);
+    const actionType = allyAction.type;
+    if(actionType == "ability") {
+      b.abilAction(allyAction.abil);
+    }
+    if(actionType == "attack") {
+      b.atkAction();
+    }
 
-    b.abilAction(abil);
+    //select random target (for now)
+    const target = Math.floor(Math.random() * b.enemies.length);
     b.setTarget(target);
 
-    popup(`${ally.name} ${b.curAction.desc} on ${b.enemies[target].name}!`, "Next", "#action-desc").then(() => {
+    popup(`${ally.name} ${b.curAction.desc}!`, "Next", "#action-desc").then(() => {
       b.allyAction(i);
       b.actionNum++;
     });
