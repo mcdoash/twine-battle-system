@@ -4,10 +4,11 @@
 #battle { 
   @include flex;
   width: 100vw;
+  min-height: 100vh;
   position: relative;
   background-image: url("imgs/bgs/test-bg.png");
   background-repeat: no-repeat;
-  background-size: 100%;
+  background-size: cover;
 
   &.pause { pointer-events: none; }
 } 
