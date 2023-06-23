@@ -96,7 +96,7 @@ const b = {
   startUserAction() {
     //update SP
     p.regainSP(s.mc);
-    b.updateSP();
+    b.updateSP(-1, s.mc);
 
     //apply cooldowns
     c.cooldown(s.mc);
@@ -109,10 +109,21 @@ const b = {
     b.curAction = new b.Action(s.mc);
   },
   endUserAction() {
+    //clear confirmation state
+    Story.renderPassageToSelector("Battle-ActionConfirm", "#action-info #menus");
+    $("#battle").removeClass("pause");
+
+    b.allyAction(-1);
+  },
+  allyAction(i) {
+    let partyMbr;
+    if(i < 0) partyMbr = s.mc;
+    else partyMbr = s.allies[s.party[i]];
+
     //reduce SP if ability used
     if(b.curAction.sp != null) {
-      p.useSP(s.mc, b.curAction.sp);
-      b.updateSP();
+      p.useSP(partyMbr, b.curAction.sp);
+      b.updateSP(i, b.curAction.actor);
     }
 
     //remove item if used
@@ -127,31 +138,25 @@ const b = {
       b.updateHP("enemy", b.enemies[b.curAction.target]);
     }
     else if(result === "healed") {
-      b.updateHP("player", s.mc);
+      b.updateHP("ally", b.curAction.target); //!
     }
     else if(result === "regained sp") {
-      b.updateSP();
+      b.updateSP(i, b.curAction.target);
     }
     else if(result === "defended") {
-      Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
+      //Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
     }
 
-    //show action & confirm
-    Story.renderPassageToSelector("Battle-ActionConfirm", "#action-info #menus");
-    $("#battle").removeClass("pause");
-
     popup(b.curAction.quickDesc, "OK", "#action-desc").then(() => {
-      b.clearSelection();
-      b.hideOptionList();
       b.createLog();
 
       if(result === "death") {
         b.enemyDeath(b.curAction.target);
       }
-      else b.allyAction(b.actionNum);
+      else b.startAllyAction(b.actionNum);
     });
   },
-  allyAction() { //placeholder for now
+  startAllyAction(i) { //placeholder for now
     b.startEnemyPhase();
   },
   startEnemyPhase() {
@@ -272,10 +277,12 @@ const b = {
     $(card + " .bar").css("width", c.getHealthPer(p) + "%");
     $(card + " span:last-child").html(p.curHp + '/' + p.maxHp);
   },
-  //update player's sp indicators
-  updateSP() {
-    $("#player-info .current-sp .bar").css("width", p.getSpPer(s.mc) + "%");
-    $("#player-info .current-sp span:last-child").html(s.mc.curSp + '/' + s.mc.maxSp);
+  //update ally's sp indicators
+  updateSP(i, a) {
+    if(i < 0) i = "player-info";
+
+    $("#ally-info #" + i + " .current-sp .bar").css("width", p.getSpPer(a) + "%");
+    $("#ally-info #" + i + " .current-sp span:last-child").html(a.curSp + '/' + a.maxSp);
   },
 
   /* Death scenes */
@@ -285,7 +292,7 @@ const b = {
     b.log.push(log);
     $(log).insertAfter("#battle-log .heading#turn-" + b.turnNum);
 
-    popup(`You defeated ${b.enemies[i].name}!`, "OK", "#action-desc").then(() => b.allyAction(b.actionNum));
+    popup(`You defeated ${b.enemies[i].name}!`, "OK", "#action-desc").then(() => b.startAllyAction(b.actionNum));
 
     //remove enemy and update view
     b.enemies.splice(b.curAction.target, 1); 
