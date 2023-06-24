@@ -99,9 +99,19 @@ const b = {
     p.regainSP(s.mc);
     b.updateSP(-1, s.mc);
 
+    s.party.forEach(a => {
+      p.regainSP(s.allies[a]);
+      b.updateSP(a, s.allies[a]);
+    });
+
     //apply cooldowns
-    c.cooldown(s.mc);
-    Story.renderPassageToSelector("Player Buffs", "#player-info .current-buffs");
+    c.cooldown(s.mc); 
+    b.updateBuffs(-1, s.mc);
+
+    s.party.forEach(a => {
+      c.cooldown(s.allies[a]); 
+      b.updateBuffs(a, s.allies[a]);
+    });
 
     //show player action menus
     Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
@@ -145,10 +155,10 @@ const b = {
       b.updateHP("ally", b.curAction.target, b.curAction.targetID);
     }
     else if(result === "regained sp") {
-      b.updateSP(i, b.curAction.target, b.curAction.targetID);
+      b.updateSP(b.curAction.targetID, b.curAction.target);
     }
     else if(result === "defended") {
-      //Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
+      b.updateBuffs(b.curAction.targetID, b.curAction.target);
     }
 
     popup(b.curAction.quickDesc, "OK", "#action-desc").then(() => {
@@ -326,6 +336,14 @@ const b = {
 
     $("#ally-info #" + i + " .current-sp .bar").css("width", p.getSpPer(a) + "%");
     $("#ally-info #" + i + " .current-sp span:last-child").html(a.curSp + '/' + a.maxSp);
+  },
+  updateBuffs(i, a) {
+    if(i < 0) i = "player-info";
+
+    let buffList = "";
+    if(c.hasBuff(a, "def+")) buffList += "<span>Def+</span>";
+
+    $("#ally-info #" + i + " .current-buffs").html(buffList);
   },
 
   /* Death scenes */

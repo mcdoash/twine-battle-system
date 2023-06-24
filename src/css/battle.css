@@ -233,7 +233,8 @@ button:hover {
   margin: 10px 0;
 }
 #ally-info .current-buffs {
-  margin: 0.5rem 0 -0.5rem 0;
+  display: inline-block;
+  margin-left: 15px;
 }
 #ally-info .current-buffs span {
   display: inline-block;

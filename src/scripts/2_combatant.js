@@ -53,6 +53,11 @@ let c = {
       c.buff[DEF] = {pow: 2, cool: 1};
     }
   },
+  hasBuff(com, buff) {
+    if(buff === "def+") {
+      return com.buff[DEF].cool;
+    }
+  },
   cooldown(c) {
     c.buff.filter(b => b.cool > 0)
           .forEach(b => {

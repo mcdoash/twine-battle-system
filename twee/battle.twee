@@ -43,7 +43,12 @@
 :: Battle-Ally
 <!--Ally info cards-->
 <div id="player-info" class="ally-card">
-  <span id="player-name" class="ally-name"><%= s.mc.name %></span><!--buff icons after name?-->
+  <div class="ally-status">
+    <span id="player-name" class="ally-name"><%= s.mc.name %></span>
+    <div class="current-buffs">
+      <%= b.updateBuffs(-1, s.mc) %>
+    </div>
+  </div>
   <div id="player-stats" class="ally-stats">
 
     <div class="stats-sec current-hp">
@@ -61,11 +66,6 @@
       </div>
       <span><% print(s.mc.curSp + "/" + s.mc.maxSp) %></span>
     </div>
-
-    <div class="current-buffs">
-      <%- Story.include("Player Buffs") %>
-    </div>
-
   </div>
 </div>
 
@@ -75,7 +75,11 @@
 s.party.forEach((i) => {
   print(`
   <div id="${i}" class="ally ally-card">
-    <span class="ally-name">${s.allies[i].name}</span>
+    <div class="ally-status">
+      <span class="ally-name">${s.allies[i].name}</span>
+      <div class="current-buffs">
+      </div>
+    </div>
     <div class="ally-stats">
 
       <div class="stats-sec current-hp">
@@ -93,12 +97,10 @@ s.party.forEach((i) => {
         </div>
         <span>${s.allies[i].curSp}/${s.allies[i].maxSp}</span>
       </div>
-
-      <div class="current-buffs">
-      </div>
     </div>
   </div>
 `);
+b.updateBuffs(i, s.allies[i]);
 });
 %>
 
