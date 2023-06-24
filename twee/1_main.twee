@@ -93,7 +93,7 @@ $("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });
 const testEnemy1 = new Enemy(
   "Small Slime",
   "Slime",
-  5, /*hp*/
+  15, /*hp*/
   1, /*def*/
   2, /*atk*/
   [e.enemyAtks.quickHit]
@@ -101,7 +101,7 @@ const testEnemy1 = new Enemy(
 const testEnemy2 = new Enemy(
   "Medium Slime",
   "Slime",
-  10, /*hp*/
+  25, /*hp*/
   1, /*def*/
   3, /*atk*/
   [e.enemyAtks.quickHit]
@@ -109,9 +109,9 @@ const testEnemy2 = new Enemy(
 const testEnemy3 = new Enemy(
   "Large Slime",
   "Slime",
-  13, /*hp*/
+  40, /*hp*/
   2, /*def*/
-  3, /*atk*/
+  4, /*atk*/
   [e.enemyAtks.quickHit, e.enemyAtks.regHit]
 );
 
