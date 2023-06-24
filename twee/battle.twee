@@ -197,9 +197,9 @@ b.enemies.forEach((e, i) => {
       <div class="card-info">
         <span class="enemy-name">${e.name}</span>
         <div class="enemy-sprite"></div>
-        <div class="stats-sec">
+        <div class="stats-sec current-hp ">
           <span>HP</span>
-          <div class="current-hp stat-bar">
+          <div class="stat-bar">
             <div class="bar" style="width: ${c.getHealthPer(e)}%;"></div>
           </div>
           <span>${e.curHp}/${e.maxHp}</span>

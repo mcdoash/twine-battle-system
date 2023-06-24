@@ -187,6 +187,21 @@ button:hover {
   }
 }
 
+.current-support {
+  animation: support 2.5s ease-in-out infinite;
+}
+@keyframes support {
+  0% {
+    box-shadow: 0 0 5px 0px rgba(112, 181, 255, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 5px 3px #70b5ff;
+  }
+  100% {
+    box-shadow: 0 0 5px 0px rgba(112, 181, 255, 0.8);
+  }
+}
+
 #ally-info {
   display: -webkit-box;
   display: -ms-flexbox;

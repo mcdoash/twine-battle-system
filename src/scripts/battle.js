@@ -17,6 +17,7 @@ const b = {
     item; //abil, weapon, etc
     desc;
     target;
+    targetID;
     basePow;
     finalPow;
 
@@ -24,7 +25,7 @@ const b = {
 
     act() {
       if(this.type == "attack") {
-        this.quickDesc = `${b.enemies[b.curAction.target].name} took ${this.finalPow} damage!`;
+        this.quickDesc = `${this.target.name} took ${this.finalPow} damage!`;
         return this.attack();
       }
       else if(this.type == "heal") {
@@ -42,8 +43,8 @@ const b = {
     }
     attack() {
       //remove damage and check if dead
-      c.takeDamage(b.enemies[this.target], this.finalPow);
-      if(c.isDead(b.enemies[this.target])) {
+      c.takeDamage(this.target, this.finalPow);
+      if(c.isDead(this.target)) {
         return "death";
       } else return "injured";
     }
@@ -138,13 +139,13 @@ const b = {
 
     //update statuses
     if(result === "injured" || result === "death") {
-      b.updateHP("enemy", b.enemies[b.curAction.target]);
+      b.updateHP("enemy", b.curAction.target, b.curAction.targetID);
     }
     else if(result === "healed") {
-      b.updateHP("ally", b.curAction.target); //!
+      b.updateHP("ally", b.curAction.target, b.curAction.targetID);
     }
     else if(result === "regained sp") {
-      b.updateSP(i, b.curAction.target);
+      b.updateSP(i, b.curAction.target, b.curAction.targetID);
     }
     else if(result === "defended") {
       //Story.renderPassageToSelector("Player Buffs", "#player-info #current-buffs");
@@ -154,7 +155,7 @@ const b = {
       b.createLog();
 
       if(result === "death") {
-        b.enemyDeath(b.curAction.target);
+        b.enemyDeath(b.curAction.targetID);
       }
       else {
         b.endAllyAction();
@@ -165,7 +166,9 @@ const b = {
     const ally = s.allies[s.party[i]];
     b.curAction = new b.Action(ally);
 
+    //func?
     $(".ally-card").removeClass("current-action");
+    $(".ally-card").removeClass("current-support");
     $(".enemy-card").removeClass("current-target");
     $("#ally-info #" + s.party[i]).addClass("current-action");
 
@@ -212,16 +215,19 @@ const b = {
     
     //create attack
     const atk = e.attack(b.enemies[i]);
-    let target = Math.floor(Math.random() * s.party.length + 1);
+    let t = Math.floor(Math.random() * s.party.length + 1);
+    let target;
 
     let targetCard = "#ally-info ";
-    if(target >= s.party.length) {
+    if(t >= s.party.length) {
       target = s.mc;
       targetCard += "#player-info"
+      t = -1;
     } 
     else {
-      targetCard += "#" + s.party[target];
-      target = s.allies[s.party[target]];
+      targetCard += "#" + s.party[t];
+      target = s.allies[s.party[t]];
+      t = s.party[t];
     }
     $(targetCard).addClass("current-target"); 
 
@@ -229,6 +235,7 @@ const b = {
     b.curAction = new b.Action(b.enemies[i]);
     b.curAction.type = "attack";
     b.curAction.target = target;
+    b.curAction.targetID = t;
     b.curAction.desc = atk.desc;
     b.curAction.basePow = atk.dmg;
     b.curAction.finalPow = c.calcDamage(target, b.curAction.basePow);
@@ -238,7 +245,7 @@ const b = {
     popup(`${b.enemies[i].name} ${b.curAction.desc} on ${target.name}!`, "Next", "#action-desc").then(() => {
       //update player health 
       c.takeDamage(target, b.curAction.finalPow);
-      b.updateHP("ally", target, targetCard);
+      b.updateHP("ally", target, t);
 
       popup(`${target.name} takes ${b.curAction.finalPow} damage!`, "Next", "#action-desc").then(() => {
         $(".ally-card").removeClass("current-target");
@@ -277,10 +284,10 @@ const b = {
   },
   //create and display a log entry of current action
   createLog() {
-    let targetName, className;
+    let targetName = b.curAction.target.name;
+    let className;
 
     if(b.curPhase == ENEMY) {
-      targetName = b.curAction.target.name;
       className = "enemy-desc";
     }
     else if(b.curPhase == ALLY) {
@@ -289,27 +296,29 @@ const b = {
     let actDesc = `<div class="${className}">${b.curAction.actor.name} ${b.curAction.desc}!`;
 
     if(b.curAction.type == "attack") {
-      targetName = targetName || b.enemies[b.curAction.target].name;
       actDesc += `<br/>${targetName} takes ${b.curAction.finalPow} damage.`;
+    }
+    else if(b.curAction.type == "heal") {
+      actDesc += `<br/>${targetName} regains ${b.curAction.finalPow} HP.`;
     }
     actDesc += "</div>";
 
     b.log.push(actDesc);
     $(actDesc).insertAfter("#battle-log .heading#turn-" + b.turnNum);
   },
-  updateHP(type, p, card) {
-    if(type == "player") {
-      card = "#player-info .current-hp";
-    }
-    else if(type == "ally") {
-      card += " .current-hp";
+  updateHP(type, target, i) {
+    let card;
+    if(type == "ally") {
+      card = "#ally-info #";
+      if(i < 0) card += "player-info"
+      else card += i;
     }
     else if(type == "enemy") {
-      card = "#enemy-info #" + b.curAction.target;
+      card = "#enemy-info #" + i;
     }
 
-    $(card + " .bar").css("width", c.getHealthPer(p) + "%");
-    $(card + " span:last-child").html(p.curHp + '/' + p.maxHp);
+    $(card + " .current-hp .bar").css("width", c.getHealthPer(target) + "%");
+    $(card + " .current-hp span:last-child").html(target.curHp + '/' + target.maxHp);
   },
   //update ally's sp indicators
   updateSP(i, a) {
@@ -329,7 +338,7 @@ const b = {
     popup(`${b.enemies[i].name} is defeated!`, "OK", "#action-desc").then(() => b.endAllyAction());
 
     //remove enemy and update view
-    b.enemies.splice(b.curAction.target, 1); 
+    b.enemies.splice(i, 1); 
     Story.renderPassageToSelector("Battle-Enemies", "#enemy-info");
   },
   playerDeath() {
@@ -370,8 +379,7 @@ const b = {
       b.setupSelection("enemy");
     }
     else if(b.curAction.type === "heal") {
-      b.setupAllySel();
-      b.showActionConf();
+      b.setupSelection("ally");
     }
   },
   //specific item selected
@@ -387,6 +395,7 @@ const b = {
   clearSelection() {
     $(".action-opt").removeClass("selected");
     $(".enemy-card").removeClass("current-target");
+    $(".ally-card").removeClass("current-support");
   },
   //populate & show option list
   showOptionList(list) {
@@ -425,14 +434,9 @@ const b = {
 
   //show desc of action and confirm button
   showActionConf() {
-    let conf;
-    if(b.curAction.type == "attack") {
-      conf = `Use ${b.curAction.item} on ${b.enemies[b.curAction.target].name}?`;
-    }
-    else if(b.curAction.type == "heal") {
-      conf = `Use ${b.curAction.item} to heal ${b.curAction.finalPow} HP?`
-    }
-    else if(b.curAction.type == "defend") {
+    let conf = `Use ${b.curAction.item} on ${b.curAction.target.name}?`;
+
+    if(b.curAction.type == "defend") {
       conf = "Bolster your defence for the next turn?"
     }
     $("#action-desc p").html(conf);
@@ -464,16 +468,16 @@ const b = {
       b.curAction.desc = `uses ${b.curAction.item}`;
     }
     if(abil.type === "heal") {
-      b.curAction.target = b.curAction.actor; //for now
       b.curAction.finalPow = b.curAction.basePow;
-      b.curAction.desc = `uses ${b.curAction.item} to heal ${b.curAction.finalPow} HP`;
+      b.curAction.desc = `uses ${b.curAction.item}`;
     }
   },
   //create defence action
   defAction() {
     b.curAction.type = "defend";
     b.curAction.desc = "prepares defence";
-    b.curAction.target = b.curAction.actor;
+    b.curAction.target = b.curAction.actor; //allies too?
+    b.curAction.targetID = -1; 
     b.curAction.sp = null;
   },
   //item action selected
@@ -481,32 +485,30 @@ const b = {
     const item = itemList[i];
     b.curAction.type = item.efct;
     b.curAction.target = b.curAction.actor; //for now
+    b.curAction.targetID = -1; 
     b.curAction.usedItem = i;
     b.curAction.item = item.name;
     b.curAction.basePow = b.curAction.finalPow = item.pow;
     b.curAction.sp = null;
 
-    b.curAction.desc = `uses ${b.curAction.item} to `;
-    if(item.efct === "heal") {
-      b.curAction.desc += `heal ${b.curAction.finalPow} HP`;
-    }
-    else if(item.efct === "sp regain") {
-      b.curAction.desc += `regain ${b.curAction.finalPow} SP`;
+    b.curAction.desc = `uses ${b.curAction.item}`;
+    if(item.efct === "sp regain") {
+      b.curAction.desc += `to regain ${b.curAction.finalPow} SP`;
     }
   },
 
   //set ally's action's target
   setTarget(type, i) {
-    $("#" + type + "-info #" + i).addClass("current-target");
+    b.curAction.targetID = i; 
 
-    //set up prelim action info 
     if(type == "enemy") {
-      b.curAction.target = i;
-      b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow);    
+      b.curAction.target = b.enemies[i];
+      b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow); 
+      $("#" + type + "-info #" + i).addClass("current-target");   
     }
     else if(type == "ally") {
-      b.curAction.target = s.allies[s.party[i]];
+      b.curAction.target = s.allies[i];
+      $("#" + type + "-info #" + i).addClass("current-support");
     }
-
   }
 }

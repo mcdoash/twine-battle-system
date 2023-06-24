@@ -64,6 +64,9 @@ $bar-height: 15px;
 .current-target {
   @include blink(target, #e45151);
 }
+.current-support {
+  @include blink(support, #70b5ff);
+}
 
 
 #ally-info {

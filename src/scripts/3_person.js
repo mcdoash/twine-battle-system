@@ -91,8 +91,6 @@ const p = {
   action(psn) {
     if(p.getSpPer(psn) > 30) {
       const abil = p.randAbil(psn);
-      console.log(p.getSpPer(psn));
-      console.log(abil);
       if(abil != "none") {
         return {type: "ability", abil: abil};
       }

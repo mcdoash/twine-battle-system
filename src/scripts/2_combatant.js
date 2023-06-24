@@ -31,8 +31,8 @@ function validStats(s) {
 let c = {
   getHealthPer(c) { return 100 * (c.curHp/c.maxHp); },
 
-  calcDamage(c, baseDmg) {
-    let dmg = baseDmg - (c.def * c.buff[DEF].pow); //for now
+  calcDamage(com, baseDmg) {
+    let dmg = baseDmg - (com.def * com.buff[DEF].pow); //for now
     if(dmg < 0) dmg = 0;
     return dmg;
   },
