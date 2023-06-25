@@ -311,6 +311,9 @@ const b = {
     else if(b.curAction.type == "heal") {
       actDesc += `<br/>${targetName} regains ${b.curAction.finalPow} HP.`;
     }
+    else if(b.curAction.type === "sp regain") {
+      actDesc += `${targetName} regains ${b.curAction.finalPow} SP.`;
+    }
     actDesc += "</div>";
 
     b.log.push(actDesc);
@@ -404,7 +407,7 @@ const b = {
   setItem(opt, i) {
     $(opt).addClass("selected");
     b.itemAction(i);
-    b.showActionConf();
+    b.setupSelection("ally");
   },
 
 
@@ -502,17 +505,12 @@ const b = {
   itemAction(i) {
     const item = itemList[i];
     b.curAction.type = item.efct;
-    b.curAction.target = b.curAction.actor; //for now
-    b.curAction.targetID = -1; 
     b.curAction.usedItem = i;
     b.curAction.item = item.name;
     b.curAction.basePow = b.curAction.finalPow = item.pow;
     b.curAction.sp = null;
 
     b.curAction.desc = `uses ${b.curAction.item}`;
-    if(item.efct === "sp regain") {
-      b.curAction.desc += `to regain ${b.curAction.finalPow} SP`;
-    }
   },
 
   //set ally's action's target
