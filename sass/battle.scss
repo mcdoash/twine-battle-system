@@ -12,6 +12,34 @@
 
   &.pause { pointer-events: none; }
 } 
+
+$banner-width: 500px;
+#banner {
+  width: $banner-width;
+  padding: 15px 0;
+  position: absolute;
+  top: 25vh;
+  right: -$banner-width;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  background-color: #459cff;
+
+  &.move {  
+    display: flex;
+    animation: moveAcross 5s ease-in-out;
+  }
+}
+
+@keyframes moveAcross {
+  0% { right: -$banner-width; }
+  30% { right: calc(50vw - ($banner-width/2)); }
+  70% { right: calc(50vw - ($banner-width/2)); }
+  100% { right: 100vw; } 
+}
+
 .battle-section {
   padding: 2% 3%;
 }

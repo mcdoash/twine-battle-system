@@ -9,6 +9,8 @@
     <button id="open-log" onclick="b.toggleLog()">Log &#65308;</button>
   </header>
 
+<div id="banner"><span></span></div>
+
   <div id="ally-info" class="battle-section">
     <%- Story.include("Battle-Ally") %>
   </div>

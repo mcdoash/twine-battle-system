@@ -125,6 +125,38 @@ button:hover {
   pointer-events: none;
 }
 
+#banner {
+  width: 500px;
+  padding: 15px 0;
+  position: absolute;
+  top: 25vh;
+  right: -500px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  background-color: #459cff;
+}
+#banner.move {
+  display: flex;
+  animation: moveAcross 5s ease-in-out;
+}
+
+@keyframes moveAcross {
+  0% {
+    right: -500px;
+  }
+  30% {
+    right: calc(50vw - 250px);
+  }
+  70% {
+    right: calc(50vw - 250px);
+  }
+  100% {
+    right: 100vw;
+  }
+}
 .battle-section {
   padding: 2% 3%;
 }

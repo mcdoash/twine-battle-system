@@ -95,6 +95,8 @@ const b = {
     b.startUserAction();
   },
   startUserAction() {
+    b.showBanner("Ally Phase");
+
     //update SP
     p.regainSP(s.mc);
     b.updateSP(-1, s.mc);
@@ -217,7 +219,8 @@ const b = {
     b.curPhase = ENEMY;
     $("header h2").html("Enemy Phase");
     b.actionNum = 0;
-    b.enemyAction(b.actionNum); //first enemy
+
+    b.showBanner("Enemy Phase").then(() => b.enemyAction(b.actionNum));
   },
   enemyAction(i) {
     //update action headers
@@ -252,6 +255,7 @@ const b = {
 
 
     //show action description
+    $("#action-desc").show();
     popup(`${b.enemies[i].name} ${b.curAction.desc} on ${target.name}!`, "Next", "#action-desc").then(() => {
       //update player health 
       c.takeDamage(target, b.curAction.finalPow);
@@ -318,6 +322,21 @@ const b = {
 
     b.log.push(actDesc);
     $(actDesc).insertAfter("#battle-log .heading#turn-" + b.turnNum);
+  },
+  showBanner(text) {
+    $("#battle").addClass("pause");
+    $("#action-desc").hide();
+
+    $("#banner span").text(text);
+    $("#banner").addClass("move");
+
+    return new Promise(resolve => {
+      setTimeout(() => {
+        $("#banner").removeClass("move");
+        $("#battle").removeClass("pause");
+        resolve();
+      }, 5000);
+    });
   },
   updateHP(type, target, i) {
     let card;
