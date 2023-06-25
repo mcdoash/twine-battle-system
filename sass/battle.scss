@@ -73,13 +73,23 @@ $bar-height: 15px;
   @include flex;
   width: 30%;
   height: 100%;
+  padding: 1%;
+  margin: 1%;
   flex-direction: row;
+
+  &.target {
+    background-color: rgba($color: #459cff, $alpha: 0.25);
+    .ally-card { 
+      cursor: pointer; 
+      &:hover { @include blink(support, #70b5ff); }
+    }
+  }
 
   .ally-card {
     width: 100%;
     min-height: 100px;
-    margin-bottom: 5%;
     padding: 5% 7%;
+    &:not(:last-child) { margin-bottom: 5%; }
   }
 
   #player-info {
@@ -274,10 +284,19 @@ $menu-height: 9.1rem;
   @include flex;
   width: 100%;
   height: 30%;
-  padding-bottom: 1%;
+  padding: 1%;
+  margin: 2%;
   align-items: center;
   justify-content: space-evenly;
   z-index: 97;
+
+  &.target {
+    background-image: linear-gradient(rgba($color: #459cff, $alpha: 0), rgba($color: #459cff, $alpha: 0), rgba($color: #459cff, $alpha: 0.25), rgba($color: #459cff, $alpha: 0.5));
+    .enemy-card { 
+      cursor: pointer; 
+      &:hover { @include blink(target, #e45151); }
+    }
+  }
 
   #enemy-desc {
     width: 35%;
@@ -293,7 +312,6 @@ $menu-height: 9.1rem;
     cursor: pointer;
 
     &:not(:last-child) { margin-right: 2%; }
-    &:hover, &.selected { background-color: #7c7a7a; }
 
     .card-info {
       width: 90%;

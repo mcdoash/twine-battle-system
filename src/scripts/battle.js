@@ -430,10 +430,13 @@ const b = {
   cancelAction() {
     $("#action-desc").hide();
     b.clearSelection();
+    $("#ally-info").removeClass("target");
+    $("#enemy-info").removeClass("target");
     $("#battle").removeClass("pause");
   },
 
   setupSelection(type) {
+    $("#" + type + "-info").addClass("target");
     $("." + type + "-card").on("click", function(e) {
       b.setTarget(type, $(this).attr("id"));
       b.showActionConf();
@@ -521,10 +524,12 @@ const b = {
       b.curAction.target = b.enemies[i];
       b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow); 
       $("#" + type + "-info #" + i).addClass("current-target");   
+      $("#" + type + "-info").removeClass("target");
     }
     else if(type == "ally") {
       b.curAction.target = s.allies[i];
-      $("#" + type + "-info #" + i).addClass("current-support");
+      $("#" + type + "-info #" + i).addClass("current-support"); 
+      $("#" + type + "-info").removeClass("target");
     }
   }
 }
