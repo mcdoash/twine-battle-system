@@ -3,10 +3,11 @@ class Enemy extends Combatant {
   sprite = ""; //implement later
   attacks = [];
 
-  constructor(n, t, hp, d, atk, a) {
+  constructor(n, t, s, hp, d, atk, a) {
     super(n, hp, d, atk);
     this.type = t;
     this.attacks = a;
+    this.sprite = s;
   }
 }
 

@@ -11,6 +11,6 @@
 ::  Battle-ActionConfirm
 <div id="action-confirm"><div id="action-desc" class="battle-menu"><p><!--Populated when action occurs--></p><button id="confirm-btn"></button></div></div>
 ::  Battle-Enemies
-<!--Enemy info cards--><%b.enemies.forEach((e, i) => {print(`<div id="${i}" class="enemy-card"><div class="card-info"><span class="enemy-name">${e.name}</span><div class="enemy-sprite"></div><div class="stats-sec current-hp "><span>HP</span><div class="stat-bar"><div class="bar" style="width: ${c.getHealthPer(e)}%;"></div></div><span>${e.curHp}/${e.maxHp}</span></div></div></div>`)});%>
+<!--Enemy info cards--><%b.enemies.forEach((e, i) => {print(`<div id="${i}" class="enemy-card"><div class="enemy-sprite"><img src="${e.sprite.path}" alt="${e.sprite.alt}"/></div><div class="card-info"><span class="enemy-name">${e.name}</span><div class="stats-sec current-hp "><span>HP</span><div class="stat-bar"><div class="bar" style="width: ${c.getHealthPer(e)}%;"></div></div><span>${e.curHp}/${e.maxHp}</span></div></div></div>`)});%>
 ::  Game Over
 <!--Player death screen-->You died! Game over.

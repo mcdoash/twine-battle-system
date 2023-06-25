@@ -5,6 +5,7 @@
   @include flex;
   width: 100vw;
   min-height: 100vh;
+  padding: 0 5% 3% 2%;
   position: relative;
   background-image: url("imgs/bgs/test-bg.png");
   background-repeat: no-repeat;
@@ -20,6 +21,7 @@ $banner-width: 500px;
   position: absolute;
   top: 25vh;
   right: -$banner-width;
+  z-index: 100;
   display: none;
   justify-content: center;
   align-items: center;
@@ -40,10 +42,6 @@ $banner-width: 500px;
   100% { right: 100vw; } 
 }
 
-.battle-section {
-  padding: 2% 3%;
-}
-
 //stat bar styling
 $bar-height: 15px;
 .stats-sec {
@@ -62,6 +60,7 @@ $bar-height: 15px;
     margin: 0 4%;
     flex-grow: 1;
     background-color: #525151;
+    box-shadow: 1px 1px 2px #3f3f3f;
 
     .bar {
       height: 100%;
@@ -85,12 +84,33 @@ $bar-height: 15px;
     }
   }
 }
+@mixin glowBG($glow-color) {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: radial-gradient(circle closest-side, rgba($color: $glow-color, $alpha: 1), rgba($color: $glow-color, $alpha: 0.6), rgba($color: $glow-color, $alpha: 0));
+  animation: glow 1.5s ease-in-out infinite;
+}
+@keyframes glow {
+  0% { background-size: 70% 70%; }
+  50% { background-size: 100% 100%; }
+  100% { background-size: 70% 70%; }
+}
 
 .current-action {
-  @include blink(action, #ffffff);
+  &.ally-card { 
+    @include blink(action, #ffffff); 
+  }
+  &.enemy-card .enemy-sprite {
+    @include glowBG(#ffffff);
+  }
 }
 .current-target {
-  @include blink(target, #e45151);
+  &.ally-card { 
+    @include blink(target, #c2665c); 
+  }
+  &.enemy-card .enemy-sprite {
+    @include glowBG(#c2665c);
+  }
 }
 .current-support {
   @include blink(support, #70b5ff);
@@ -100,9 +120,7 @@ $bar-height: 15px;
 #ally-info {
   @include flex;
   width: 30%;
-  height: 100%;
-  padding: 1%;
-  margin: 1%;
+  margin-right: 5%;
   flex-direction: row;
 
   &.target {
@@ -150,14 +168,15 @@ $bar-height: 15px;
 
 
 #right-section {
-  height: 100%;
+  max-width: 65%;
+  position: relative;
   flex-grow: 1;
 }
 
 $menu-height: 9.1rem;
 #action-info {
+  width: 100%;
   margin-top: 3%;
-  position: relative;
 
   .action-sections {
     @include flex;
@@ -311,53 +330,49 @@ $menu-height: 9.1rem;
 #enemy-info {
   @include flex;
   width: 100%;
-  height: 30%;
-  padding: 1%;
-  margin: 2%;
+  margin-bottom: 10%;
+  overflow: visible;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-between;
   z-index: 97;
 
   &.target {
-    background-image: linear-gradient(rgba($color: #459cff, $alpha: 0), rgba($color: #459cff, $alpha: 0), rgba($color: #459cff, $alpha: 0.25), rgba($color: #459cff, $alpha: 0.5));
+    background-image: radial-gradient(ellipse farthest-side, rgba($color: #459cff, $alpha: 0.5), rgba($color: #459cff, $alpha: 0.25), rgba($color: #459cff, $alpha: 0), rgba($color: #459cff, $alpha: 0));
     .enemy-card { 
       cursor: pointer; 
-      &:hover { @include blink(target, #e45151); }
+      &:hover .enemy-sprite { @include glowBG(#c2665c); }
     }
   }
 
-  #enemy-desc {
-    width: 35%;
-    #enemy-title { 
-      font-size: 1.25rem;
-      font-weight: bold;
-      font-variant-caps: all-small-caps;
-    }
-  }
   .enemy-card {
-    width: 20%;
-    max-width: 230px;
-    &:not(:last-child) { margin-right: 2%; }
+    $card-width: 200px;
+    width: $card-width;
+    position: relative;
 
     .card-info {
-      width: 90%;
-      height: 90%;
-      margin: 0 auto;
-      padding: 5% 0;
-    }
-    .enemy-name {
       width: 100%;
-      padding: 1% 5%;
-      display: block;
-      text-align: center;
-      background-color: #969595;
+      position: absolute;
+      bottom: -10%;
+      z-index: 1;
+      background-color: #636262;
+
+      .enemy-name {
+        width: 100%;
+        display: block;
+        font-size: 1rem;
+        text-align: center;
+        background-color: #8f8f8f;
+      }
+      .stats-sec { padding: 3% 5%; }
     }
     .enemy-sprite {
-      min-width: 150px;
-      min-height: 150px;
-      margin: 6% 0 2%;
-      padding: 2%;
-      background-color: #434343;
+      width: 100%;
+      height: $card-width;
+      @include flex;
+      justify-content: center;
+      align-items: center;
+
+      img { width: 75%; }
     }
   }
 }

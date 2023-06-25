@@ -199,9 +199,11 @@ for(const item in s.inventory) {
 b.enemies.forEach((e, i) => {
   print(`
     <div id="${i}" class="enemy-card">
+      <div class="enemy-sprite">
+        <img src="${e.sprite.path}" alt="${e.sprite.alt}"/>
+      </div>
       <div class="card-info">
         <span class="enemy-name">${e.name}</span>
-        <div class="enemy-sprite"></div>
         <div class="stats-sec current-hp ">
           <span>HP</span>
           <div class="stat-bar">

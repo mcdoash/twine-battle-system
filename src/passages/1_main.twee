@@ -19,6 +19,6 @@ Battle System
 ::  Player Buffs
 <%if(s.mc.buff[DEF].cool > 0)print("<span>Defence up!</span>");%>
 ::  Battle Test
-<%const testEnemy1 = new Enemy("Small Slime","Slime",15, /*hp*/1, /*def*/2, /*atk*/[e.enemyAtks.quickHit]);const testEnemy2 = new Enemy("Medium Slime","Slime",25, /*hp*/1, /*def*/3, /*atk*/[e.enemyAtks.quickHit]);const testEnemy3 = new Enemy("Large Slime","Slime",40, /*hp*/2, /*def*/4, /*atk*/[e.enemyAtks.quickHit, e.enemyAtks.regHit]);b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]);%>
+<%const testEnemy1 = new Enemy("Small Slime","Slime",{path: "imgs/enemies/test-slime1.png",alt: "A blue blob"},15, /*hp*/1, /*def*/2, /*atk*/[e.enemyAtks.quickHit]);const testEnemy2 = new Enemy("Medium Slime","Slime",{path: "imgs/enemies/test-slime2.png",alt: "A blue blob"},25, /*hp*/1, /*def*/3, /*atk*/[e.enemyAtks.quickHit]);const testEnemy3 = new Enemy("Large Slime","Slime",{path: "imgs/enemies/test-slime1.png",alt: "A blue blob"},40, /*hp*/2, /*def*/4, /*atk*/[e.enemyAtks.quickHit, e.enemyAtks.regHit]);b.createBattle("Test End", [testEnemy1, testEnemy2, testEnemy3]);%>
 ::  Test End
 The battle is over! You won!

@@ -26,6 +26,7 @@ header {
   padding: 0 30px;
   font-size: 1rem;
 }
+
 header h1, header h2, header h3 {
   height: 60px;
   margin: 0;
@@ -52,6 +53,7 @@ tw-passage {
 form .form-inp {
   margin-bottom: 20px;
 }
+
 form .form-inp * {
   display: inline-block;
 }
@@ -65,6 +67,7 @@ button {
   background-color: #969595;
   border: 2px solid #4f4e4e;
 }
+
 button:hover {
   background-color: #676565;
 }
@@ -79,6 +82,7 @@ button:hover {
   display: none;
   background-color: rgba(0, 0, 0, 0.7);
 }
+
 .dimmer.light {
   background-color: rgba(0, 0, 0, 0.3);
 }
@@ -94,12 +98,15 @@ button:hover {
   background-color: #676565;
   border: 2px solid #3f3f3f;
 }
+
 .popup p {
   padding: 15% 0;
 }
+
 .popup#modal-msg p {
   padding: 10% 0 20% 0;
 }
+
 .popup button {
   position: absolute;
   bottom: 0;
