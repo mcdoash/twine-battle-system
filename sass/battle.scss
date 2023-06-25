@@ -337,8 +337,6 @@ $menu-height: 9.1rem;
   .enemy-card {
     width: 20%;
     max-width: 230px;
-    cursor: pointer;
-
     &:not(:last-child) { margin-right: 2%; }
 
     .card-info {

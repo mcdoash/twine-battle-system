@@ -519,7 +519,6 @@ button:hover {
 #enemy-info .enemy-card {
   width: 20%;
   max-width: 230px;
-  cursor: pointer;
 }
 #enemy-info .enemy-card:not(:last-child) {
   margin-right: 2%;

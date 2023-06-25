@@ -95,8 +95,6 @@ const b = {
     b.startUserAction();
   },
   startUserAction() {
-    b.showBanner("Ally Phase");
-
     //update SP
     p.regainSP(s.mc);
     b.updateSP(-1, s.mc);
@@ -115,10 +113,13 @@ const b = {
       b.updateBuffs(a, s.allies[a]);
     });
 
-    //show player action menus
-    Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
+    $("header h3, #action-title").html("Your Action");
     $("#player-info").addClass("current-action");
-    
+
+    b.showBanner("Ally Phase").then(() => {
+      Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
+    });
+
     b.curAction = new b.Action(s.mc);
   },
   endUserAction() {
@@ -183,6 +184,7 @@ const b = {
     $(".ally-card").removeClass("current-support");
     $(".enemy-card").removeClass("current-target");
     $("#ally-info #" + s.party[i]).addClass("current-action");
+    $("header h3, #action-title").html(ally.name + "'s Action");
 
     //create attack
     const allyAction = p.action(ally);
@@ -217,13 +219,14 @@ const b = {
     $(".enemy-card").removeClass("current-target");
 
     b.curPhase = ENEMY;
-    $("header h2").html("Enemy Phase");
+    $("header h2").html("Enemy Phase");$("header h3, #action-title").html("");
     b.actionNum = 0;
 
     b.showBanner("Enemy Phase").then(() => b.enemyAction(b.actionNum));
   },
   enemyAction(i) {
     //update action headers
+    $("header h3, #action-title").html(b.enemies[i].name + "'s Action");
     $("#enemy-info #" + i).addClass("current-action");
     
     //create attack
