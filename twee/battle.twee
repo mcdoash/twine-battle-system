@@ -12,16 +12,16 @@
 
 <div id="banner"><span></span></div>
 
-  <div id="ally-info" class="battle-section">
+  <div id="ally-info" >
     <%- Story.include("Battle-Ally") %>
   </div>
 
   <div id="right-section">
-    <div id="enemy-info" class="battle-section">
+    <div id="enemy-info">
       <%- Story.include("Battle-Enemies") %>
     </div>
 
-    <div id="action-info" class="battle-section">
+    <div id="action-info">
       <div id="menus"></div>
 
       <!--Popup for target selection-->
@@ -111,25 +111,23 @@ b.updateBuffs(i, s.allies[i]);
 :: Battle-PlayerAction
 <!--Player action menus-->
 <div id="player-action">
-  <div class="action-sections">
-    <div id="action-menu" class="battle-menu">
-      <div class="action-opt action-opt-title">Actions</div>
-      <div class="action action-opt" onclick="b.selectAction(this)">Attack</div>
-      <div class="action action-opt" onclick="b.selectAction(this)">Ability</div>
-      <div class="action action-opt" onclick="b.selectAction(this)">Item</div>
-      <div class="action action-opt" onclick="b.selectAction(this)">Defend</div>
-    </div>
+  <div id="action-menu" class="battle-menu">
+    <div class="action-opt action-opt-title">Actions</div>
+    <div class="action action-opt" onclick="b.selectAction(this)">Attack</div>
+    <div class="action action-opt" onclick="b.selectAction(this)">Ability</div>
+    <div class="action action-opt" onclick="b.selectAction(this)">Item</div>
+    <div class="action action-opt" onclick="b.selectAction(this)">Defend</div>
+  </div>
 
-    <div id="option-list" class="battle-menu">
-      <!--Populated based on action choosen-->
-    </div>
-      
-    <div id="action-desc" class="battle-menu">
-      <p><!--Populated when action is selected--></p>
-      <div id="conf-btns">
-        <button id="next-action" onclick="b.endUserAction()">Yes</button>
-        <button id="cancel-action" onclick="b.cancelAction()">No</button>
-      </div>
+  <div id="option-list" class="battle-menu">
+    <!--Populated based on action choosen-->
+  </div>
+    
+  <div id="action-desc" class="battle-menu">
+    <p><!--Populated when action is selected--></p>
+    <div id="conf-btns">
+      <button id="next-action" onclick="b.endUserAction()">Yes</button>
+      <button id="cancel-action" onclick="b.cancelAction()">No</button>
     </div>
   </div>
 </div>

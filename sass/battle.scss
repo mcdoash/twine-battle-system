@@ -5,7 +5,7 @@
   @include flex;
   width: 100vw;
   min-height: 100vh;
-  padding: 0 5% 3% 2%;
+  padding: 0 1% 3%;
   position: relative;
   background-image: url("imgs/bgs/test-bg.png");
   background-repeat: no-repeat;
@@ -116,11 +116,13 @@ $bar-height: 15px;
   @include blink(support, #70b5ff);
 }
 
-
+$bottom-pad: 5px;
 #ally-info {
   @include flex;
   width: 30%;
-  margin-right: 5%;
+  padding: 2%;
+  padding-bottom: $bottom-pad;
+  margin-right: 3%;
   flex-direction: row;
 
   &.target {
@@ -171,17 +173,21 @@ $bar-height: 15px;
   max-width: 65%;
   position: relative;
   flex-grow: 1;
+  @include flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
-$menu-height: 9.1rem;
+$menu-height: 300px;
 #action-info {
   width: 100%;
+  height: $menu-height;
+  max-height: 50%;
   margin-top: 3%;
+  padding: 2%;
+  position: relative;
+  background-color: #3f3f3f;
 
-  .action-sections {
-    @include flex;
-    align-items: flex-start;
-  }
   #action-title { 
     font-size: 1.5rem;
     font-weight: bold;
@@ -204,7 +210,6 @@ $menu-height: 9.1rem;
 
   .battle-menu {
     overflow-y: scroll;
-    margin: 10px 0;
     background-color: #969595;
 
     .action-opt {
@@ -253,8 +258,13 @@ $menu-height: 9.1rem;
 
 
 //menu's shown on player action only
+#menus { height: 100%; }
 #player-action {
-  #action-menu {
+  height: 100%;
+  @include flex;
+  align-items: flex-start;
+
+  #action-menu { //action type select
     width: 20%;
     margin-right: 2%;
 
@@ -264,11 +274,13 @@ $menu-height: 9.1rem;
     }
   }
 
-  #option-list {
-    width: 100%;
-    max-width: 500px;
-    max-height: $menu-height;
+  #option-list { //action option select
+    width: 70%;
+    height: calc($menu-height - 5%);
     display: none;
+    flex-grow: 1;
+    flex-shrink: 1;
+    align-self: stretch;
     background-color: #969595;
 
     .action-opt { 
@@ -306,12 +318,13 @@ $menu-height: 9.1rem;
 }   
 
 
+//target select popup
 #target-popup {
   width: 9rem;
   display: none;
   position: absolute;
-  left: 20%;
-  top: 20%;
+  left: 50%;
+  top: 0%;
 
   p { 
     padding: 10% 5%;
@@ -320,13 +333,15 @@ $menu-height: 9.1rem;
    button { bottom: -0.5rem; }
 }
 
-
+//confirm popup not in player action
 #action-confirm #action-desc {
     left: 30%!important;
     top: 60%!important;
     button { margin-top: 1rem; }
 }
 
+
+/* ENEMY SECTION */
 #enemy-info {
   @include flex;
   width: 100%;

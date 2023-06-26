@@ -116,7 +116,7 @@ button:hover {
   overflow: hidden;
   width: 100vw;
   min-height: 100vh;
-  padding: 0 5% 3% 2%;
+  padding: 0 1% 3%;
   position: relative;
   background-image: url("imgs/bgs/test-bg.png");
   background-repeat: no-repeat;
@@ -264,7 +264,9 @@ button:hover {
   flex-wrap: wrap;
   overflow: hidden;
   width: 30%;
-  margin-right: 5%;
+  padding: 2%;
+  padding-bottom: 5px;
+  margin-right: 3%;
   flex-direction: row;
 }
 #ally-info.target {
@@ -329,20 +331,24 @@ button:hover {
   max-width: 65%;
   position: relative;
   flex-grow: 1;
-}
-
-#action-info {
-  width: 100%;
-  margin-top: 3%;
-}
-#action-info .action-sections {
   display: -webkit-box;
   display: -ms-flexbox;
   display: -webkit-flex;
   display: flex;
   flex-wrap: wrap;
   overflow: hidden;
-  align-items: flex-start;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+#action-info {
+  width: 100%;
+  height: 300px;
+  max-height: 50%;
+  margin-top: 3%;
+  padding: 2%;
+  position: relative;
+  background-color: #3f3f3f;
 }
 #action-info #action-title {
   font-size: 1.5rem;
@@ -364,7 +370,6 @@ button:hover {
 }
 #action-info .battle-menu {
   overflow-y: scroll;
-  margin: 10px 0;
   background-color: #969595;
 }
 #action-info .battle-menu .action-opt.action-opt-title {
@@ -415,6 +420,20 @@ button:hover {
   width: 40%;
 }
 
+#menus {
+  height: 100%;
+}
+
+#player-action {
+  height: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  align-items: flex-start;
+}
 #player-action #action-menu {
   width: 20%;
   margin-right: 2%;
@@ -426,10 +445,12 @@ button:hover {
   background-color: #818080;
 }
 #player-action #option-list {
-  width: 100%;
-  max-width: 500px;
-  max-height: 9.1rem;
+  width: 70%;
+  height: calc(300px - 5%);
   display: none;
+  flex-grow: 1;
+  flex-shrink: 1;
+  align-self: stretch;
   background-color: #969595;
 }
 #player-action #option-list .action-opt {
@@ -475,8 +496,8 @@ button:hover {
   width: 9rem;
   display: none;
   position: absolute;
-  left: 20%;
-  top: 20%;
+  left: 50%;
+  top: 0%;
 }
 #target-popup p {
   padding: 10% 5%;
@@ -494,6 +515,7 @@ button:hover {
   margin-top: 1rem;
 }
 
+/* ENEMY SECTION */
 #enemy-info {
   display: -webkit-box;
   display: -ms-flexbox;
