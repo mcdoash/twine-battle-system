@@ -25,15 +25,15 @@ const b = {
 
     act() {
       if(this.type == "attack") {
-        this.quickDesc = `${this.target.name} took ${this.finalPow} damage!`;
+        this.quickDesc = `${this.target.name} takes ${this.finalPow} damage!`;
         return this.attack();
       }
       else if(this.type == "heal") {
-        this.quickDesc = `${this.target.name} regained ${this.finalPow} HP!`;
+        this.quickDesc = `${this.target.name} regains ${this.finalPow} HP!`;
         return this.heal();
       }
       else if(this.type == "sp regain") {
-        this.quickDesc = `${this.target.name} regained ${this.finalPow} SP!`;
+        this.quickDesc = `${this.target.name} regains ${this.finalPow} SP!`;
         return this.regainSP();
       }
       else if(this.type == "defend") {
@@ -115,16 +115,17 @@ const b = {
 
     $("header h3, #action-title").html("Your Action");
     $("#player-info").addClass("current-action");
+    $("#display action p").text();
 
     b.showBanner("Ally Phase").then(() => {
-      Story.renderPassageToSelector("Battle-PlayerAction", "#action-info #menus");
+      Story.renderPassageToSelector("Battle-PlayerAction", "#action-info");
     });
 
     b.curAction = new b.Action(s.mc);
   },
   endUserAction() {
     //clear confirmation state
-    Story.renderPassageToSelector("Battle-ActionConfirm", "#action-info #menus");
+    Story.renderPassageToSelector("Battle-ActionConfirm", "#action-info");
     $("#battle").removeClass("pause");
 
     b.allyAction(-1);
@@ -164,7 +165,7 @@ const b = {
       b.updateBuffs(b.curAction.targetID, b.curAction.target);
     }
 
-    popup(b.curAction.quickDesc, "OK", "#action-desc").then(() => {
+    b.displayAction(`${b.curAction.actor.name} ${b.curAction.desc}!\n${b.curAction.quickDesc}`).then(() => {
       b.createLog();
 
       if(result === "death") {
@@ -200,10 +201,8 @@ const b = {
     const target = Math.floor(Math.random() * b.enemies.length);
     b.setTarget("enemy", target);
 
-    popup(`${ally.name} ${b.curAction.desc}!`, "Next", "#action-desc").then(() => {
-      b.allyAction(i);
-      b.actionNum++;
-    });
+    b.allyAction(i);
+    b.actionNum++;
   },
   endAllyAction() {
     if(b.enemies.length == 0) {
@@ -217,9 +216,11 @@ const b = {
   startEnemyPhase() {
     $(".ally-card").removeClass("current-action");
     $(".enemy-card").removeClass("current-target");
+    $("#display-action p").text("");
 
     b.curPhase = ENEMY;
-    $("header h2").html("Enemy Phase");$("header h3, #action-title").html("");
+    $("header h2").html("Enemy Phase");
+    $("header h3, #action-title").html("");
     b.actionNum = 0;
 
     b.showBanner("Enemy Phase").then(() => b.enemyAction(b.actionNum));
@@ -256,18 +257,15 @@ const b = {
     b.curAction.basePow = atk.dmg;
     b.curAction.finalPow = c.calcDamage(target, b.curAction.basePow);
 
+    //update player health 
+    c.takeDamage(target, b.curAction.finalPow);
+    b.updateHP("ally", target, t);
 
     //show action description
     $("#action-desc").show();
-    popup(`${b.enemies[i].name} ${b.curAction.desc} on ${target.name}!`, "Next", "#action-desc").then(() => {
-      //update player health 
-      c.takeDamage(target, b.curAction.finalPow);
-      b.updateHP("ally", target, t);
-
-      popup(`${target.name} takes ${b.curAction.finalPow} damage!`, "Next", "#action-desc").then(() => {
-        $(".ally-card").removeClass("current-target");
-        b.endEnemyAction();
-      });
+    b.displayAction(`${b.enemies[i].name} ${b.curAction.desc} ${target.name}!\n${target.name} takes ${b.curAction.finalPow} damage!`).then(() => {
+      $(".ally-card").removeClass("current-target");
+      b.endEnemyAction();
     });
 
   },
@@ -290,6 +288,16 @@ const b = {
     Story.show(b.endPassage);
   },
 
+  displayAction(t) {
+    return new Promise((resolve) => {
+      typeText(t, "#display-action p").then(() => { 
+        $("#display-action #confirm-btn").show().on("click", function(e) {
+          resolve();
+          $(this).hide();
+        });
+      });
+    });
+  },
   toggleLog() {
     $("#battle-log").toggleClass("open");
     if($("#battle-log").hasClass("open")) {
@@ -378,7 +386,7 @@ const b = {
     b.log.push(log);
     $(log).insertAfter("#battle-log .heading#turn-" + b.turnNum);
 
-    popup(`${b.enemies[i].name} is defeated!`, "OK", "#action-desc").then(() => b.endAllyAction());
+    b.displayAction(`${b.enemies[i].name} is defeated!`).then(() => b.endAllyAction());
 
     //remove enemy and update view
     b.enemies.splice(i, 1); 
@@ -549,7 +557,13 @@ const b = {
       $("#" + type + "-info").removeClass("target");
     }
     else if(type == "ally") {
-      b.curAction.target = s.allies[i];
+      if(i === "player-info") {
+        b.curAction.targetID = -1; 
+        b.curAction.target = s.mc;
+      }
+      else {
+        b.curAction.target = s.allies[i];
+      }
       $("#" + type + "-info #" + i).addClass("current-support"); 
       $("#" + type + "-info").removeClass("target");
     }

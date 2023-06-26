@@ -21,15 +21,7 @@
       <%- Story.include("Battle-Enemies") %>
     </div>
 
-    <div id="action-info">
-      <div id="menus"></div>
-
-      <!--Popup for target selection-->
-      <div id="target-popup" class="popup">
-        <p>Select target</p>
-        <button>Cancel</button>
-      </div>
-    </div>
+    <div id="action-info"></div>
   </div>
 </div>
 
@@ -130,6 +122,12 @@ b.updateBuffs(i, s.allies[i]);
       <button id="cancel-action" onclick="b.cancelAction()">No</button>
     </div>
   </div>
+
+  <!--Popup for target selection-->
+  <div id="target-popup" class="popup">
+    <p>Select target</p>
+    <button>Cancel</button>
+  </div>
 </div>
 
 
@@ -182,11 +180,9 @@ for(const item in s.inventory) {
 
 
 :: Battle-ActionConfirm
-<div id="action-confirm">
-  <div id="action-desc" class="battle-menu">
-    <p><!--Populated when action occurs--></p>
-    <button id="confirm-btn"></button>
-  </div>
+<div id="display-action">
+  <p><!--Populated when action occurs--></p>
+  <button id="confirm-btn">&#65310;</button>
 </div>
 
 

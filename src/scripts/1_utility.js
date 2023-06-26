@@ -97,3 +97,30 @@ popup = function(msg, btn = "OK", modal = "#modal-bg") {
     $(modal + " p").text("");
   }
 }
+
+//Display text within an element with a typewriter effect
+function typeText(t, elem) {
+  return new Promise((resolve) => {
+    $(elem).text("").show();
+
+    let i = j = 0;
+    t = t.split("\n");
+    write();
+
+    function write() {
+      //type one line
+      if(i < t[j].length) {
+        $(elem).text($(elem).text() + t[j].charAt(i));
+        i++;
+        setTimeout(write, 25);
+      } //type newline and then next
+      else if(j < t.length - 1) {
+        i = 0;
+        j++;
+        $(elem).text($(elem).text() + "\n");
+        setTimeout(write, 500);
+      }
+      else resolve();
+    }
+  });
+}

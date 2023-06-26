@@ -15,7 +15,7 @@ const e = {
   // Enemy attacks
   enemyAtks: {
     quickHit: {
-      desc: "uses quick attack",
+      desc: "uses quick attack on",
       dmg: 1,
     },
     regHit: {
@@ -23,7 +23,7 @@ const e = {
       dmg: 2,
     },
     heavyHit: {
-      desc: "uses heavy hit",
+      desc: "uses heavy hit on",
       dmg: 3,
     }
   },

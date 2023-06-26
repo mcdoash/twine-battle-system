@@ -109,19 +109,19 @@ $bar-height: 15px;
     @include blink(target, #c2665c); 
   }
   &.enemy-card .enemy-sprite {
-    @include glowBG(#c2665c);
+    @include glowBG(#91261b);
   }
 }
 .current-support {
   @include blink(support, #70b5ff);
 }
 
-$bottom-pad: 5px;
+
+/* PARTY DISPLAY */
 #ally-info {
   @include flex;
   width: 30%;
   padding: 2%;
-  padding-bottom: $bottom-pad;
   margin-right: 3%;
   flex-direction: row;
 
@@ -169,6 +169,8 @@ $bottom-pad: 5px;
 }
 
 
+
+//includes enemies and action info
 #right-section {
   max-width: 65%;
   position: relative;
@@ -178,6 +180,7 @@ $bottom-pad: 5px;
   justify-content: space-between;
 }
 
+/* ACTION DESC/MENUS */
 $menu-height: 300px;
 #action-info {
   width: 100%;
@@ -233,26 +236,6 @@ $menu-height: 300px;
         .opt-cost { color: #f0b0b0; }
       }
     }
-
-    &#action-desc {
-      width: 30%;
-      padding: 2%;
-      position: absolute;
-      left: 15%;
-      top: -20%;
-      display: none;
-      pointer-events: all;
-      text-align: center;
-      background-color: #676565;
-      border: 2px solid #3f3f3f;
-
-      #conf-btns {
-        @include flex;
-        margin-top: 1rem;
-        justify-content: space-between;
-        button { width: 40%; }
-      }
-    }
   }
 }
 
@@ -276,11 +259,9 @@ $menu-height: 300px;
 
   #option-list { //action option select
     width: 70%;
-    height: calc($menu-height - 5%);
+    max-height: calc($menu-height - 5%);
     display: none;
     flex-grow: 1;
-    flex-shrink: 1;
-    align-self: stretch;
     background-color: #969595;
 
     .action-opt { 
@@ -315,6 +296,26 @@ $menu-height: 300px;
       }
     }
   }
+
+  #action-desc {
+    width: 30%;
+    padding: 2%;
+    position: absolute;
+    left: 35%;
+    top: -15%;
+    display: none;
+    pointer-events: all;
+    text-align: center;
+    background-color: #676565;
+    border: 2px solid #3f3f3f;
+
+    #conf-btns {
+      @include flex;
+      margin-top: 1rem;
+      justify-content: space-between;
+      button { width: 40%; }
+    }
+  }
 }   
 
 
@@ -333,11 +334,24 @@ $menu-height: 300px;
    button { bottom: -0.5rem; }
 }
 
-//confirm popup not in player action
-#action-confirm #action-desc {
-    left: 30%!important;
-    top: 60%!important;
-    button { margin-top: 1rem; }
+//actions discriptions
+#display-action {
+  width: 100%;
+  height: 100%;
+  padding: 1%;
+  line-height: 2rem;
+  white-space: pre-wrap;
+
+  button { 
+    padding: 1%;
+    position: absolute;
+    right: 2%;
+    top: 2%; 
+    display: none;
+    font-size: 2rem;
+    background-color: rgba($color: #000000, $alpha: 0);
+    border: 0px;
+  }
 }
 
 
@@ -399,6 +413,7 @@ $menu-height: 300px;
   position: fixed;
   top: 0;
   right: 0;
+  z-index: 98;
   overflow-x: hidden;
   font-size: 0.85rem;
   background-color: #2b2b2b;
@@ -429,7 +444,7 @@ button#open-log {
   position: absolute;
   top: -5px;
   right: 5px;
-  z-index: 90;
+  z-index: 99;
   font-size: 1.5rem;
   font-weight: bold;
   color: #ffffff;
