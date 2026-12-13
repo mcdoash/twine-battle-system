@@ -128,7 +128,7 @@ button:hover {
   min-height: 100vh;
   padding: 0 1% 3%;
   position: relative;
-  background-image: url("imgs/bgs/test-bg.png");
+  background-image: url("./imgs/bgs/test-bg.png");
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -969,7 +969,7 @@ const DEF = 0, ATK = 1; //etc
 
 class Combatant {
   name;
-  maxHp; 
+  maxHp;
   curHp;
   def;
   atk;
@@ -1353,7 +1353,7 @@ const b = {
     b.log.push(turnTitle);
 
     $("#battle-log").ready(() =>  $("#battle-log").prepend(turnTitle));
-    
+
 
     //for now: start turn -> ally phase -> enemy phase -> end turn
     b.curPhase = ALLY;
@@ -1372,11 +1372,11 @@ const b = {
     });
 
     //apply cooldowns
-    c.cooldown(s.mc); 
+    c.cooldown(s.mc);
     b.updateBuffs(-1, s.mc);
 
     s.party.forEach(a => {
-      c.cooldown(s.allies[a]); 
+      c.cooldown(s.allies[a]);
       b.updateBuffs(a, s.allies[a]);
     });
 
@@ -1496,7 +1496,7 @@ const b = {
     //update action headers
     $("header h3, #action-title").html(b.enemies[i].name + "'s Action");
     $("#enemy-info #" + i).addClass("current-action");
-    
+
     //create attack
     const atk = e.attack(b.enemies[i]);
     let t = Math.floor(Math.random() * s.party.length + 1);
@@ -1507,13 +1507,13 @@ const b = {
       target = s.mc;
       targetCard += "#player-info"
       t = -1;
-    } 
+    }
     else {
       targetCard += "#" + s.party[t];
       target = s.allies[s.party[t]];
       t = s.party[t];
     }
-    $(targetCard).addClass("current-target"); 
+    $(targetCard).addClass("current-target");
 
     //define action
     b.curAction = new b.Action(b.enemies[i]);
@@ -1524,7 +1524,7 @@ const b = {
     b.curAction.basePow = atk.dmg;
     b.curAction.finalPow = c.calcDamage(target, b.curAction.basePow);
 
-    //update player health 
+    //update player health
     c.takeDamage(target, b.curAction.finalPow);
     b.updateHP("ally", target, t);
 
@@ -1557,7 +1557,7 @@ const b = {
 
   displayAction(t) {
     return new Promise((resolve) => {
-      typeText(t, "#display-action p").then(() => { 
+      typeText(t, "#display-action p").then(() => {
         $("#display-action #confirm-btn").show().on("click", function(e) {
           resolve();
           $(this).hide();
@@ -1569,7 +1569,7 @@ const b = {
     $("#battle-log").toggleClass("open");
     if($("#battle-log").hasClass("open")) {
       $("#open-log").text("Close \u003E");
-    } 
+    }
     else {
       $("#open-log").text("Log \u003C");
     }
@@ -1656,7 +1656,7 @@ const b = {
     b.displayAction(`${b.enemies[i].name} is defeated!`).then(() => b.endAllyAction());
 
     //remove enemy and update view
-    b.enemies.splice(i, 1); 
+    b.enemies.splice(i, 1);
     Story.renderPassageToSelector("Battle-Enemies", "#enemy-info");
   },
   playerDeath() {
@@ -1692,7 +1692,7 @@ const b = {
   setAbil(a, i) {
     $(a).addClass("selected");
     b.abilAction(i);
-    
+
     if(b.curAction.type === "attack") {
       b.setupSelection("enemy");
     }
@@ -1737,7 +1737,7 @@ const b = {
     $("." + type + "-card").on("click", function(e) {
       b.setTarget(type, $(this).attr("id"));
       b.showActionConf();
-      b.endTargetSel();   
+      b.endTargetSel();
     });
 
     $("#target-popup").show();
@@ -1798,7 +1798,7 @@ const b = {
     b.curAction.type = "defend";
     b.curAction.desc = "prepares defence";
     b.curAction.target = b.curAction.actor; //allies too?
-    b.curAction.targetID = -1; 
+    b.curAction.targetID = -1;
     b.curAction.sp = null;
   },
   //item action selected
@@ -1815,23 +1815,23 @@ const b = {
 
   //set ally's action's target
   setTarget(type, i) {
-    b.curAction.targetID = i; 
+    b.curAction.targetID = i;
 
     if(type == "enemy") {
       b.curAction.target = b.enemies[i];
-      b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow); 
-      $("#" + type + "-info #" + i).addClass("current-target");   
+      b.curAction.finalPow = c.calcDamage(b.enemies[i], b.curAction.basePow);
+      $("#" + type + "-info #" + i).addClass("current-target");
       $("#" + type + "-info").removeClass("target");
     }
     else if(type == "ally") {
       if(i === "player-info") {
-        b.curAction.targetID = -1; 
+        b.curAction.targetID = -1;
         b.curAction.target = s.mc;
       }
       else {
         b.curAction.target = s.allies[i];
       }
-      $("#" + type + "-info #" + i).addClass("current-support"); 
+      $("#" + type + "-info #" + i).addClass("current-support");
       $("#" + type + "-info").removeClass("target");
     }
   }
@@ -1889,7 +1889,7 @@ function rmvPronoun(i) {
 function checkPresetMatch(i) {
   const rmPn = window.story.state.c.getPn(i);
   $(".pn-preset").map(function() {
-    if (this.name === rmPn) { 
+    if (this.name === rmPn) {
       //uncheck pn we're removing
       this.checked = false;
     }
@@ -1909,7 +1909,7 @@ function updatePnList() {
       list += `<li> ${pnList[i]} <button onclick='setup.rmvPronoun(${i})' type='button' aria-label='Remove pronoun set'>&times;</button></li>`;
     }
   }
-  
+
   $("#pronoun-list").html(list);
   renderToSelector("#sidebar", "Sidebar");
   renderToSelector("#pn-finished", "Check Pn Set");
@@ -1918,10 +1918,10 @@ function updatePnList() {
 //create a prnoun set
 function createPronouns(sub, obj, adj, pos, ref, plu) { //can probably streamline this
   return {
-    "they": sub, 
-    "them": obj, 
-    "their": adj, 
-    "theirs": pos, 
+    "they": sub,
+    "them": obj,
+    "their": adj,
+    "theirs": pos,
     "themself": ref,
     "plural": plu
   };
@@ -2460,7 +2460,7 @@ function eventTargetAgnosticAddListener(emitter, name, listener, flags) {
 /************************************************************************/
 /******/ 	// The module cache
 /******/ 	var __webpack_module_cache__ = {};
-/******/ 	
+/******/
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/ 		// Check if module is in cache
@@ -2474,14 +2474,14 @@ function eventTargetAgnosticAddListener(emitter, name, listener, flags) {
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
 /******/ 		};
-/******/ 	
+/******/
 /******/ 		// Execute the module function
 /******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
-/******/ 	
+/******/
 /******/ 		// Return the exports of the module
 /******/ 		return module.exports;
 /******/ 	}
-/******/ 	
+/******/
 /************************************************************************/
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	(() => {
@@ -2494,12 +2494,12 @@ function eventTargetAgnosticAddListener(emitter, name, listener, flags) {
 /******/ 			}
 /******/ 		};
 /******/ 	})();
-/******/ 	
+/******/
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
 /******/ 	(() => {
 /******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
 /******/ 	})();
-/******/ 	
+/******/
 /******/ 	/* webpack/runtime/make namespace object */
 /******/ 	(() => {
 /******/ 		// define __esModule on exports
@@ -2510,7 +2510,7 @@ function eventTargetAgnosticAddListener(emitter, name, listener, flags) {
 /******/ 			Object.defineProperty(exports, '__esModule', { value: true });
 /******/ 		};
 /******/ 	})();
-/******/ 	
+/******/
 /************************************************************************/
 // This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
 (() => {
@@ -2670,8 +2670,8 @@ class ServiceContainer {
    * @returns {boolean}
    */
   has(name) {
-    return this.services.has(name) || 
-           this.singletons.has(name) || 
+    return this.services.has(name) ||
+           this.singletons.has(name) ||
            this.factories.has(name);
   }
 
@@ -2731,29 +2731,29 @@ class DOMUtils {
    */
   static createElement(tagName, options = {}) {
     const element = document.createElement(tagName);
-    
+
     // Set attributes
     if (options.attributes) {
       for (const [key, value] of Object.entries(options.attributes)) {
         element.setAttribute(key, value);
       }
     }
-    
+
     // Set properties directly
     if (options.properties) {
       Object.assign(element, options.properties);
     }
-    
+
     // Set text content
     if (options.textContent) {
       element.textContent = options.textContent;
     }
-    
+
     // Set HTML content
     if (options.innerHTML) {
       element.innerHTML = options.innerHTML;
     }
-    
+
     return element;
   }
 
@@ -2765,10 +2765,10 @@ class DOMUtils {
    * @param {Object} options - Event listener options
    */
   static on(target, event, handler, options = {}) {
-    const elements = typeof target === 'string' 
-      ? this.selectAll(target) 
+    const elements = typeof target === 'string'
+      ? this.selectAll(target)
       : target instanceof NodeList ? target : [target];
-    
+
     for (const element of elements) {
       if (element && element.addEventListener) {
         element.addEventListener(event, handler, options);
@@ -2783,10 +2783,10 @@ class DOMUtils {
    * @param {Function} handler - Event handler
    */
   static off(target, event, handler) {
-    const elements = typeof target === 'string' 
-      ? this.selectAll(target) 
+    const elements = typeof target === 'string'
+      ? this.selectAll(target)
       : target instanceof NodeList ? target : [target];
-    
+
     for (const element of elements) {
       if (element && element.removeEventListener) {
         element.removeEventListener(event, handler);
@@ -2802,9 +2802,9 @@ class DOMUtils {
    */
   static html(target, content) {
     const element = typeof target === 'string' ? this.select(target) : target;
-    
+
     if (!element) return;
-    
+
     if (content !== undefined) {
       element.innerHTML = content;
     } else {
@@ -2820,9 +2820,9 @@ class DOMUtils {
    */
   static text(target, content) {
     const element = typeof target === 'string' ? this.select(target) : target;
-    
+
     if (!element) return;
-    
+
     if (content !== undefined) {
       element.textContent = content;
     } else {
@@ -2839,9 +2839,9 @@ class DOMUtils {
    */
   static css(target, property, value) {
     const element = typeof target === 'string' ? this.select(target) : target;
-    
+
     if (!element) return;
-    
+
     if (typeof property === 'object') {
       // Set multiple properties
       Object.assign(element.style, property);
@@ -2863,9 +2863,9 @@ class DOMUtils {
    */
   static attr(target, name, value) {
     const element = typeof target === 'string' ? this.select(target) : target;
-    
+
     if (!element) return;
-    
+
     if (value !== undefined) {
       element.setAttribute(name, value);
     } else {
@@ -2880,9 +2880,9 @@ class DOMUtils {
    */
   static append(target, content) {
     const element = typeof target === 'string' ? this.select(target) : target;
-    
+
     if (!element) return;
-    
+
     if (typeof content === 'string') {
       element.insertAdjacentHTML('beforeend', content);
     } else {
@@ -2895,10 +2895,10 @@ class DOMUtils {
    * @param {Element|string} target - Element or selector
    */
   static remove(target) {
-    const elements = typeof target === 'string' 
-      ? this.selectAll(target) 
+    const elements = typeof target === 'string'
+      ? this.selectAll(target)
       : [target];
-    
+
     for (const element of elements) {
       if (element && element.remove) {
         element.remove();
@@ -2913,7 +2913,7 @@ class DOMUtils {
    */
   static each(target, callback) {
     let elements;
-    
+
     if (typeof target === 'string') {
       elements = this.selectAll(target);
     } else if (target instanceof NodeList || Array.isArray(target)) {
@@ -2923,7 +2923,7 @@ class DOMUtils {
     } else {
       return;
     }
-    
+
     Array.from(elements).forEach((element, index) => {
       callback.call(element, index, element);
     });
@@ -2937,15 +2937,15 @@ class DOMUtils {
    */
   static children(target, childSelector) {
     const element = typeof target === 'string' ? this.select(target) : target;
-    
+
     if (!element) return [];
-    
+
     const children = Array.from(element.children);
-    
+
     if (childSelector) {
       return children.filter(child => this.matches(child, childSelector));
     }
-    
+
     return children;
   }
 
@@ -3636,7 +3636,7 @@ const decodeMap = new Map([
 /**
  * Polyfill for `String.fromCodePoint`. It is used to create a string from a Unicode code point.
  */
-const fromCodePoint = 
+const fromCodePoint =
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition, node/no-unsupported-features/es-builtins
 (_a = String.fromCodePoint) !== null && _a !== void 0 ? _a : function (codePoint) {
     let output = "";
@@ -3745,7 +3745,7 @@ var DecodingMode;
 class EntityDecoder {
     constructor(
     /** The tree used to decode entities. */
-    decodeTree, 
+    decodeTree,
     /**
      * The function that is called when a codepoint is decoded.
      *
@@ -3755,7 +3755,7 @@ class EntityDecoder {
      * @param codepoint The decoded codepoint.
      * @param consumed The number of bytes consumed by the decoder.
      */
-    emitCodePoint, 
+    emitCodePoint,
     /** An object that is used to produce errors. */
     errors) {
         this.decodeTree = decodeTree;
@@ -4068,7 +4068,7 @@ function getDecoder(decodeTree) {
         while ((offset = str.indexOf("&", offset)) >= 0) {
             ret += str.slice(lastIndex, offset);
             decoder.startEntity(decodeMode);
-            const len = decoder.write(str, 
+            const len = decoder.write(str,
             // Skip the "&"
             offset + 1);
             if (len < 0) {
@@ -4189,7 +4189,7 @@ const xmlCodeMap = new Map([
     [62, "&gt;"],
 ]);
 // For compatibility with node < 4, we wrap `codePointAt`
-const getCodePoint = 
+const getCodePoint =
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
 String.prototype.codePointAt != null
     ? (str, index) => str.codePointAt(index)
@@ -12221,14 +12221,14 @@ function convertFieldQuery(field, value) {
 
   // Handle comparison operators
   const operators = Object.keys(value);
-  
+
   // Check if this object contains operators (keys starting with $) or is a plain value object
   const hasOperators = operators.some(key => key.startsWith('$'));
   if (!hasOperators) {
     // This is a plain object being used as a value, treat as equality
     return `$${field} == ${JSON.stringify(value)}`;
   }
-  
+
   if (operators.length === 1) {
     const operator = operators[0];
     const operatorValue = value[operator];
@@ -12251,7 +12251,7 @@ function convertFieldQuery(field, value) {
           if (!Array.isArray(operatorValue)) {
             throw new TypeError('$in requires an array');
           }
-          const inConditions = operatorValue.map(val => 
+          const inConditions = operatorValue.map(val =>
             `$${field} == ${JSON.stringify(val)}`
           );
           return `(${inConditions.join(' || ')})`;
@@ -12261,7 +12261,7 @@ function convertFieldQuery(field, value) {
           if (!Array.isArray(operatorValue)) {
             throw new TypeError('$nin requires an array');
           }
-          const ninConditions = operatorValue.map(val => 
+          const ninConditions = operatorValue.map(val =>
             `$${field} != ${JSON.stringify(val)}`
           );
           return `(${ninConditions.join(' && ')})`;
@@ -12396,7 +12396,7 @@ class Storylets {
     for (const entry of this.passages) {
       // Pull the requirements.
       const requirements = entry.requirements;
-      
+
       // Convert requirements to Quis DSL expression
       let quisExpression;
       try {
@@ -12405,14 +12405,14 @@ class Storylets {
         console.warn('Failed to parse requirements for passage:', entry.passage.name, error);
         return; // Skip this passage if requirements are invalid
       }
-      
+
       // Create values function for Quis
       const values = (name) => {
         // Remove $ prefix if present (Quis expects $variableName, but we store variableName)
         const cleanName = name.startsWith('$') ? name.slice(1) : name;
         return src_State.store[cleanName];
       };
-      
+
       // Test requirements against State.store
       let isAvailable = false;
       try {
@@ -12425,7 +12425,7 @@ class Storylets {
         console.warn('Failed to evaluate requirements for passage:', entry.passage.name, error);
         return; // Skip this passage if evaluation fails
       }
-      
+
       if (isAvailable) {
         // Add the element to the results.
         results.push(entry);
@@ -23796,7 +23796,7 @@ class Storage {
         position: Math.max(0, parsedData.length - 1)
       };
     }
-    
+
     if (parsedData && typeof parsedData === 'object' && 'history' in parsedData) {
       // New format: object with history and position properties
       return {
@@ -23804,7 +23804,7 @@ class Storage {
         position: typeof parsedData.position === 'number' ? parsedData.position : 0
       };
     }
-    
+
     // Fallback for unexpected formats
     return { history: [], position: 0 };
   }
@@ -23837,16 +23837,16 @@ class Storage {
     try {
       const parsedData = JSON.parse(historyData);
       const { history, position } = Storage._normalizeSaveData(parsedData);
-      
+
       src_History.history = history;
       src_History.position = Math.min(position, Math.max(0, history.length - 1));
-      
+
       // Restore state if we have valid history
       if (history.length > 0 && src_History.position >= 0) {
         const state = history[src_History.position].state;
         src_State.updateState(state);
       }
-      
+
       return true;
     } catch (error) {
       console.warn('Warning: Failed to parse save data, resetting to safe state:', error.message);
@@ -24002,7 +24002,7 @@ class Story {
   constructor (container = null) {
     // Get service container (use provided or global)
     this.container = container || getServiceContainer();
-    
+
     // Inject dependencies
     this.domUtils = this.container.resolve('domUtils');
     this.markdown = this.container.resolve('markdown');

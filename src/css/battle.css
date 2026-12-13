@@ -118,7 +118,7 @@ button:hover {
   min-height: 100vh;
   padding: 0 1% 3%;
   position: relative;
-  background-image: url("imgs/bgs/test-bg.png");
+  background-image: url("./imgs/bgs/test-bg.png");
   background-repeat: no-repeat;
   background-size: cover;
 }

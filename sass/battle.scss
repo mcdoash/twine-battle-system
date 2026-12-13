@@ -1,18 +1,18 @@
 /* Battle */
 @use "./main" as *;
 
-#battle { 
+#battle {
   @include flex;
   width: 100vw;
   min-height: 100vh;
   padding: 0 1% 3%;
   position: relative;
-  background-image: url("imgs/bgs/test-bg.png");
+  background-image: url("./imgs/bgs/test-bg.png");
   background-repeat: no-repeat;
   background-size: cover;
 
   &.pause { pointer-events: none; }
-} 
+}
 
 $banner-width: 500px;
 #banner {
@@ -29,7 +29,7 @@ $banner-width: 500px;
   font-weight: bold;
   background-color: #459cff;
 
-  &.move {  
+  &.move {
     display: flex;
     animation: moveAcross 5s ease-in-out;
   }
@@ -39,7 +39,7 @@ $banner-width: 500px;
   0% { right: -$banner-width; }
   30% { right: calc(50vw - ($banner-width/2)); }
   70% { right: calc(50vw - ($banner-width/2)); }
-  100% { right: 100vw; } 
+  100% { right: 100vw; }
 }
 
 //stat bar styling
@@ -51,10 +51,10 @@ $bar-height: 15px;
   align-items: center;
   font-size: 0.75rem;
 
-  span, .stat-bar { 
-    display: inline-block; vertical-align: middle; 
+  span, .stat-bar {
+    display: inline-block; vertical-align: middle;
   }
-  .stat-bar { 
+  .stat-bar {
     width: 100%;
     height: $bar-height;
     margin: 0 4%;
@@ -97,16 +97,16 @@ $bar-height: 15px;
 }
 
 .current-action {
-  &.ally-card { 
-    @include blink(action, #ffffff); 
+  &.ally-card {
+    @include blink(action, #ffffff);
   }
   &.enemy-card .enemy-sprite {
     @include glowBG(#ffffff);
   }
 }
 .current-target {
-  &.ally-card { 
-    @include blink(target, #c2665c); 
+  &.ally-card {
+    @include blink(target, #c2665c);
   }
   &.enemy-card .enemy-sprite {
     @include glowBG(#91261b);
@@ -127,8 +127,8 @@ $bar-height: 15px;
 
   &.target {
     background-color: rgba($color: #459cff, $alpha: 0.25);
-    .ally-card { 
-      cursor: pointer; 
+    .ally-card {
+      cursor: pointer;
       &:hover { @include blink(support, #70b5ff); }
     }
   }
@@ -151,10 +151,10 @@ $bar-height: 15px;
   }
   .current-buffs {
     display: inline-block;
-    margin-left: 15px; 
-    span { 
+    margin-left: 15px;
+    span {
         display: inline-block;
-        margin-right: 20px; 
+        margin-right: 20px;
       }
   }
   &::after {
@@ -191,7 +191,7 @@ $menu-height: 300px;
   position: relative;
   background-color: #3f3f3f;
 
-  #action-title { 
+  #action-title {
     font-size: 1.5rem;
     font-weight: bold;
     font-variant-caps: all-small-caps;
@@ -251,8 +251,8 @@ $menu-height: 300px;
     width: 20%;
     margin-right: 2%;
 
-    .action-opt { 
-      padding: 1% 10%; 
+    .action-opt {
+      padding: 1% 10%;
       &.selected { background-color: #818080; }
     }
   }
@@ -264,7 +264,7 @@ $menu-height: 300px;
     flex-grow: 1;
     background-color: #969595;
 
-    .action-opt { 
+    .action-opt {
       padding: 1% 3%;
       gap: 5%;
       text-indent: 4%;
@@ -277,12 +277,12 @@ $menu-height: 300px;
         font-variant-caps: all-petite-caps;
         text-indent: 0;
       }
-      .opt-title, .opt-stats  { 
+      .opt-title, .opt-stats  {
         display: inline-block;
       }
       .opt-stats {
         flex-grow: 1;
-        
+
         * {
           min-width: 4rem;
           display: inline-block;
@@ -316,7 +316,7 @@ $menu-height: 300px;
       button { width: 40%; }
     }
   }
-}   
+}
 
 
 //target select popup
@@ -327,7 +327,7 @@ $menu-height: 300px;
   left: 50%;
   top: 0%;
 
-  p { 
+  p {
     padding: 10% 5%;
     margin-bottom: 2rem;
    }
@@ -342,11 +342,11 @@ $menu-height: 300px;
   line-height: 2rem;
   white-space: pre-wrap;
 
-  button { 
+  button {
     padding: 1%;
     position: absolute;
     right: 2%;
-    top: 2%; 
+    top: 2%;
     display: none;
     font-size: 2rem;
     background-color: rgba($color: #000000, $alpha: 0);
@@ -367,8 +367,8 @@ $menu-height: 300px;
 
   &.target {
     background-image: radial-gradient(ellipse farthest-side, rgba($color: #459cff, $alpha: 0.5), rgba($color: #459cff, $alpha: 0.25), rgba($color: #459cff, $alpha: 0), rgba($color: #459cff, $alpha: 0));
-    .enemy-card { 
-      cursor: pointer; 
+    .enemy-card {
+      cursor: pointer;
       &:hover .enemy-sprite { @include glowBG(#c2665c); }
     }
   }
