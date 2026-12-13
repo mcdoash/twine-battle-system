@@ -113,10 +113,6 @@ Story.events.on("new-char", (e) => {
   //using default stats per class
   s.mc = new Person(n, c);
 
-  //test abilities
-  p.addAbility(s.mc, abils.hugeOne);
-  p.addAbility(s.mc, abils.quickHeal);
-
   e.preventDefault();
   Story.show("Start");
 });
