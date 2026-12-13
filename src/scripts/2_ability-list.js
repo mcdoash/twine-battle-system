@@ -39,7 +39,7 @@ const abils = {
 
   /* TEST */
   hugeOne: {
-    name: "Test Big",
+    name: "Big Attack",
     desc: "Use a lot of SP!",
     type: "attack",
     pow: 2,

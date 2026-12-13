@@ -2,8 +2,8 @@
  * Class and functions for player/ally characters
 */
 class Person extends Combatant {
-  class;  
-  maxSp; 
+  class;
+  maxSp;
   curSp;
   spRate;
   abilities = [];
@@ -16,7 +16,7 @@ class Person extends Combatant {
     sp = sp || defaults.sp;
     d  = d  || defaults.def;
     a  = a  || defaults.atk;
-    
+
     super(n, hp, d, a);
     this.class = c;
     this.maxSp = this.curSp = sp;
@@ -47,7 +47,7 @@ const p = {
       return [abils.arrowBarrage];
     }
     else if(pClass == "Mage") {
-      return [abils.fireball];
+      return [abils.fireball, abils.quickHeal];
     }
   },
   getDefaultWeapon(pClass) {
@@ -78,14 +78,14 @@ const p = {
     psn.curSp -= sp;
     if(psn.curSp < 0) psn.curSp = 0; //this should not happen
   },
-  regainSP(psn, amt = psn.spRate) { 
+  regainSP(psn, amt = psn.spRate) {
     psn.curSp = Math.round(psn.curSp + amt);
     if(psn.curSp > psn.maxSp) psn.curSp = psn.maxSp;
   },
 
   /* NPC battle functions */
 
-  /* Decide which action to take 
+  /* Decide which action to take
    * for now either use random ability if enough sp for it or attack
   */
   action(psn) {
@@ -113,6 +113,9 @@ Story.events.on("new-char", (e) => {
   //using default stats per class
   s.mc = new Person(n, c);
 
+  //test abilities
+  p.addAbility(s.mc, abils.hugeOne);
+
   e.preventDefault();
-  Story.show("Show Player Data");
+  Story.show("Start");
 });

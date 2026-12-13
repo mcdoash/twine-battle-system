@@ -1,5 +1,5 @@
 ::  StoryData
-{"ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502","format": "Snowman","format-version": "3.0.0","start": "Battle Test"}
+{"ifid": "DF88FFF1-4928-47B8-B2A5-B5A703834502","format": "Snowman","format-version": "3.0.0","start": "Start"}
 ::  StoryTitle
 Battle System
 ::  Header
@@ -7,15 +7,15 @@ Battle System
 ::  Sidebar
 
 ::  Start
-<script>$("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });</script><h1>New Character</h1><form id="mc-form"><div class="form-inp"><label for="name">Name:</label><input type="text" id="name" name="name" required></div><div class="form-inp"><label for="class">Class:</label><select name="class" id="class" required><option disabled hidden selected value="">--Select</option><option value="Warrior">Warrior</option><option value="Rouge">Rouge</option><option value="Mage">Mage</option></select></div><input type="submit" value="Create"></form><!--Create a test player char-->
+<script>$("#mc-form").on("submit", (e) => { Story.events.emit("new-char", e); });</script><div id="start" class="flex"><div id="create-char"><form id="mc-form"><h1>New Character</h1><div class="form-inp"><label for="name">Name:&nbsp;</label><input type="text" id="name" name="name" required></div><div class="form-inp"><label for="class">Class:&nbsp;</label><select name="class" id="class" required><option disabled hidden selected value="">--Select</option><option value="Warrior">Warrior</option><option value="Rouge">Rouge</option><option value="Mage">Mage</option></select></div><input type="submit" value="Create"></form><% if (s.mc !== undefined)print(`<button id="start-battle" onclick="Story.show('Battle Test');" >Start Battle</button>`)%></div><%- Story.include("Show Player Data") %></div><!--Create a test player char-->
 ::  TestChar
-<% s.mc = new p.Person("TestName", "Mage", 30, 45, 5, [5, 10, 15]); %><br/><br/><%- story.include("Show Player Data") %><!--Display player information-->
+<% s.mc = new p.Person("TestName", "Mage", 30, 45, 5, [5, 10, 15]); %><br/><br/><%- Story.include("Player Stats") %><!--Display player information-->
 ::  Show Player Data
-<h1>Player Data</h1><h2>Name</h2> <%= s.mc.name %><br/><br/><h2>Class</h2> <%= s.mc.class %><br/><br/><h2>Stats</h2> <%- Story.include("Player Stats") %><br/><h2>Equiped Weapon</h2> <%= s.mc.eqpWeapon.name %><br/><br/><h2>Abilities</h2> <%- Story.include("Player Abilities") %><br/>
+<div id="player-info"><h1>Player Data</h1><h2>Name</h2> <% print(s.mc !== undefined ? s.mc.name : "No data") %><br/><br/><h2>Class</h2> <% print(s.mc !== undefined ? s.mc.class : "No data") %><br/><br/><h2>Stats</h2> <%- Story.include("Player Stats") %><br/><h2>Equiped Weapon</h2> <% print(s.mc !== undefined ? s.mc.eqpWeapon.name : "No data") %><br/><br/><h2>Abilities</h2> <%- Story.include("Player Abilities") %><br/></div>
 ::  Player Stats
-<b>Hp:</b> <% print(s.mc.curHp + "/" + s.mc.maxHp) %><b>SP:</b> <% print(s.mc.curSp + "/" + s.mc.maxSp) %><b>DEF:</b> <%= s.mc.def %><b>STR:</b> <%= s.mc.atk[STR] %><b>DEX:</b> <%= s.mc.atk[DEX] %><b>MAG:</b> <%= s.mc.atk[MAG] %>
+<b>Hp:</b> <% if (s.mc !== undefined) print(s.mc.curHp + "/" + s.mc.maxHp) %><br/><b>SP:</b> <% if (s.mc !== undefined) print(s.mc.curSp + "/" + s.mc.maxSp) %><br/><b>DEF:</b> <% if (s.mc !== undefined) print(s.mc.def) %><br/><b>STR:</b> <% if (s.mc !== undefined) print(s.mc.atk[STR]) %><br/><b>DEX:</b> <% if (s.mc !== undefined) print(s.mc.atk[DEX]) %><br/><b>MAG:</b> <% if (s.mc !== undefined) print(s.mc.atk[MAG]) %>
 ::  Player Abilities
-<ul id="ability-list"><% s.mc.abilities.forEach(a => {print(`<li> ${a.name} </li>`);});%></ul>
+<ul id="ability-list"><% if (s.mc !== undefined) {s.mc.abilities.forEach(a => {print(`<li> ${a.name} </li>`);});}else print("No data");%></ul>
 ::  Player Buffs
 <%if(s.mc.buff[DEF].cool > 0)print("<span>Defence up!</span>");%>
 ::  Battle Test

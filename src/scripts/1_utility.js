@@ -3,18 +3,10 @@ const STR = 0, DEX = 1, MAG = 2;
 window.setup = window.setup || {};
 
 Story.events.on("start", () => {
-  //test user
-  s.mc = new Person("TestName", "Mage");
-  p.addAbility(s.mc, abils.mightyStrike);
-  p.addAbility(s.mc, abils.quickHeal);
-  p.addAbility(s.mc, abils.hugeOne);
-  p.addAbility(s.mc, abils.hugeOne);
-  p.addAbility(s.mc, abils.hugeOne);
-
   s.inventory = {};
   inventory.addItem("healthPotion", 2);
   inventory.addItem("spPotion");
-  
+
   $("#wrapper").hide();
   setupPassage();
   setTimeout(() => $("#wrapper").show(), 1000);
@@ -73,7 +65,7 @@ function createAllies() {
 popup = function(msg, btn = "OK", modal = "#modal-bg") {
   return new Promise((resolve) => {
     showPopup(msg, btn, modal);
-    
+
     $(modal).click((e) => {
       if(e.target == $(modal)[0] ||
         e.target == $(modal + " #confirm-btn")[0])
@@ -85,7 +77,7 @@ popup = function(msg, btn = "OK", modal = "#modal-bg") {
     $(modal + " p").text(msg);
     $(modal + " #confirm-btn").text(btn);
     $(modal).show();
-  
+
     $(modal).click((e) => {
       if(e.target == $(modal)[0])
         hidePopup(modal);
