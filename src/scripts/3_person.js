@@ -47,7 +47,7 @@ const p = {
       return [abils.arrowBarrage];
     }
     else if(pClass == "Mage") {
-      return [abils.fireball, abils.quickHeal];
+      return [abils.fireball];
     }
   },
   getDefaultWeapon(pClass) {
@@ -115,6 +115,7 @@ Story.events.on("new-char", (e) => {
 
   //test abilities
   p.addAbility(s.mc, abils.hugeOne);
+  p.addAbility(s.mc, abils.quickHeal);
 
   e.preventDefault();
   Story.show("Start");
